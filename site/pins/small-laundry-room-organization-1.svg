@@ -42,5 +42,5 @@
 <text x="500" y="150" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="6" fill="#ff6b4a">LAUNDRY · SMALL SPACES</text>
 <text x="500" y="252" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="82" fill="#fff"><tspan x="500" dy="0">Small Laundry</tspan><tspan x="500" dy="88.56">Room</tspan><tspan x="500" dy="88.56">Organization</tspan><tspan x="500" dy="88.56">Ideas</tspan></text>
 <rect x="330" y="1408" width="340" height="60" rx="30" fill="#17141f"/>
-<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">nookwise.netlify.app</text>
+<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">nookwise-home.netlify.app</text>
 </svg>

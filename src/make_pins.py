@@ -19,7 +19,7 @@ from photos import PHOTOS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PINS = ROOT / "site" / "pins"
-DOMAIN = "nookwise.netlify.app"
+DOMAIN = "nookwise-home.netlify.app"
 INK = (23, 20, 31)
 CREAM = (251, 247, 241)
 ACCENTS = [(255, 107, 74), (124, 92, 255), (25, 199, 154)]

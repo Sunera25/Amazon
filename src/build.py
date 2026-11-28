@@ -25,8 +25,8 @@ from photos import PHOTOS  # noqa: E402
 CONFIG = dict(
     name="Nookwise",
     tagline="Small-space organisation that actually fits",
-    url="https://nookwise.netlify.app",  # live URL (no "amazon" in it)
-    domain="nookwise.netlify.app",
+    url="https://nookwise-home.netlify.app",  # live URL (no "amazon" in it)
+    domain="nookwise-home.netlify.app",
     author="Sunera Sandaruwan",
     author_bio="I'm Sunera, a writer based in Sri Lanka. I live in a small home, measure everything twice, and write the practical small-space organisation guides I couldn't find online.",
     country="Sri Lanka",
