@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""Static site generator for Nookwise.
+
+    python3 src/build.py           # build HTML, covers, pin SVGs into site/
+    python3 src/build.py --pins    # also render pin PNGs with headless Chrome
+
+Edit CONFIG below, then rebuild. Output goes to ../site/.
+"""
+import html
+import json
+import shutil
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from art import cover_svg, pin_svg  # noqa: E402
+from content import ARTICLES  # noqa: E402
+
+# ------------------------------------------------------------------ CONFIG
+CONFIG = dict(
+    name="Nookwise",
+    tagline="Small-space organisation that actually fits",
+    url="https://www.nookwise.com",  # your real domain (no "amazon" in it)
+    domain="nookwise.com",
+    author="Your Name",  # use your real name; Amazon reviewers look for a real person
+    author_bio="I live in a small rental and test small-space storage ideas in my own home before I write about them.",
+    country="Sri Lanka",
+    email="hello@nookwise.com",
+    pinterest="https://www.pinterest.com/nookwise/",
+    pinterest_verify="",  # paste the content= value from Pinterest's "claim website" meta tag
+    form_endpoint="",  # e.g. a Formspree URL; empty = show a "please email" message
+    newsletter_endpoint="",  # your email-list provider's form action
+    analytics=False,  # set True only after you add the tool to the privacy policy
+)
+AMAZON_LINE = "As an Amazon Associate I earn from qualifying purchases."
+# --------------------------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "site"
+e = html.escape
+
+ICON = dict(
+    arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    ext='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+    theme='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    menu='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    info='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>',
+    home='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>',
+    ruler='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>',
+    key='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>',
+    eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    leaf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></svg>',
+)
+
+NAV = [("index.html", "Home"), ("articles.html", "Articles"), ("about.html", "About"), ("contact.html", "Contact")]
+
+
+def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
+    c = CONFIG
+    img = f'{c["url"]}/{image}' if image else ""
+    verify = f'<meta name="p:domain_verify" content="{e(c["pinterest_verify"])}">' if c["pinterest_verify"] else ""
+    return f"""<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{c['url']}/{canonical}">
+<meta property="og:site_name" content="{e(c['name'])}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{c['url']}/{canonical}">
+{f'<meta property="og:image" content="{img}">' if img else ''}
+<meta name="twitter:card" content="summary_large_image">
+{verify}
+{extra}
+<meta name="theme-color" content="#fbf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0d16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{rel}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{rel}assets/css/style.css">
+<script>try{{var t=localStorage.getItem("nw-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script src="{rel}assets/js/main.js" defer></script>
+</head>"""
+
+
+def header(rel, active, progress=False):
+    links = "".join(
+        f'<li><a href="{rel}{href}"{" aria-current=page" if href == active else ""}>{label}</a></li>'
+        for href, label in NAV)
+    return f"""<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor-glow" aria-hidden="true"></div>
+{'<div class="progress" aria-hidden="true"></div>' if progress else ''}
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="{rel}index.html"><span class="logo-mark">{ICON['home']}</span>{CONFIG['name']}</a>
+    <ul class="nav-links" id="nav-links">{links}</ul>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">{ICON['theme']}</button>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">{ICON['menu']}</button>
+    </div>
+  </nav>
+</header>"""
+
+
+def footer(rel):
+    c = CONFIG
+    arts = "".join(f'<li><a href="{rel}articles/{a["slug"]}.html">{e(a["short"])}</a></li>' for a in ARTICLES[:4])
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="{rel}index.html"><span class="logo-mark">{ICON['home']}</span>{c['name']}</a>
+        <p style="color:var(--ink-2);max-width:38ch;margin-top:14px">{e(c['tagline'])}. Honest, renter-friendly ideas for tiny kitchens, closets and laundry nooks.</p>
+      </div>
+      <div><h4>Read</h4><ul>{arts}</ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a href="{rel}about.html">About</a></li>
+        <li><a href="{rel}contact.html">Contact</a></li>
+        <li><a href="{rel}affiliate-disclosure.html">Affiliate disclosure</a></li>
+        <li><a href="{rel}privacy-policy.html">Privacy policy</a></li>
+        <li><a href="{c['pinterest']}" rel="noopener" target="_blank">Pinterest</a></li>
+      </ul></div>
+    </div>
+    <div class="disclosure-line">
+      <p style="margin:0"><strong>{AMAZON_LINE}</strong> Some links on this site are affiliate links. <a href="{rel}affiliate-disclosure.html">Learn more</a>.</p>
+      <p style="margin:0">© <span data-year>{date.today().year}</span> {e(c['name'])}</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>"""
+
+
+def page(path, title, desc, body, active="", rel="", **kw):
+    progress = kw.pop("progress", False)
+    out = head(title, desc, rel, path, **kw) + header(rel, active, progress) + f'<main id="main">{body}</main>' + footer(rel)
+    (OUT / path).parent.mkdir(parents=True, exist_ok=True)
+    (OUT / path).write_text(out, encoding="utf-8")
+
+
+def fmt_date(d):
+    return date.fromisoformat(d).strftime("%-d %B %Y")
+
+
+def card(a, rel, i=0, featured=False):
+    return f"""<a class="card reveal{' featured' if featured else ''}" style="--i:{i};--c:{a['color']}" href="{rel}articles/{a['slug']}.html" data-tilt>
+  <div class="card-media"><img src="{rel}assets/img/{a['slug']}.svg" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="card-body">
+    <span class="tag">{a['tag']}</span>
+    <h3>{e(a['title'])}</h3>
+    <p>{e(a['description'])}</p>
+    <span class="more">Read the guide {ICON['arrow']}</span>
+  </div>
+</a>"""
+
+
+def blobs():
+    return '<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>'
+
+
+# ------------------------------------------------------------------ pages
+def build_home():
+    feats = card(ARTICLES[0], "", 0, featured=True) + "".join(card(a, "", i + 1) for i, a in enumerate(ARTICLES[1:]))
+    topics = ["Tiny kitchens", "Fridge zones", "Laundry nooks", "Reach-in closets", "Renter-friendly", "No-drill storage", "Under-sink", "Seasonal swaps"]
+    marquee = "".join(f"<span>{t}</span>" for t in topics * 2)
+    news_action = f' action="{e(CONFIG["newsletter_endpoint"])}" method="post"' if CONFIG["newsletter_endpoint"] else ""
+    body = f"""
+<section class="hero">
+  {blobs()}
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal"><span class="dot"></span>New: the weekly fridge reset</span>
+      <h1 data-split>Small home? <em>Big</em> calm.</h1>
+      <p class="lede reveal" style="--i:3">Renter-friendly organisation ideas for tiny kitchens, closets and laundry nooks. Measured, honest, and nothing that costs you your deposit.</p>
+      <div class="hero-ctas reveal" style="--i:4">
+        <a class="btn btn-primary" href="articles.html" data-magnetic>Browse the guides {ICON['arrow']}</a>
+        <a class="btn btn-ghost" href="about.html">How we choose</a>
+      </div>
+    </div>
+    <div class="shelf-scene reveal" style="--i:2" data-tilt aria-hidden="true">
+      <div class="board"></div><div class="board"></div><div class="board"></div>
+      <div class="item" style="left:14%;top:18%;width:22%;height:17%;background:var(--coral);animation-delay:.3s,0s"></div>
+      <div class="item" style="left:40%;top:22%;width:16%;height:13%;background:var(--sun);animation-delay:.45s,-2s"></div>
+      <div class="item" style="left:60%;top:14%;width:24%;height:21%;background:var(--violet);animation-delay:.6s,-4s"></div>
+      <div class="item" style="left:14%;top:44%;width:14%;height:17%;background:var(--mint);animation-delay:.75s,-1s"></div>
+      <div class="item" style="left:32%;top:48%;width:30%;height:13%;background:var(--ink);opacity:.85;animation-delay:.9s,-3s"></div>
+      <div class="item" style="left:66%;top:42%;width:18%;height:19%;background:var(--coral);opacity:.75;animation-delay:1.05s,-5s"></div>
+      <div class="item" style="left:14%;top:72%;width:34%;height:15%;background:var(--sun);animation-delay:1.2s,-2.5s"></div>
+      <div class="item" style="left:54%;top:68%;width:14%;height:19%;background:var(--violet);opacity:.7;animation-delay:1.35s,-1.5s"></div>
+      <div class="item" style="left:71%;top:74%;width:13%;height:13%;background:var(--mint);animation-delay:1.5s,-3.5s"></div>
+      <div class="chip" style="left:-4%;bottom:12%">Fridge searches <b>+375%</b></div>
+      <div class="chip" style="right:-3%;top:6%;animation-delay:-3s">No drill needed ✓</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="kicker">Why small spaces, why now</span><h2>Small-space searches are surging on Pinterest</h2></div>
+      <p style="max-width:40ch;color:var(--ink-2);margin:0">People aren't renovating. They're looking for small, doable resets. That's what we write about.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal" style="--i:0;--c:var(--mint)"><div class="num" data-count="390" data-prefix="+" data-suffix="%">+390%</div><p>searches for small-space laundry room organisation</p></div>
+      <div class="stat reveal" style="--i:1;--c:var(--coral)"><div class="num" data-count="375" data-prefix="+" data-suffix="%">+375%</div><p>searches for aesthetic fridge organisation</p></div>
+      <div class="stat reveal" style="--i:2;--c:var(--violet)"><div class="num" data-count="175" data-prefix="+" data-suffix="%">+175%</div><p>interest in step-by-step cleaning lists by room</p></div>
+    </div>
+    <p class="source-note">Source: <a href="https://newsroom.pinterest.com/news/spring-trend-report-2026/" rel="noopener" target="_blank">Pinterest Spring Trend Report 2026</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="kicker">Latest guides</span><h2>Start with the room that annoys you most</h2></div>
+      <a class="btn btn-ghost" href="articles.html">All articles {ICON['arrow']}</a>
+    </div>
+    <div class="cards">{feats}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal"><div><span class="kicker">How we choose</span><h2>Useful beats pretty, every time</h2></div></div>
+    <div class="bento">
+      <div class="tile wide dark reveal" style="--i:0;--c:var(--sun)"><div class="ico">{ICON['ruler']}</div><h3>Measured for real small spaces</h3><p>Every guide starts with measurements: shelf clearance, gap width, door depth. Most organiser regret comes from a product that's a centimetre too big.</p></div>
+      <div class="tile reveal" style="--i:1;--c:var(--mint)"><div class="ico">{ICON['key']}</div><h3>Renter-safe first</h3><p>No-drill and removable options come first. If something needs a screw, we say so.</p></div>
+      <div class="tile reveal" style="--i:2;--c:var(--coral)"><div class="ico">{ICON['eye']}</div><h3>Who it's not for</h3><p>Every pick lists who should skip it. Honest beats hype.</p></div>
+      <div class="tile wide reveal" style="--i:3;--c:var(--violet)"><div class="ico">{ICON['leaf']}</div><h3>Subtract before you add</h3><p>The cheapest storage is owning less. Every guide starts with a quick edit before suggesting anything to buy, and we never fake prices or ratings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <span class="kicker" style="color:var(--sun)">The Sunday reset</span>
+      <h2>One small-space idea, every Sunday.</h2>
+      <p>A short email with one doable project for the week. No spam; unsubscribe any time.</p>
+      <form class="subscribe" data-demo="Thanks! The newsletter is launching soon."{news_action}>
+        <label class="skip" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn" type="submit">Subscribe {ICON['arrow']}</button>
+      </form>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>"""
+    page("index.html", f"{CONFIG['name']}: {CONFIG['tagline']}",
+         "Renter-friendly small-space organisation ideas for tiny kitchens, fridges, closets and laundry nooks.",
+         body, active="index.html", image=f"assets/img/{ARTICLES[0]['slug']}.svg")
+
+
+def build_articles_index():
+    cards = "".join(card(a, "", i) for i, a in enumerate(ARTICLES))
+    body = f"""
+<section class="article-hero">{blobs()}
+  <div class="wrap">
+    <span class="kicker">Guides</span>
+    <h1 data-split>Every guide, <em>one room</em> at a time.</h1>
+    <p class="lede" style="color:var(--ink-2);max-width:52ch">Start with the space that annoys you most. Each guide is a plan you can finish in an afternoon.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:20px"><div class="wrap"><div class="cards">{cards}</div></div></section>"""
+    page("articles.html", f"All guides · {CONFIG['name']}", "All small-space organisation guides.", body, active="articles.html")
+
+
+def render_pick(p):
+    btn = ""
+    if p["link"]:
+        btn = f'<a class="amz-btn" href="{e(p["link"])}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon {ICON["ext"]}</a>'
+    return f"""<div class="pick reveal">
+  <div class="pick-head"><span class="pick-num">{p['n']}</span><div><span class="best">{e(p['best'])}</span><h3>{e(p['name'])}</h3></div></div>
+  <p>{e(p['why'])}</p>
+  <div class="pick-grid"><div class="yes"><b>Great for</b>{e(p['yes'])}</div><div class="no"><b>Skip if</b>{e(p['no'])}</div></div>
+  {btn}
+</div>"""
+
+
+def build_article(a):
+    c = CONFIG
+    rel = "../"
+    url = f"{c['url']}/articles/{a['slug']}.html"
+    toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _ in a["sections"])
+    picks = {k: render_pick(v) for k, v in a["picks"].items()}
+    sections = "".join(f'<h2 id="{sid}">{e(h)}</h2>' + body.format(**picks) for sid, h, body in a["sections"])
+    pin_png = OUT / "pins" / f"{a['slug']}-1.png"
+    pin_rel = f"pins/{a['slug']}-1.{'png' if pin_png.exists() else 'svg'}"
+    pin_url = (f"https://www.pinterest.com/pin/create/button/?url={html.escape(url, quote=True)}"
+               f"&media={c['url']}/{pin_rel}&description={html.escape(a['pins'][0], quote=True)}")
+    ld = json.dumps({
+        "@context": "https://schema.org", "@type": "Article", "headline": a["title"],
+        "description": a["description"], "datePublished": a["date"], "dateModified": a["date"],
+        "author": {"@type": "Person", "name": c["author"]},
+        "publisher": {"@type": "Organization", "name": c["name"]},
+        "image": f"{c['url']}/assets/img/{a['slug']}.svg", "mainEntityOfPage": url,
+    })
+    extra = f"""<meta property="article:published_time" content="{a['date']}">
+<meta property="article:author" content="{e(c['author'])}">
+<script type="application/ld+json">{ld}</script>"""
+    body = f"""
+<article>
+<header class="article-hero">{blobs()}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}index.html">Home</a> / <a href="{rel}articles.html">Guides</a> / {a['tag']}</nav>
+    <span class="tag" style="--c:{a['color']}">{a['tag']}</span>
+    <h1 data-split>{e(a['title'])}</h1>
+    <div class="meta"><span class="avatar" aria-hidden="true"></span><span>By {e(c['author'])}</span><span>·</span><time datetime="{a['date']}">{fmt_date(a['date'])}</time><span>·</span><span>{a['minutes']} min read</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="article-cover reveal"><img src="{rel}assets/img/{a['slug']}.svg" alt="Illustration: {e(a['short'])}" width="1600" height="1000"></div>
+  <div class="article-layout">
+    <aside class="toc" aria-label="On this page"><h4>On this page</h4><ol>{toc}</ol></aside>
+    <div class="prose">
+      <div class="disclosure-box">{ICON['info']}<p><strong>{AMAZON_LINE}</strong> This post may contain affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. <a href="{rel}affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
+      {a['intro']}
+      {sections}
+      <div class="share">
+        <span>Save it for later:</span>
+        <a class="btn btn-primary" href="{pin_url}" target="_blank" rel="noopener">Save to Pinterest {ICON['arrow']}</a>
+        <button class="btn btn-ghost" type="button" data-copy>Copy link</button>
+      </div>
+    </div>
+  </div>
+</div>
+</article>
+<section class="section"><div class="wrap">
+  <div class="section-head reveal"><div><span class="kicker">Keep going</span><h2>More small-space guides</h2></div></div>
+  <div class="cards">{''.join(card(o, rel, i) for i, o in enumerate(x for x in ARTICLES if x is not a))}</div>
+</div></section>"""
+    page(f"articles/{a['slug']}.html", f"{a['title']} · {c['name']}", a["description"], body,
+         rel=rel, active="articles.html", og_type="article", image=f"assets/img/{a['slug']}.svg",
+         extra=extra, progress=True)
+
+
+def simple_page(path, title, desc, h1, inner, active=""):
+    body = f"""<section class="page">{blobs()}<div class="wrap"><div class="prose">
+<span class="kicker">{e(CONFIG['name'])}</span><h1 data-split>{h1}</h1>{inner}</div></div></section>"""
+    page(path, f"{title} · {CONFIG['name']}", desc, body, active=active)
+
+
+def build_static_pages():
+    c = CONFIG
+    simple_page("about.html", "About", f"About {c['name']} and how we choose what to recommend.", "Hi, I'm <em>" + e(c["author"]) + "</em>.", f"""
+<p class="lede" style="font-size:1.2rem">{e(c['author_bio'])}</p>
+<p>{e(c['name'])} started because every organisation idea I found online assumed a walk-in pantry and a spare room. I have neither. What I do have is a tape measure and a lot of opinions about bins.</p>
+<h2>What you'll find here</h2>
+<ul>
+<li><strong>Room-by-room guides</strong> for tiny kitchens, fridges, closets, bathrooms and laundry nooks.</li>
+<li><strong>Renter-friendly ideas first</strong>: no-drill, removable, take-it-with-you.</li>
+<li><strong>Honest picks</strong> that always say who a product is <em>not</em> for.</li>
+</ul>
+<h2>How recommendations work</h2>
+<p>I recommend product <em>types</em> based on fit, materials and how they work in a small space. I don't publish prices or star ratings, because they change constantly and you should see the current ones on the retailer's own page. When I link to a product, it may be an affiliate link. That never changes what I recommend. <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p>
+<h2>Say hello</h2>
+<p>Questions, corrections or a tiny space you'd like help with? <a href="contact.html">Get in touch</a>. I read everything.</p>""", active="about.html")
+
+    action = f' action="{e(c["form_endpoint"])}" method="post"' if c["form_endpoint"] else ""
+    simple_page("contact.html", "Contact", f"Contact {c['name']}.", "Let's <em>talk</em> small spaces.", f"""
+<p>Email me at <a href="mailto:{c['email']}">{c['email']}</a> or use the form below. I usually reply within a few days.</p>
+<form class="form" data-demo="Thanks! The form isn't connected yet, so please email {c['email']} directly."{action}>
+  <label>Name<input name="name" required autocomplete="name"></label>
+  <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  <label>Message<textarea name="message" required></textarea></label>
+  <button class="btn btn-primary" type="submit" style="justify-self:start">Send message {ICON['arrow']}</button>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>
+<p style="font-size:.9rem;color:var(--muted)">I don't accept payment for coverage. Brand pitches are welcome, but they don't buy a recommendation.</p>""", active="contact.html")
+
+    simple_page("affiliate-disclosure.html", "Affiliate disclosure", "How affiliate links work on this site.", "Affiliate <em>disclosure</em>", f"""
+<p class="verbatim">{AMAZON_LINE}</p>
+<p>{e(c['name'])} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. I may also join other affiliate programs, and will update this page when I do.</p>
+<h2>In plain English</h2>
+<ul>
+<li>Some links on this site are affiliate links. If you click one and buy something, I may earn a small commission.</li>
+<li><strong>It costs you nothing extra.</strong> The price is the same whether you use my link or not.</li>
+<li>Commissions help pay for hosting and the time it takes to write these guides.</li>
+<li>Recommendations are my own. I don't accept payment to include a product, and I'll always tell you who a product isn't right for.</li>
+<li>Every article with affiliate links says so at the top, before the first link.</li>
+</ul>
+<h2>Prices and availability</h2>
+<p>I don't show prices or ratings on this site. Product prices and availability are accurate as of the date and time indicated on the retailer's page and are subject to change. Always check the retailer's page before you buy.</p>
+<h2>Pinterest</h2>
+<p>Pins that promote content containing affiliate links are labelled as such. Pins link to articles on this website, not directly to retailers.</p>
+<p>Questions? <a href="contact.html">Contact me</a>.</p>""")
+
+    today = fmt_date(date.today().isoformat())
+    simple_page("privacy-policy.html", "Privacy policy", "How this site handles your data and cookies.", "Privacy <em>policy</em>", f"""
+<p><em>Last updated {today}.</em></p>
+<p>This policy explains what information {e(c['name'])} ("I", "this site") collects, how it's used, and your choices. Questions go to <a href="mailto:{c['email']}">{c['email']}</a>.</p>
+<h2>Information I collect</h2>
+<ul>
+<li><strong>Information you send me</strong>: your name, email and message when you use the contact form or email me, and your email address if you join the newsletter.</li>
+<li><strong>Technical data</strong>: like most websites, the hosting provider automatically logs basic information such as IP address, browser type and pages visited, for security and to keep the site running.</li>
+<li><strong>Preferences</strong>: this site stores your light or dark theme choice in your browser's local storage. It never leaves your device.</li>
+</ul>
+<h2>Cookies and third parties</h2>
+<p>This site uses affiliate links, including links to Amazon. <strong>Amazon and other third parties may place and read cookies on your browser, or use web beacons, to collect information</strong> as a result of you clicking an affiliate link or using this site. They use it to attribute purchases and for their own purposes as described in their privacy policies.</p>
+<ul>
+<li><strong>Amazon</strong>: see Amazon's Privacy Notice and Cookies Notice on amazon.com.</li>
+<li><strong>Pinterest</strong>: if you use a "Save to Pinterest" link, Pinterest's privacy policy applies on their site.</li>
+<li><strong>Google Fonts</strong>: fonts are loaded from Google's servers, which receive your IP address to deliver them.</li>
+<li><strong>Analytics</strong>: {'this site uses an analytics tool to count visits; it is named here.' if c['analytics'] else "this site doesn't currently use analytics. If that changes, the tool will be named here before it's added."}</li>
+</ul>
+<h2>How I use information</h2>
+<p>To reply to messages, send the newsletter you asked for, keep the site secure, and understand which guides are useful. I don't sell your personal information.</p>
+<h2>Your choices</h2>
+<ul>
+<li>You can block or delete cookies in your browser settings. The site will still work.</li>
+<li>Every newsletter email has an unsubscribe link.</li>
+<li>You can ask me to access, correct or delete the personal information I hold about you by emailing {c['email']}. Depending on where you live (for example the UK/EU under GDPR, or California under the CCPA), you may have additional rights. I'll honour them.</li>
+</ul>
+<h2>Children</h2>
+<p>This site is written for adults and isn't directed at children under 13. I don't knowingly collect their information.</p>
+<h2>Changes</h2>
+<p>I'll update this page if anything changes, and change the date at the top.</p>""")
+
+    (OUT / "404.html").write_text(head("Not found", "Page not found", "/", "404.html") + header("/", "") + f"""
+<main id="main"><section class="page" style="text-align:center">{blobs()}<div class="wrap">
+<h1 data-split>This shelf is <em>empty</em>.</h1><p style="color:var(--ink-2)">The page you're looking for has moved or never existed.</p>
+<a class="btn btn-primary" href="/index.html">Back home {ICON['arrow']}</a></div></section></main>""" + footer("/"), encoding="utf-8")
+
+
+def build_assets():
+    img = OUT / "assets" / "img"
+    pins = OUT / "pins"
+    img.mkdir(parents=True, exist_ok=True)
+    pins.mkdir(parents=True, exist_ok=True)
+    (img / "favicon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        '<stop stop-color="#ff6b4a"/><stop offset=".55" stop-color="#7c5cff"/><stop offset="1" stop-color="#19c79a"/></linearGradient></defs>'
+        '<rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M16 30l16-14 16 14v18H16z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>')
+    for a in ARTICLES:
+        (img / f"{a['slug']}.svg").write_text(cover_svg(a["scene"], a["short"]))
+        for v, headline in enumerate(a["pins"]):
+            (pins / f"{a['slug']}-{v+1}.svg").write_text(
+                pin_svg(a["scene"], a["tag"] + " · small spaces", headline, CONFIG["domain"], v))
+
+
+def render_pins_png():
+    """Rasterise pins at 1000x1500 with headless Chrome so fonts render exactly."""
+    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    if not chrome:
+        print("Chrome not found; skipping PNG pins.")
+        return
+    pins = OUT / "pins"
+    tmp = ROOT / "src" / ".pinwrap.html"
+    for svg in sorted(pins.glob("*.svg")):
+        tmp.write_text(f"""<!doctype html><html><head>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@700;800&display=block" rel="stylesheet">
+<style>html,body{{margin:0;width:1000px;height:1500px;overflow:hidden}}svg{{display:block}}</style></head>
+<body>{svg.read_text()}</body></html>""")
+        png = svg.with_suffix(".png")
+        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=4000",
+                        f"--screenshot={png}", "--window-size=1000,1500", tmp.as_uri()],
+                       check=False, capture_output=True)
+        print("pin:", png.name, "ok" if png.exists() else "FAILED")
+    tmp.unlink(missing_ok=True)
+
+
+def build_seo():
+    c = CONFIG
+    urls = ["index.html", "articles.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
+    urls += [f"articles/{a['slug']}.html" for a in ARTICLES]
+    sm = "".join(f"<url><loc>{c['url']}/{u}</loc></url>" for u in urls)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {c['url']}/sitemap.xml\n")
+
+
+if __name__ == "__main__":
+    build_assets()
+    if "--pins" in sys.argv:
+        render_pins_png()
+    build_home()
+    build_articles_index()
+    for art in ARTICLES:
+        build_article(art)
+    build_static_pages()
+    build_seo()
+    print(f"Built {len(ARTICLES)} articles into {OUT}")

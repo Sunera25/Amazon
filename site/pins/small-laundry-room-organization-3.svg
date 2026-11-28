@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#fbf7f1"/>
+<svg x="-300" y="620" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+  <linearGradient id="bg-laundryp2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c8f2e5"/><stop offset="1" stop-color="#ffe1a8"/>
+  </linearGradient>
+  <filter id="soft-laundryp2" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#17141f" flood-opacity=".22"/>
+  </filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg-laundryp2)"/>
+<circle cx="192.0" cy="180.0" r="320.0" fill="#fff" opacity=".18"/>
+<circle cx="1440.0" cy="850.0" r="420.0" fill="#fff" opacity=".12"/>
+<defs><pattern id="weave-laundryp2" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M0 12h24M12 0v24" stroke="#fff" stroke-width="4"/></pattern></defs>
+<rect x="420" y="380" width="760" height="18" rx="9" fill="#17141f" opacity=".85"/>
+<g transform="translate(480 230)"><path d="M0 0h190l-18 130H18z" fill="#ffc23d"/><path d="M0 0h190l-18 130H18z" fill="url(#weave-laundryp2)" opacity=".35"/><rect x="-8" y="-12" width="206" height="22" rx="11" fill="#17141f" opacity=".85"/></g><g transform="translate(710 230)"><path d="M0 0h190l-18 130H18z" fill="#ff6b4a"/><path d="M0 0h190l-18 130H18z" fill="url(#weave-laundryp2)" opacity=".35"/><rect x="-8" y="-12" width="206" height="22" rx="11" fill="#17141f" opacity=".85"/></g><g transform="translate(940 230)"><path d="M0 0h190l-18 130H18z" fill="#19c79a"/><path d="M0 0h190l-18 130H18z" fill="url(#weave-laundryp2)" opacity=".35"/><rect x="-8" y="-12" width="206" height="22" rx="11" fill="#17141f" opacity=".85"/></g>
+<g filter="url(#soft-laundryp2)">
+  <rect x="470" y="440" width="320" height="440" rx="36" fill="#fff"/>
+  <rect x="810" y="440" width="320" height="440" rx="36" fill="#fff"/>
+</g>
+<rect x="500" y="470" width="260" height="54" rx="14" fill="#eef4ff"/>
+<circle cx="720" cy="497" r="14" fill="#ff6b4a"/><circle cx="680" cy="497" r="10" fill="#19c79a"/>
+<circle cx="630" cy="690" r="120" fill="#e9f2ff" stroke="#c9d6ee" stroke-width="18"/>
+<circle cx="630" cy="690" r="74" fill="#7c5cff" opacity=".25"/>
+<path d="M560 700c40-30 100 30 140-10" stroke="#7c5cff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="840" y="470" width="260" height="54" rx="14" fill="#eef4ff"/>
+<circle cx="1060" cy="497" r="14" fill="#ffc23d"/>
+<circle cx="970" cy="690" r="120" fill="#e9f2ff" stroke="#c9d6ee" stroke-width="18"/>
+<circle cx="970" cy="690" r="74" fill="#19c79a" opacity=".3"/>
+<rect x="1200" y="300" width="14" height="560" rx="7" fill="#17141f" opacity=".7"/>
+<rect x="1200" y="300" width="200" height="14" rx="7" fill="#17141f" opacity=".7"/>
+<path d="M1260 314v40l-40 40h80l-40-40" stroke="#17141f" stroke-width="6" fill="none"/>
+<rect x="1222" y="394" width="76" height="150" rx="16" fill="#ff6b4a"/>
+<path d="M1350 314v40l-40 40h80l-40-40" stroke="#17141f" stroke-width="6" fill="none"/>
+<rect x="1312" y="394" width="76" height="190" rx="16" fill="#7c5cff"/>
+<rect x="240" y="560" width="160" height="320" rx="22" fill="#fff" filter="url(#soft-laundryp2)"/>
+<rect x="262" y="590" width="116" height="70" rx="12" fill="#ffc23d"/><rect x="262" y="680" width="116" height="70" rx="12" fill="#19c79a"/>
+<rect x="262" y="770" width="116" height="80" rx="12" fill="#ff6b4a"/></svg>
+<rect x="60" y="60" width="880" height="511.04" rx="44" fill="#17141f"/>
+<text x="500" y="150" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="6" fill="#19c79a">LAUNDRY · SMALL SPACES</text>
+<text x="500" y="266" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="96" fill="#fff"><tspan x="500" dy="0">Turn a Laundry</tspan><tspan x="500" dy="103.68">Nook Into a</tspan><tspan x="500" dy="103.68">Real Room</tspan></text>
+<rect x="330" y="1408" width="340" height="60" rx="30" fill="#17141f"/>
+<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">nookwise.com</text>
+</svg>

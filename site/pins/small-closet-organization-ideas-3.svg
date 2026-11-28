@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#fbf7f1"/>
+<svg x="-300" y="620" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+  <linearGradient id="bg-closetp2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d6ccff"/><stop offset="1" stop-color="#bff0df"/>
+  </linearGradient>
+  <filter id="soft-closetp2" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#17141f" flood-opacity=".22"/>
+  </filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg-closetp2)"/>
+<circle cx="192.0" cy="180.0" r="320.0" fill="#fff" opacity=".18"/>
+<circle cx="1440.0" cy="850.0" r="420.0" fill="#fff" opacity=".12"/>
+<g filter="url(#soft-closetp2)"><rect x="440" y="140" width="680" height="780" rx="40" fill="#fff"/></g>
+<rect x="470" y="170" width="620" height="720" rx="24" fill="#f4efe8"/>
+<rect x="500" y="180" width="170" height="100" rx="18" fill="#7c5cff"/><rect x="545" y="215" width="80" height="18" rx="9" fill="#fff" opacity=".8"/><rect x="700" y="180" width="170" height="100" rx="18" fill="#19c79a"/><rect x="745" y="215" width="80" height="18" rx="9" fill="#fff" opacity=".8"/><rect x="900" y="180" width="170" height="100" rx="18" fill="#ff6b4a"/><rect x="945" y="215" width="80" height="18" rx="9" fill="#fff" opacity=".8"/>
+<rect x="470" y="290" width="620" height="12" rx="6" fill="#ddd4c6"/>
+<rect x="480" y="318" width="600" height="10" rx="5" fill="#17141f" opacity=".75"/>
+<path d="M542 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M520 350l38-20 38 20v260h-76z" fill="#ff6b4a" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M606 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M584 350l38-20 38 20v297h-76z" fill="#ffc23d" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M670 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M648 350l38-20 38 20v334h-76z" fill="#19c79a" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M734 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M712 350l38-20 38 20v371h-76z" fill="#7c5cff" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M798 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M776 350l38-20 38 20v288h-76z" fill="#ffffff" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M862 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M840 350l38-20 38 20v325h-76z" fill="#ff6b4a" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M926 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M904 350l38-20 38 20v362h-76z" fill="#19c79a" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M990 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M968 350l38-20 38 20v279h-76z" fill="#7c5cff" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/><path d="M1054 330q0-26 16-26" stroke="#17141f" stroke-width="5" fill="none"/><path d="M1032 350l38-20 38 20v316h-76z" fill="#ffc23d" stroke="#17141f" stroke-opacity=".08" stroke-width="3"/>
+<rect x="500" y="770" width="560" height="100" rx="18" fill="#fff"/>
+<rect x="520" y="790" width="160" height="60" rx="12" fill="#ffc23d"/><rect x="700" y="790" width="160" height="60" rx="12" fill="#ff6b4a" opacity=".8"/>
+<rect x="880" y="790" width="160" height="60" rx="12" fill="#19c79a"/>
+<g filter="url(#soft-closetp2)"><rect x="1190" y="320" width="200" height="500" rx="28" fill="#fff"/></g>
+<rect x="1220" y="300" width="12" height="40" rx="6" fill="#17141f"/><rect x="1348" y="300" width="12" height="40" rx="6" fill="#17141f"/>
+<ellipse cx="1250" cy="400" rx="34" ry="18" fill="#ff6b4a"/><ellipse cx="1330" cy="400" rx="34" ry="18" fill="#ff6b4a"/><ellipse cx="1250" cy="510" rx="34" ry="18" fill="#19c79a"/><ellipse cx="1330" cy="510" rx="34" ry="18" fill="#19c79a"/><ellipse cx="1250" cy="620" rx="34" ry="18" fill="#ffc23d"/><ellipse cx="1330" cy="620" rx="34" ry="18" fill="#ffc23d"/><ellipse cx="1250" cy="730" rx="34" ry="18" fill="#7c5cff"/><ellipse cx="1330" cy="730" rx="34" ry="18" fill="#7c5cff"/></svg>
+<rect x="60" y="60" width="880" height="407.36" rx="44" fill="#17141f"/>
+<text x="500" y="150" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="6" fill="#19c79a">BEDROOM · SMALL SPACES</text>
+<text x="500" y="266" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="96" fill="#fff"><tspan x="500" dy="0">Small Closet,</tspan><tspan x="500" dy="103.68">Big Capacity</tspan></text>
+<rect x="330" y="1408" width="340" height="60" rx="30" fill="#17141f"/>
+<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">nookwise.com</text>
+</svg>

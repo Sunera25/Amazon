@@ -1,0 +1,202 @@
+"""Original vector illustrations for article covers and Pinterest pins.
+
+Every image on the site is drawn here, so there are no Amazon product
+images and no stock licences to worry about.
+"""
+
+CORAL, VIOLET, MINT, SUN, INK, CREAM = "#ff6b4a", "#7c5cff", "#19c79a", "#ffc23d", "#17141f", "#fbf7f1"
+
+DEFS = """
+<defs>
+  <linearGradient id="bg-{k}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/>
+  </linearGradient>
+  <filter id="soft-{k}" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#17141f" flood-opacity=".22"/>
+  </filter>
+</defs>"""
+
+
+def _bg(k, a, b, w=1600, h=1000):
+    return DEFS.format(k=k, a=a, b=b) + f"""
+<rect width="{w}" height="{h}" fill="url(#bg-{k})"/>
+<circle cx="{w*0.12}" cy="{h*0.18}" r="{h*0.32}" fill="#fff" opacity=".18"/>
+<circle cx="{w*0.9}" cy="{h*0.85}" r="{h*0.42}" fill="#fff" opacity=".12"/>"""
+
+
+def fridge(k="fridge"):
+    """Open fridge with clear bins, turntable and egg tray."""
+    bins = ""
+    for i, (x, c) in enumerate([(0, CORAL), (170, MINT), (340, SUN)]):
+        bins += f'<rect x="{560+x}" y="300" width="150" height="110" rx="16" fill="{c}" opacity=".85"/>' \
+                f'<rect x="{560+x}" y="300" width="150" height="110" rx="16" fill="#fff" opacity=".35"/>' \
+                f'<rect x="{585+x}" y="320" width="100" height="14" rx="7" fill="#fff" opacity=".8"/>'
+    jars = "".join(
+        f'<rect x="{580+i*95}" y="{470 + (i%2)*12}" width="70" height="{110-(i%2)*12}" rx="14" fill="{c}"/>'
+        f'<rect x="{580+i*95}" y="{460 + (i%2)*12}" width="70" height="20" rx="6" fill="{INK}" opacity=".85"/>'
+        for i, c in enumerate([VIOLET, CORAL, MINT, SUN, VIOLET]))
+    eggs = "".join(f'<ellipse cx="{600+i*58}" cy="690" rx="22" ry="28" fill="#fff"/>' for i in range(8))
+    return _bg(k, "#ffd8c8", "#c9bcff") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="500" y="150" width="600" height="760" rx="48" fill="#fff"/>
+  <rect x="530" y="180" width="540" height="700" rx="30" fill="#eef4ff"/>
+  <rect x="1100" y="170" width="190" height="720" rx="40" fill="#f6f2ff" transform="skewY(-8) translate(0,160)"/>
+</g>
+<rect x="530" y="430" width="540" height="12" rx="6" fill="#dbe4f6"/>
+<rect x="530" y="600" width="540" height="12" rx="6" fill="#dbe4f6"/>
+<rect x="530" y="740" width="540" height="12" rx="6" fill="#dbe4f6"/>
+{bins}{jars}
+<rect x="565" y="650" width="480" height="80" rx="22" fill="#fff" stroke="#dbe4f6" stroke-width="4"/>
+{eggs}
+<ellipse cx="800" cy="840" rx="200" ry="26" fill="{VIOLET}" opacity=".35"/>
+<rect x="640" y="770" width="60" height="70" rx="14" fill="{MINT}"/><rect x="730" y="760" width="60" height="80" rx="14" fill="{CORAL}"/>
+<rect x="820" y="775" width="60" height="65" rx="14" fill="{SUN}"/><rect x="910" y="765" width="60" height="75" rx="14" fill="{VIOLET}"/>
+<g transform="translate(1140 380) skewY(-8)">
+  <rect x="0" y="40" width="120" height="16" rx="8" fill="#dbe4f6"/>
+  <rect x="14" y="-40" width="34" height="80" rx="10" fill="{CORAL}"/><rect x="62" y="-60" width="40" height="100" rx="10" fill="{MINT}"/>
+  <rect x="0" y="240" width="120" height="16" rx="8" fill="#dbe4f6"/>
+  <rect x="16" y="150" width="36" height="90" rx="10" fill="{SUN}"/><rect x="66" y="170" width="36" height="70" rx="10" fill="{VIOLET}"/>
+</g>"""
+
+
+def laundry(k="laundry"):
+    """Stacked-look washer nook with shelf, baskets and a pull-out rail."""
+    baskets = "".join(
+        f'<g transform="translate({480+i*230} 230)"><path d="M0 0h190l-18 130H18z" fill="{c}"/>'
+        f'<path d="M0 0h190l-18 130H18z" fill="url(#weave-{k})" opacity=".35"/>'
+        f'<rect x="-8" y="-12" width="206" height="22" rx="11" fill="{INK}" opacity=".85"/></g>'
+        for i, c in enumerate([SUN, CORAL, MINT]))
+    return _bg(k, "#c8f2e5", "#ffe1a8") + f"""
+<defs><pattern id="weave-{k}" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M0 12h24M12 0v24" stroke="#fff" stroke-width="4"/></pattern></defs>
+<rect x="420" y="380" width="760" height="18" rx="9" fill="{INK}" opacity=".85"/>
+{baskets}
+<g filter="url(#soft-{k})">
+  <rect x="470" y="440" width="320" height="440" rx="36" fill="#fff"/>
+  <rect x="810" y="440" width="320" height="440" rx="36" fill="#fff"/>
+</g>
+<rect x="500" y="470" width="260" height="54" rx="14" fill="#eef4ff"/>
+<circle cx="720" cy="497" r="14" fill="{CORAL}"/><circle cx="680" cy="497" r="10" fill="{MINT}"/>
+<circle cx="630" cy="690" r="120" fill="#e9f2ff" stroke="#c9d6ee" stroke-width="18"/>
+<circle cx="630" cy="690" r="74" fill="{VIOLET}" opacity=".25"/>
+<path d="M560 700c40-30 100 30 140-10" stroke="{VIOLET}" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="840" y="470" width="260" height="54" rx="14" fill="#eef4ff"/>
+<circle cx="1060" cy="497" r="14" fill="{SUN}"/>
+<circle cx="970" cy="690" r="120" fill="#e9f2ff" stroke="#c9d6ee" stroke-width="18"/>
+<circle cx="970" cy="690" r="74" fill="{MINT}" opacity=".3"/>
+<rect x="1200" y="300" width="14" height="560" rx="7" fill="{INK}" opacity=".7"/>
+<rect x="1200" y="300" width="200" height="14" rx="7" fill="{INK}" opacity=".7"/>
+<path d="M1260 314v40l-40 40h80l-40-40" stroke="{INK}" stroke-width="6" fill="none"/>
+<rect x="1222" y="394" width="76" height="150" rx="16" fill="{CORAL}"/>
+<path d="M1350 314v40l-40 40h80l-40-40" stroke="{INK}" stroke-width="6" fill="none"/>
+<rect x="1312" y="394" width="76" height="190" rx="16" fill="{VIOLET}"/>
+<rect x="240" y="560" width="160" height="320" rx="22" fill="#fff" filter="url(#soft-{k})"/>
+<rect x="262" y="590" width="116" height="70" rx="12" fill="{SUN}"/><rect x="262" y="680" width="116" height="70" rx="12" fill="{MINT}"/>
+<rect x="262" y="770" width="116" height="80" rx="12" fill="{CORAL}"/>"""
+
+
+def kitchen(k="kitchen"):
+    """Rental-friendly kitchen wall: rail, hooks, floating shelf, pegboard."""
+    utensils = ""
+    for i, c in enumerate([CORAL, VIOLET, MINT, SUN, CORAL]):
+        x = 470 + i * 90
+        utensils += f'<path d="M{x} 280v30" stroke="{INK}" stroke-width="6"/>' \
+                    f'<rect x="{x-9}" y="310" width="18" height="120" rx="9" fill="{c}"/>' \
+                    f'<ellipse cx="{x}" cy="{445}" rx="{26 if i%2 else 20}" ry="30" fill="{c}"/>'
+    jars = "".join(
+        f'<rect x="{960+i*100}" y="{230-(i%3)*20}" width="80" height="{120+(i%3)*20}" rx="18" fill="#fff" opacity=".9"/>'
+        f'<rect x="{968+i*100}" y="{290-(i%3)*10}" width="64" height="{60+(i%3)*10}" rx="12" fill="{c}"/>'
+        f'<rect x="{960+i*100}" y="{220-(i%3)*20}" width="80" height="22" rx="8" fill="{INK}" opacity=".85"/>'
+        for i, c in enumerate([SUN, CORAL, MINT, VIOLET]))
+    pegs = "".join(f'<circle cx="{1000+(i%6)*56}" cy="{520+(i//6)*56}" r="7" fill="#d6cfc4"/>' for i in range(24))
+    return _bg(k, "#ffe9b8", "#ffc6d0") + f"""
+<rect x="420" y="268" width="500" height="16" rx="8" fill="{INK}" opacity=".85"/>
+{utensils}
+<g filter="url(#soft-{k})"><rect x="940" y="350" width="420" height="22" rx="11" fill="{INK}"/></g>
+{jars}
+<g filter="url(#soft-{k})"><rect x="960" y="480" width="360" height="260" rx="24" fill="#fff"/></g>
+{pegs}
+<rect x="1020" y="560" width="70" height="130" rx="14" fill="{MINT}"/>
+<circle cx="1210" cy="610" r="56" fill="none" stroke="{CORAL}" stroke-width="16"/>
+<g filter="url(#soft-{k})">
+  <rect x="380" y="560" width="560" height="320" rx="30" fill="#fff"/>
+</g>
+<rect x="380" y="560" width="560" height="40" rx="20" fill="{VIOLET}"/>
+<rect x="420" y="640" width="230" height="200" rx="18" fill="#f4efe8"/><rect x="670" y="640" width="230" height="200" rx="18" fill="#f4efe8"/>
+<rect x="440" y="660" width="190" height="70" rx="12" fill="{SUN}"/><rect x="440" y="750" width="190" height="70" rx="12" fill="{CORAL}" opacity=".85"/>
+<rect x="690" y="660" width="90" height="160" rx="12" fill="{MINT}"/><rect x="790" y="660" width="90" height="160" rx="12" fill="{VIOLET}" opacity=".7"/>
+<rect x="200" y="740" width="150" height="140" rx="22" fill="{INK}" opacity=".85"/>
+<path d="M230 740c0-60 90-60 90 0" stroke="{INK}" stroke-width="12" fill="none" opacity=".85"/>"""
+
+
+def closet(k="closet"):
+    """Small reach-in closet: slim hangers, shelf bins, over-door rack."""
+    shirts = ""
+    cols = [CORAL, SUN, MINT, VIOLET, "#ffffff", CORAL, MINT, VIOLET, SUN]
+    for i, c in enumerate(cols):
+        x = 520 + i * 64
+        hgt = 260 + (i * 37) % 120
+        shirts += f'<path d="M{x+22} 330q0-26 16-26" stroke="{INK}" stroke-width="5" fill="none"/>' \
+                  f'<path d="M{x} 350l38-20 38 20v{hgt}h-76z" fill="{c}" stroke="{INK}" stroke-opacity=".08" stroke-width="3"/>'
+    boxes = "".join(
+        f'<rect x="{500+i*200}" y="180" width="170" height="100" rx="18" fill="{c}"/>'
+        f'<rect x="{545+i*200}" y="215" width="80" height="18" rx="9" fill="#fff" opacity=".8"/>'
+        for i, c in enumerate([VIOLET, MINT, CORAL]))
+    shoes = "".join(
+        f'<ellipse cx="{1250 + (i%2)*80}" cy="{400+(i//2)*110}" rx="34" ry="18" fill="{c}"/>'
+        for i, c in enumerate([CORAL, CORAL, MINT, MINT, SUN, SUN, VIOLET, VIOLET]))
+    return _bg(k, "#d6ccff", "#bff0df") + f"""
+<g filter="url(#soft-{k})"><rect x="440" y="140" width="680" height="780" rx="40" fill="#fff"/></g>
+<rect x="470" y="170" width="620" height="720" rx="24" fill="#f4efe8"/>
+{boxes}
+<rect x="470" y="290" width="620" height="12" rx="6" fill="#ddd4c6"/>
+<rect x="480" y="318" width="600" height="10" rx="5" fill="{INK}" opacity=".75"/>
+{shirts}
+<rect x="500" y="770" width="560" height="100" rx="18" fill="#fff"/>
+<rect x="520" y="790" width="160" height="60" rx="12" fill="{SUN}"/><rect x="700" y="790" width="160" height="60" rx="12" fill="{CORAL}" opacity=".8"/>
+<rect x="880" y="790" width="160" height="60" rx="12" fill="{MINT}"/>
+<g filter="url(#soft-{k})"><rect x="1190" y="320" width="200" height="500" rx="28" fill="#fff"/></g>
+<rect x="1220" y="300" width="12" height="40" rx="6" fill="{INK}"/><rect x="1348" y="300" width="12" height="40" rx="6" fill="{INK}"/>
+{shoes}"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet}
+
+
+def cover_svg(scene, title):
+    body = SCENES[scene]()
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="{title}"><title>{title}</title>{body}</svg>'
+
+
+def _wrap(text, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > width and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    lines.append(cur)
+    return lines
+
+
+def pin_svg(scene, kicker, headline, domain, variant=0):
+    """1000x1500 (2:3) Pin with a large readable text overlay."""
+    art = SCENES[scene](k=f"{scene}p{variant}")
+    lines = _wrap(headline, 15)
+    size = 96 if len(lines) <= 3 else 82
+    tspans = "".join(
+        f'<tspan x="500" dy="{0 if i == 0 else size * 1.08}">{l}</tspan>' for i, l in enumerate(lines))
+    panel_h = 200 + len(lines) * size * 1.08
+    accent = [CORAL, VIOLET, MINT][variant % 3]
+    art_y = 1500 - 880 if variant % 2 == 0 else 40
+    panel_y = 60 if variant % 2 == 0 else 1500 - panel_h - 110
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="{CREAM}"/>
+<svg x="-300" y="{art_y}" width="1600" height="1000" viewBox="0 0 1600 1000">{art}</svg>
+<rect x="60" y="{panel_y}" width="880" height="{panel_h}" rx="44" fill="{INK}"/>
+<text x="500" y="{panel_y + 90}" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="6" fill="{accent}">{kicker.upper()}</text>
+<text x="500" y="{panel_y + 90 + size + 20}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="{size}" fill="#fff">{tspans}</text>
+<rect x="330" y="1408" width="340" height="60" rx="30" fill="{INK}"/>
+<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">{domain}</text>
+</svg>"""
