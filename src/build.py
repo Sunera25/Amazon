@@ -328,7 +328,7 @@ def build_article(a):
   <div class="article-layout">
     <aside class="toc" aria-label="On this page"><h4>On this page</h4><ol>{toc}</ol></aside>
     <div class="prose">
-      <div class="disclosure-box">{ICON['info']}<p>This post may contain affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. <a href="{rel}affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
+      <div class="disclosure-box">{ICON['info']}<p>{('This post contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. ' + AMAZON_LINE + ' ') if any(p['link'] for p in a['picks'].values()) else 'This post may contain affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. '}<a href="{rel}affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
       {a['intro']}
       {sections}
       <div class="share">
@@ -385,7 +385,7 @@ def build_static_pages():
 <p style="font-size:.9rem;color:var(--muted)">I don't accept payment for coverage. Brand pitches are welcome, but they don't buy a recommendation.</p>""", active="contact.html")
 
     simple_page("affiliate-disclosure.html", "Affiliate disclosure", "How affiliate links work on this site.", "Affiliate <em>disclosure</em>", f"""
-<p>{e(c['name'])} is applying to join the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. Until the application is approved, no links on this site are Amazon affiliate links and no commissions are earned from them. When that changes, this page will say so, and the line "As an Amazon Associate I earn from qualifying purchases" will appear on every article that contains an affiliate link. I may also join other affiliate programs, and will update this page when I do.</p>
+<p>{e(c['name'])} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate I earn from qualifying purchases. Articles that contain Amazon affiliate links carry that line at the top, before the first link. I may also join other affiliate programs, and will update this page when I do.</p>
 <h2>In plain English</h2>
 <ul>
 <li>Some links on this site are affiliate links. If you click one and buy something, I may earn a small commission.</li>
