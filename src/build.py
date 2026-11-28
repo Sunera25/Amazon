@@ -57,7 +57,7 @@ ICON = dict(
     leaf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></svg>',
 )
 
-NAV = [("index.html", "Home"), ("articles.html", "Articles"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("articles.html", "Articles"), ("shop-closet.html", "Shop"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
 def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
@@ -280,6 +280,32 @@ def build_articles_index():
     page("articles.html", f"All guides · {CONFIG['name']}", "All small-space organisation guides.", body, active="articles.html")
 
 
+def build_shop():
+    """Category shop pages: the wired picks from a guide, listed on one page."""
+    a = next(x for x in ARTICLES if x["slug"] == "small-closet-organization-ideas")
+    picks = "".join(render_pick(p) for p in a["picks"].values())
+    body = f"""
+<section class="article-hero">{blobs()}
+  <div class="wrap">
+    <span class="kicker">Shop by category</span>
+    <h1 data-split>Closet <em>organizers</em></h1>
+    <p class="lede" style="color:var(--ink-2);max-width:52ch">The exact products from our small closet guide, in one place. Prices aren't shown here because they change daily — each button shows the current price on Amazon.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:20px"><div class="wrap">
+  <div style="max-width:760px;margin:0 auto">
+    <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
+    <div class="article-cover reveal"><img src="assets/img/{a['slug']}.webp" alt="Photo: {e(a['short'])}" width="1600" height="1000"></div>
+    {picks}
+    <p style="margin-top:28px">Want the plan behind these picks? Read the full guide: <a href="articles/{a['slug']}.html">{e(a['title'])}</a>.</p>
+    <p>More shop categories are on the way: kitchen, fridge and laundry organizers.</p>
+  </div>
+</div></section>"""
+    page("shop-closet.html", f"Shop closet organizers · {CONFIG['name']}",
+         "Shop the closet organizers from the Nookwise small closet guide: slim velvet hangers, a double hanging rod, shelf dividers, storage bags and drawer trays.",
+         body, active="shop-closet.html", image=f"assets/img/{a['slug']}.webp")
+
+
 def render_pick(p):
     btn = ""
     if p["link"]:
@@ -479,7 +505,7 @@ def render_pins_png():
 
 def build_seo():
     c = CONFIG
-    urls = ["index.html", "articles.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
+    urls = ["index.html", "articles.html", "shop-closet.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
     urls += [f"articles/{a['slug']}.html" for a in ARTICLES]
     sm = "".join(f"<url><loc>{c['url']}/{u}</loc></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
@@ -492,6 +518,7 @@ if __name__ == "__main__":
         render_pins_png()
     build_home()
     build_articles_index()
+    build_shop()
     for art in ARTICLES:
         build_article(art)
     build_static_pages()
