@@ -15,20 +15,23 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import base64  # noqa: E402
+
 from art import cover_svg, pin_svg  # noqa: E402
 from content import ARTICLES  # noqa: E402
+from photos import PHOTOS  # noqa: E402
 
 # ------------------------------------------------------------------ CONFIG
 CONFIG = dict(
     name="Nookwise",
     tagline="Small-space organisation that actually fits",
-    url="https://www.nookwise.com",  # your real domain (no "amazon" in it)
-    domain="nookwise.com",
-    author="Your Name",  # use your real name; Amazon reviewers look for a real person
-    author_bio="I live in a small rental and test small-space storage ideas in my own home before I write about them.",
+    url="https://nookwise.netlify.app",  # live URL (no "amazon" in it)
+    domain="nookwise.netlify.app",
+    author="Sunera Sandaruwan",
+    author_bio="I'm Sunera, a writer based in Sri Lanka. I live in a small home, measure everything twice, and write the practical small-space organisation guides I couldn't find online.",
     country="Sri Lanka",
-    email="hello@nookwise.com",
-    pinterest="https://www.pinterest.com/nookwise/",
+    email="sandaruwankds.21@uom.lk",
+    pinterest="",  # set once the Pinterest account exists; footer link appears then
     pinterest_verify="",  # paste the content= value from Pinterest's "claim website" meta tag
     form_endpoint="",  # e.g. a Formspree URL; empty = show a "please email" message
     newsletter_endpoint="",  # your email-list provider's form action
@@ -113,6 +116,7 @@ def header(rel, active, progress=False):
 def footer(rel):
     c = CONFIG
     arts = "".join(f'<li><a href="{rel}articles/{a["slug"]}.html">{e(a["short"])}</a></li>' for a in ARTICLES[:4])
+    pin_li = f'<li><a href="{c["pinterest"]}" rel="noopener" target="_blank">Pinterest</a></li>' if c["pinterest"] else ""
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
@@ -126,11 +130,11 @@ def footer(rel):
         <li><a href="{rel}contact.html">Contact</a></li>
         <li><a href="{rel}affiliate-disclosure.html">Affiliate disclosure</a></li>
         <li><a href="{rel}privacy-policy.html">Privacy policy</a></li>
-        <li><a href="{c['pinterest']}" rel="noopener" target="_blank">Pinterest</a></li>
+        {pin_li}
       </ul></div>
     </div>
     <div class="disclosure-line">
-      <p style="margin:0"><strong>{AMAZON_LINE}</strong> Some links on this site are affiliate links. <a href="{rel}affiliate-disclosure.html">Learn more</a>.</p>
+      <p style="margin:0">Some guides on this site may contain affiliate links, always disclosed at the top of the article. <a href="{rel}affiliate-disclosure.html">Learn more</a>.</p>
       <p style="margin:0">© <span data-year>{date.today().year}</span> {e(c['name'])}</p>
     </div>
   </div>
@@ -152,7 +156,7 @@ def fmt_date(d):
 
 def card(a, rel, i=0, featured=False):
     return f"""<a class="card reveal{' featured' if featured else ''}" style="--i:{i};--c:{a['color']}" href="{rel}articles/{a['slug']}.html" data-tilt>
-  <div class="card-media"><img src="{rel}assets/img/{a['slug']}.svg" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="card-media"><img src="{rel}assets/img/{a['slug']}.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="card-body">
     <span class="tag">{a['tag']}</span>
     <h3>{e(a['title'])}</h3>
@@ -171,7 +175,6 @@ def build_home():
     feats = card(ARTICLES[0], "", 0, featured=True) + "".join(card(a, "", i + 1) for i, a in enumerate(ARTICLES[1:]))
     topics = ["Tiny kitchens", "Fridge zones", "Laundry nooks", "Reach-in closets", "Renter-friendly", "No-drill storage", "Under-sink", "Seasonal swaps"]
     marquee = "".join(f"<span>{t}</span>" for t in topics * 2)
-    news_action = f' action="{e(CONFIG["newsletter_endpoint"])}" method="post"' if CONFIG["newsletter_endpoint"] else ""
     body = f"""
 <section class="hero">
   {blobs()}
@@ -247,7 +250,9 @@ def build_home():
       <span class="kicker" style="color:var(--sun)">The Sunday reset</span>
       <h2>One small-space idea, every Sunday.</h2>
       <p>A short email with one doable project for the week. No spam; unsubscribe any time.</p>
-      <form class="subscribe" data-demo="Thanks! The newsletter is launching soon."{news_action}>
+      <form class="subscribe" name="newsletter" method="post" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="skip" aria-hidden="true"><label>Don't fill this in <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="skip" for="nl-email">Email address</label>
         <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
         <button class="btn" type="submit">Subscribe {ICON['arrow']}</button>
@@ -258,7 +263,7 @@ def build_home():
 </section>"""
     page("index.html", f"{CONFIG['name']}: {CONFIG['tagline']}",
          "Renter-friendly small-space organisation ideas for tiny kitchens, fridges, closets and laundry nooks.",
-         body, active="index.html", image=f"assets/img/{ARTICLES[0]['slug']}.svg")
+         body, active="index.html", image=f"assets/img/{ARTICLES[0]['slug']}.webp")
 
 
 def build_articles_index():
@@ -303,7 +308,7 @@ def build_article(a):
         "description": a["description"], "datePublished": a["date"], "dateModified": a["date"],
         "author": {"@type": "Person", "name": c["author"]},
         "publisher": {"@type": "Organization", "name": c["name"]},
-        "image": f"{c['url']}/assets/img/{a['slug']}.svg", "mainEntityOfPage": url,
+        "image": f"{c['url']}/assets/img/{a['slug']}.webp", "mainEntityOfPage": url,
     })
     extra = f"""<meta property="article:published_time" content="{a['date']}">
 <meta property="article:author" content="{e(c['author'])}">
@@ -319,11 +324,11 @@ def build_article(a):
   </div>
 </header>
 <div class="wrap">
-  <div class="article-cover reveal"><img src="{rel}assets/img/{a['slug']}.svg" alt="Illustration: {e(a['short'])}" width="1600" height="1000"></div>
+  <div class="article-cover reveal"><img src="{rel}assets/img/{a['slug']}.webp" alt="Photo: {e(a['short'])}" width="1600" height="1000"></div>
   <div class="article-layout">
     <aside class="toc" aria-label="On this page"><h4>On this page</h4><ol>{toc}</ol></aside>
     <div class="prose">
-      <div class="disclosure-box">{ICON['info']}<p><strong>{AMAZON_LINE}</strong> This post may contain affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. <a href="{rel}affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
+      <div class="disclosure-box">{ICON['info']}<p>This post may contain affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. <a href="{rel}affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
       {a['intro']}
       {sections}
       <div class="share">
@@ -340,7 +345,7 @@ def build_article(a):
   <div class="cards">{''.join(card(o, rel, i) for i, o in enumerate(x for x in ARTICLES if x is not a))}</div>
 </div></section>"""
     page(f"articles/{a['slug']}.html", f"{a['title']} · {c['name']}", a["description"], body,
-         rel=rel, active="articles.html", og_type="article", image=f"assets/img/{a['slug']}.svg",
+         rel=rel, active="articles.html", og_type="article", image=f"assets/img/{a['slug']}.webp",
          extra=extra, progress=True)
 
 
@@ -366,10 +371,11 @@ def build_static_pages():
 <h2>Say hello</h2>
 <p>Questions, corrections or a tiny space you'd like help with? <a href="contact.html">Get in touch</a>. I read everything.</p>""", active="about.html")
 
-    action = f' action="{e(c["form_endpoint"])}" method="post"' if c["form_endpoint"] else ""
     simple_page("contact.html", "Contact", f"Contact {c['name']}.", "Let's <em>talk</em> small spaces.", f"""
 <p>Email me at <a href="mailto:{c['email']}">{c['email']}</a> or use the form below. I usually reply within a few days.</p>
-<form class="form" data-demo="Thanks! The form isn't connected yet, so please email {c['email']} directly."{action}>
+<form class="form" name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="skip" aria-hidden="true"><label>Don't fill this in <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <label>Name<input name="name" required autocomplete="name"></label>
   <label>Email<input type="email" name="email" required autocomplete="email"></label>
   <label>Message<textarea name="message" required></textarea></label>
@@ -379,8 +385,7 @@ def build_static_pages():
 <p style="font-size:.9rem;color:var(--muted)">I don't accept payment for coverage. Brand pitches are welcome, but they don't buy a recommendation.</p>""", active="contact.html")
 
     simple_page("affiliate-disclosure.html", "Affiliate disclosure", "How affiliate links work on this site.", "Affiliate <em>disclosure</em>", f"""
-<p class="verbatim">{AMAZON_LINE}</p>
-<p>{e(c['name'])} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. I may also join other affiliate programs, and will update this page when I do.</p>
+<p>{e(c['name'])} is applying to join the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. Until the application is approved, no links on this site are Amazon affiliate links and no commissions are earned from them. When that changes, this page will say so, and the line "As an Amazon Associate I earn from qualifying purchases" will appear on every article that contains an affiliate link. I may also join other affiliate programs, and will update this page when I do.</p>
 <h2>In plain English</h2>
 <ul>
 <li>Some links on this site are affiliate links. If you click one and buy something, I may earn a small commission.</li>
@@ -410,6 +415,7 @@ def build_static_pages():
 <ul>
 <li><strong>Amazon</strong>: see Amazon's Privacy Notice and Cookies Notice on amazon.com.</li>
 <li><strong>Pinterest</strong>: if you use a "Save to Pinterest" link, Pinterest's privacy policy applies on their site.</li>
+<li><strong>Netlify</strong>: this site is hosted on Netlify, and the contact and newsletter forms are processed by Netlify Forms. Form submissions are stored there so I can read and reply to them.</li>
 <li><strong>Google Fonts</strong>: fonts are loaded from Google's servers, which receive your IP address to deliver them.</li>
 <li><strong>Analytics</strong>: {'this site uses an analytics tool to count visits; it is named here.' if c['analytics'] else "this site doesn't currently use analytics. If that changes, the tool will be named here before it's added."}</li>
 </ul>
@@ -443,6 +449,8 @@ def build_assets():
         '<rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M16 30l16-14 16 14v18H16z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>')
     for a in ARTICLES:
         (img / f"{a['slug']}.svg").write_text(cover_svg(a["scene"], a["short"]))
+        if a["slug"] in PHOTOS:
+            (img / f"{a['slug']}.webp").write_bytes(base64.b64decode(PHOTOS[a["slug"]]))
         for v, headline in enumerate(a["pins"]):
             (pins / f"{a['slug']}-{v+1}.svg").write_text(
                 pin_svg(a["scene"], a["tag"] + " · small spaces", headline, CONFIG["domain"], v))

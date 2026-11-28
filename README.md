@@ -6,15 +6,21 @@ The Pinterest → your site → Amazon "bridge" site from the guide, built for n
 src/        generator (edit here)
   build.py    CONFIG (name, domain, your name, email…) + page templates
   content.py  articles and product picks
-  art.py      original SVG illustrations and Pin designs
-site/       built output: upload this folder to your host
+  art.py      original SVG illustrations (fallback covers, Pin sources)
+  photos.py   article cover photos, base64 WebP (keeps the repo text-only)
+  make_pins.py  renders photo-based 1000×1500 Pin PNGs from the covers
+site/       built output (Netlify publishes this folder)
   pins/       1000×1500 Pin images (PNG + SVG), three per article
 ```
 
-## Edit and rebuild
+Deployed on Netlify from this repo (`netlify.toml`): build runs
+`python3 src/build.py` then `python3 src/make_pins.py`, publish dir `site`.
+Contact and newsletter forms are wired to Netlify Forms.
+
+## Edit and rebuild locally
 
 ```bash
-python3 src/build.py --pins
+python3 src/build.py && python3 src/make_pins.py
 ```
 
 Preview locally:
@@ -23,12 +29,11 @@ Preview locally:
 python3 -m http.server 8417 --directory site
 ```
 
-## Before you launch
-1. In `src/build.py` → `CONFIG`: set your real `author` name, `url`/`domain`, `email`, `pinterest` URL. Keep "amazon" out of every name.
-2. Write 6–11 more original articles in `content.py` (the guide asks for 10–15, 1,200+ words). Ideas: under-sink, bathroom, small entryway, dorm, balcony storage, pantry, kids' rooms (written for parents).
-3. Claim the site on Pinterest and paste the `p:domain_verify` value into `CONFIG["pinterest_verify"]`. Open Graph and Article meta are already in every post for Rich Pins.
-4. Pin the images in `site/pins/` (different images, spaced days apart).
-5. **Only after Amazon approval**, paste each SiteStripe link into its `pick(..., link="https://amzn.to/...")`. The "Check price on Amazon" button appears automatically with `rel="sponsored nofollow"`.
-6. If you add analytics or a newsletter tool, name it in the privacy policy (`build.py`) and set `analytics=True`.
+## Still to do
+1. Write 6–11 more original articles in `content.py` (the guide asks for 10–15, 1,200+ words). Ideas: under-sink, bathroom, small entryway, dorm, balcony storage, pantry, kids' rooms (written for parents).
+2. Create the Pinterest account, claim the site, and set `CONFIG["pinterest"]` plus the `p:domain_verify` value in `CONFIG["pinterest_verify"]`. Open Graph and Article meta are already in every post for Rich Pins.
+3. Pin the images in `site/pins/` (different images, spaced days apart). Note: the PNG copies committed under `site/pins/` are regenerated on every Netlify build; don't hand-edit them.
+4. **Only after Amazon approval**, paste each SiteStripe link into its `pick(..., link="https://amzn.to/...")`. The "Check price on Amazon" button appears automatically with `rel="sponsored nofollow"`. At the same time, update the disclosure page: the site is not yet an Associates participant, and the disclosure says so honestly.
+5. If you add analytics or a newsletter tool, name it in the privacy policy (`build.py`) and set `analytics=True`.
 
-Already handled: the verbatim Amazon sentence in the footer and at the top of every article, the disclosure/privacy/about/contact pages, no prices, no star ratings, no Amazon images, sitemap.xml and robots.txt.
+Already handled: real author name and live URL in CONFIG, honest pre-approval disclosure wording, working Netlify forms (no demo stubs), original cover photos, no prices, no star ratings, no Amazon images, sitemap.xml and robots.txt.

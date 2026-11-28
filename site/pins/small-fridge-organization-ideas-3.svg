@@ -36,5 +36,5 @@
 <text x="500" y="150" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="6" fill="#19c79a">KITCHEN · SMALL SPACES</text>
 <text x="500" y="266" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="96" fill="#fff"><tspan x="500" dy="0">The 10-Minute</tspan><tspan x="500" dy="103.68">Weekly Fridge</tspan><tspan x="500" dy="103.68">Reset</tspan></text>
 <rect x="330" y="1408" width="340" height="60" rx="30" fill="#17141f"/>
-<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">nookwise.com</text>
+<text x="500" y="1448" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">nookwise.netlify.app</text>
 </svg>
