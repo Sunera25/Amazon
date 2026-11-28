@@ -32,7 +32,7 @@ CONFIG = dict(
     country="Sri Lanka",
     email="sandaruwankds.21@uom.lk",
     pinterest="",  # set once the Pinterest account exists; footer link appears then
-    pinterest_verify="",  # paste the content= value from Pinterest's "claim website" meta tag
+    pinterest_verify="cd75d300c18ae5cb00976d172fecc410",  # Pinterest "claim website" meta tag value
     form_endpoint="",  # e.g. a Formspree URL; empty = show a "please email" message
     newsletter_endpoint="",  # your email-list provider's form action
     analytics=False,  # set True only after you add the tool to the privacy policy
