@@ -19,6 +19,7 @@ import base64  # noqa: E402
 
 from art import cover_svg, pin_svg  # noqa: E402
 from shop_art import SHOP_ART  # noqa: E402
+from shop_photos import SHOP_PHOTOS  # noqa: E402
 from content import ARTICLES  # noqa: E402
 from photos import PHOTOS  # noqa: E402
 
@@ -288,8 +289,12 @@ def shop_card(p, key, i):
     btn = ""
     if p["link"]:
         btn = f'<a class="amz-btn" href="{e(p["link"])}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon {ICON["ext"]}</a>'
+    if key in SHOP_PHOTOS:
+        media = f'<img src="assets/img/shop/{key}.webp" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600">'
+    else:
+        media = f'<img src="assets/img/shop/{key}.svg" alt="Illustration: {e(p["name"])}" loading="lazy" width="800" height="600">'
     return f"""<div class="shop-card reveal" style="--i:{i}">
-  <div class="shop-media"><img src="assets/img/shop/{key}.svg" alt="Illustration: {e(p['name'])}" loading="lazy" width="800" height="600"></div>
+  <div class="shop-media">{media}</div>
   <div class="shop-body">
     <span class="best">{e(p['best'])}</span>
     <h3>{e(p['name'])}</h3>
@@ -307,6 +312,8 @@ def build_shop():
     shop_dir.mkdir(parents=True, exist_ok=True)
     for key in SHOP_KEYS:
         (shop_dir / f"{key}.svg").write_text(SHOP_ART[key](), encoding="utf-8")
+        if key in SHOP_PHOTOS:
+            (shop_dir / f"{key}.webp").write_bytes(base64.b64decode(SHOP_PHOTOS[key]))
     cards = "".join(shop_card(p, SHOP_KEYS[i], i) for i, p in enumerate(a["picks"].values()))
     body = f"""
 <section class="article-hero">{blobs()}
@@ -319,7 +326,7 @@ def build_shop():
 <section class="section" style="padding-top:20px"><div class="wrap">
   <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
   <div class="shop-grid">{cards}</div>
-  <p style="margin-top:28px;color:var(--ink-2)">Pictures are our own illustrations of each item type — you'll see the real product photos on Amazon. Want the plan behind these picks? Read the full guide: <a href="articles/{a['slug']}.html">{e(a['title'])}</a>.</p>
+  <p style="margin-top:28px;color:var(--ink-2)">Photos are our own AI-generated images of each item type — you'll see the manufacturer's product photos on Amazon. Want the plan behind these picks? Read the full guide: <a href="articles/{a['slug']}.html">{e(a['title'])}</a>.</p>
   <p style="color:var(--ink-2)">More shop categories are on the way: kitchen, fridge and laundry organizers.</p>
 </div></section>"""
     page("shop-closet.html", f"Shop closet organizers · {CONFIG['name']}",
