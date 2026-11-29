@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import base64  # noqa: E402
 
 from art import cover_svg, pin_svg  # noqa: E402
+from shop_art import SHOP_ART  # noqa: E402
 from content import ARTICLES  # noqa: E402
 from photos import PHOTOS  # noqa: E402
 
@@ -280,10 +281,33 @@ def build_articles_index():
     page("articles.html", f"All guides · {CONFIG['name']}", "All small-space organisation guides.", body, active="articles.html")
 
 
+SHOP_KEYS = ["hangers", "double-rod", "dividers", "bags", "door", "trays"]
+
+
+def shop_card(p, key, i):
+    btn = ""
+    if p["link"]:
+        btn = f'<a class="amz-btn" href="{e(p["link"])}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon {ICON["ext"]}</a>'
+    return f"""<div class="shop-card reveal" style="--i:{i}">
+  <div class="shop-media"><img src="assets/img/shop/{key}.svg" alt="Illustration: {e(p['name'])}" loading="lazy" width="800" height="600"></div>
+  <div class="shop-body">
+    <span class="best">{e(p['best'])}</span>
+    <h3>{e(p['name'])}</h3>
+    <p>{e(p['why'])}</p>
+    <p class="shop-for"><b>Great for</b> {e(p['yes'])}</p>
+    {btn}
+  </div>
+</div>"""
+
+
 def build_shop():
-    """Category shop pages: the wired picks from a guide, listed on one page."""
+    """Category shop pages: a visual grid of the wired picks from a guide."""
     a = next(x for x in ARTICLES if x["slug"] == "small-closet-organization-ideas")
-    picks = "".join(render_pick(p) for p in a["picks"].values())
+    shop_dir = OUT / "assets" / "img" / "shop"
+    shop_dir.mkdir(parents=True, exist_ok=True)
+    for key in SHOP_KEYS:
+        (shop_dir / f"{key}.svg").write_text(SHOP_ART[key](), encoding="utf-8")
+    cards = "".join(shop_card(p, SHOP_KEYS[i], i) for i, p in enumerate(a["picks"].values()))
     body = f"""
 <section class="article-hero">{blobs()}
   <div class="wrap">
@@ -293,13 +317,10 @@ def build_shop():
   </div>
 </section>
 <section class="section" style="padding-top:20px"><div class="wrap">
-  <div style="max-width:760px;margin:0 auto">
-    <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
-    <div class="article-cover reveal"><img src="assets/img/{a['slug']}.webp" alt="Photo: {e(a['short'])}" width="1600" height="1000"></div>
-    {picks}
-    <p style="margin-top:28px">Want the plan behind these picks? Read the full guide: <a href="articles/{a['slug']}.html">{e(a['title'])}</a>.</p>
-    <p>More shop categories are on the way: kitchen, fridge and laundry organizers.</p>
-  </div>
+  <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
+  <div class="shop-grid">{cards}</div>
+  <p style="margin-top:28px;color:var(--ink-2)">Pictures are our own illustrations of each item type — you'll see the real product photos on Amazon. Want the plan behind these picks? Read the full guide: <a href="articles/{a['slug']}.html">{e(a['title'])}</a>.</p>
+  <p style="color:var(--ink-2)">More shop categories are on the way: kitchen, fridge and laundry organizers.</p>
 </div></section>"""
     page("shop-closet.html", f"Shop closet organizers · {CONFIG['name']}",
          "Shop the closet organizers from the Nookwise small closet guide: slim velvet hangers, a double hanging rod, shelf dividers, storage bags and drawer trays.",

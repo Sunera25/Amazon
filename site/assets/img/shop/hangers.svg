@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+<defs><linearGradient id="bg-hangers" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffd8c8"/><stop offset="1" stop-color="#c9bcff"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#bg-hangers)"/>
+<circle cx="90" cy="100" r="150" fill="#fff" opacity=".16"/>
+<circle cx="730" cy="520" r="190" fill="#fff" opacity=".10"/>
+<rect x="60" y="118" width="680" height="14" rx="7" fill="#17141f"/>
+<g stroke="#17141f" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M190 152 a14 14 0 1 1 14 14" fill="none"/>
+<path d="M202 166 L95 248 Q190 226 285 248 Z" fill="#7c5cff"/></g>
+<path d="M102 240 L138 228 L138 360 L242 360 L242 228 L278 240 L230 204 Q190 220 150 204 Z" fill="#ff6b4a"/>
+<g stroke="#17141f" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M400 152 a14 14 0 1 1 14 14" fill="none"/>
+<path d="M412 166 L305 248 Q400 226 495 248 Z" fill="#17141f"/></g>
+<path d="M312 240 L348 228 L348 360 L452 360 L452 228 L488 240 L440 204 Q400 220 360 204 Z" fill="#19c79a"/>
+<g stroke="#17141f" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M610 152 a14 14 0 1 1 14 14" fill="none"/>
+<path d="M622 166 L515 248 Q610 226 705 248 Z" fill="#7c5cff"/></g>
+<path d="M522 240 L558 228 L558 360 L662 360 L662 228 L698 240 L650 204 Q610 220 570 204 Z" fill="#ffc23d"/>
+<rect x="120" y="470" width="560" height="18" rx="9" fill="#fff" opacity=".5"/></svg>
