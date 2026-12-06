@@ -334,11 +334,13 @@ def build_shop():
          body, active="shop-closet.html", image=f"assets/img/{a['slug']}.webp")
 
 
-def render_pick(p):
+def render_pick(p, img=""):
     btn = ""
     if p["link"]:
         btn = f'<a class="amz-btn" href="{e(p["link"])}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon {ICON["ext"]}</a>'
+    media = f'<div class="pick-media"><img src="{img}" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600"></div>' if img else ""
     return f"""<div class="pick reveal">
+  {media}
   <div class="pick-head"><span class="pick-num">{p['n']}</span><div><span class="best">{e(p['best'])}</span><h3>{e(p['name'])}</h3></div></div>
   <p>{e(p['why'])}</p>
   <div class="pick-grid"><div class="yes"><b>Great for</b>{e(p['yes'])}</div><div class="no"><b>Skip if</b>{e(p['no'])}</div></div>
@@ -351,7 +353,14 @@ def build_article(a):
     rel = "../"
     url = f"{c['url']}/articles/{a['slug']}.html"
     toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _ in a["sections"])
-    picks = {k: render_pick(v) for k, v in a["picks"].items()}
+    if a["slug"] == "small-closet-organization-ideas":
+        picks = {}
+        for i, (k, v) in enumerate(a["picks"].items()):
+            key = SHOP_KEYS[i]
+            ext = "webp" if key in SHOP_PHOTOS else "svg"
+            picks[k] = render_pick(v, f"{rel}assets/img/shop/{key}.{ext}")
+    else:
+        picks = {k: render_pick(v) for k, v in a["picks"].items()}
     sections = "".join(f'<h2 id="{sid}">{e(h)}</h2>' + body.format(**picks) for sid, h, body in a["sections"])
     pin_png = OUT / "pins" / f"{a['slug']}-1.png"
     pin_rel = f"pins/{a['slug']}-1.{'png' if pin_png.exists() else 'svg'}"
