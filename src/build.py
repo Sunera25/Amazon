@@ -33,7 +33,7 @@ CONFIG = dict(
     author_bio="I'm Sunera, a writer based in Sri Lanka. I live in a small home, measure everything twice, and write the practical small-space organisation guides I couldn't find online.",
     country="Sri Lanka",
     email="sandaruwankds.21@uom.lk",
-    pinterest="",  # set once the Pinterest account exists; footer link appears then
+    pinterest="https://www.pinterest.com/maisie_rowan/",  # Nookwise Pinterest profile; footer link appears when set
     pinterest_verify="cd75d300c18ae5cb00976d172fecc410",  # Pinterest "claim website" meta tag value
     form_endpoint="",  # e.g. a Formspree URL; empty = show a "please email" message
     newsletter_endpoint="",  # your email-list provider's form action
