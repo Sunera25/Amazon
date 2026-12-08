@@ -286,14 +286,10 @@ def build_articles_index():
 SHOP_KEYS = ["hangers", "double-rod", "dividers", "bags", "door", "trays"]
 
 
-def shop_card(p, key, i):
+def shop_card(p, media, i):
     btn = ""
     if p["link"]:
         btn = f'<a class="amz-btn" href="{e(p["link"])}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon {ICON["ext"]}</a>'
-    if key in SHOP_PHOTOS:
-        media = f'<img src="assets/img/shop/{key}.webp" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600">'
-    else:
-        media = f'<img src="assets/img/shop/{key}.svg" alt="Illustration: {e(p["name"])}" loading="lazy" width="800" height="600">'
     return f"""<div class="shop-card reveal" style="--i:{i}">
   <div class="shop-media">{media}</div>
   <div class="shop-body">
@@ -306,33 +302,56 @@ def shop_card(p, key, i):
 </div>"""
 
 
+SHOP_PAGES = [
+    ("shop-closet.html", "small-closet-organization-ideas", "Closet", "closet organizers",
+     "Shop the closet organizers from the Nookwise small closet guide: slim velvet hangers, a double hanging rod, shelf dividers, storage bags and drawer trays."),
+    ("shop-fridge.html", "small-fridge-organization-ideas", "Fridge", "fridge organizers",
+     "Shop the fridge organizers from the Nookwise small fridge guide: clear bins, door bins, a turntable, shelf liners, a can dispenser and labels."),
+    ("shop-kitchen.html", "tiny-kitchen-organization-renters", "Kitchen", "kitchen organizers",
+     "Shop the kitchen organizers from the Nookwise tiny kitchen guide: shelf risers, under-shelf baskets, a pan rack, a wall rail and an under-sink organizer."),
+    ("shop-laundry.html", "small-laundry-room-organization", "Laundry", "laundry organizers",
+     "Shop the laundry organizers from the Nookwise small laundry guide: an over-the-washer shelf, a slim rolling cart, a divided hamper, a drying rack and storage jars."),
+]
+
+
 def build_shop():
-    """Category shop pages: a visual grid of the wired picks from a guide."""
-    a = next(x for x in ARTICLES if x["slug"] == "small-closet-organization-ideas")
+    """Category shop pages: a visual grid of the wired picks from each guide."""
     shop_dir = OUT / "assets" / "img" / "shop"
     shop_dir.mkdir(parents=True, exist_ok=True)
     for key in SHOP_KEYS:
         (shop_dir / f"{key}.svg").write_text(SHOP_ART[key](), encoding="utf-8")
         if key in SHOP_PHOTOS:
             (shop_dir / f"{key}.webp").write_bytes(base64.b64decode(SHOP_PHOTOS[key]))
-    cards = "".join(shop_card(p, SHOP_KEYS[i], i) for i, p in enumerate(a["picks"].values()))
-    body = f"""
+    others = " · ".join(f'<a href="{f}">{e(n)} organizers</a>' for f, _, n, _, _ in SHOP_PAGES)
+    for fname, slug, name, label, desc in SHOP_PAGES:
+        a = next(x for x in ARTICLES if x["slug"] == slug)
+        cards = ""
+        for i, (k, p) in enumerate(a["picks"].items()):
+            if slug == "small-closet-organization-ideas":
+                key = SHOP_KEYS[i]
+                if key in SHOP_PHOTOS:
+                    media = f'<img src="assets/img/shop/{key}.webp" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600">'
+                else:
+                    media = f'<img src="assets/img/shop/{key}.svg" alt="Illustration: {e(p["name"])}" loading="lazy" width="800" height="600">'
+            else:
+                media = f'<img src="assets/img/picks/{slug}-{k}.webp" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600">'
+            cards += shop_card(p, media, i)
+        body = f"""
 <section class="article-hero">{blobs()}
   <div class="wrap">
     <span class="kicker">Shop by category</span>
-    <h1 data-split>Closet <em>organizers</em></h1>
-    <p class="lede" style="color:var(--ink-2);max-width:52ch">The exact products from our small closet guide, in one place. Prices aren't shown here because they change daily — each button shows the current price on Amazon.</p>
+    <h1 data-split>{e(name)} <em>organizers</em></h1>
+    <p class="lede" style="color:var(--ink-2);max-width:52ch">The exact products from our {e(name.lower())} guide, in one place. Prices aren't shown here because they change daily — each button shows the current price on Amazon.</p>
   </div>
 </section>
 <section class="section" style="padding-top:20px"><div class="wrap">
   <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
   <div class="shop-grid">{cards}</div>
   <p style="margin-top:28px;color:var(--ink-2)">Photos are our own AI-generated images of each item type — you'll see the manufacturer's product photos on Amazon. Want the plan behind these picks? Read the full guide: <a href="articles/{a['slug']}.html">{e(a['title'])}</a>.</p>
-  <p style="color:var(--ink-2)">More shop categories are on the way: kitchen, fridge and laundry organizers.</p>
+  <p style="color:var(--ink-2)">More categories: {others}.</p>
 </div></section>"""
-    page("shop-closet.html", f"Shop closet organizers · {CONFIG['name']}",
-         "Shop the closet organizers from the Nookwise small closet guide: slim velvet hangers, a double hanging rod, shelf dividers, storage bags and drawer trays.",
-         body, active="shop-closet.html", image=f"assets/img/{a['slug']}.webp")
+        page(fname, f"Shop {label} · {CONFIG['name']}", desc,
+             body, active="shop-closet.html", image=f"assets/img/{a['slug']}.webp")
 
 
 def render_pick(p, img=""):
@@ -552,7 +571,7 @@ def render_pins_png():
 
 def build_seo():
     c = CONFIG
-    urls = ["index.html", "articles.html", "shop-closet.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
+    urls = ["index.html", "articles.html", "shop-closet.html", "shop-fridge.html", "shop-kitchen.html", "shop-laundry.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
     urls += [f"articles/{a['slug']}.html" for a in ARTICLES]
     sm = "".join(f"<url><loc>{c['url']}/{u}</loc></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
