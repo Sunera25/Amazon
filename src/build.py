@@ -20,6 +20,7 @@ import base64  # noqa: E402
 from art import cover_svg, pin_svg  # noqa: E402
 from shop_art import SHOP_ART  # noqa: E402
 from shop_photos import SHOP_PHOTOS  # noqa: E402
+from pick_photos import PICK_PHOTOS  # noqa: E402
 from content import ARTICLES  # noqa: E402
 from photos import PHOTOS  # noqa: E402
 
@@ -359,6 +360,10 @@ def build_article(a):
             key = SHOP_KEYS[i]
             ext = "webp" if key in SHOP_PHOTOS else "svg"
             picks[k] = render_pick(v, f"{rel}assets/img/shop/{key}.{ext}")
+    elif a["slug"] in PICK_PHOTOS:
+        pp = PICK_PHOTOS[a["slug"]]
+        picks = {k: (render_pick(v, f"{rel}assets/img/picks/{a['slug']}-{k}.webp") if k in pp else render_pick(v))
+                 for k, v in a["picks"].items()}
     else:
         picks = {k: render_pick(v) for k, v in a["picks"].items()}
     sections = "".join(f'<h2 id="{sid}">{e(h)}</h2>' + body.format(**picks) for sid, h, body in a["sections"])
@@ -510,6 +515,11 @@ def build_assets():
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
         '<stop stop-color="#ff6b4a"/><stop offset=".55" stop-color="#7c5cff"/><stop offset="1" stop-color="#19c79a"/></linearGradient></defs>'
         '<rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M16 30l16-14 16 14v18H16z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>')
+    picks_dir = img / "picks"
+    picks_dir.mkdir(exist_ok=True)
+    for slug, pp in PICK_PHOTOS.items():
+        for k, b64 in pp.items():
+            (picks_dir / f"{slug}-{k}.webp").write_bytes(base64.b64decode(b64))
     for a in ARTICLES:
         (img / f"{a['slug']}.svg").write_text(cover_svg(a["scene"], a["short"]))
         if a["slug"] in PHOTOS:
