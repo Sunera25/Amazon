@@ -192,12 +192,38 @@ def build_home():
       </div>
     </div>
     <div class="hero-photo reveal" style="--i:2">
-      <img src="assets/img/hero.webp" alt="A bright, organised tiny kitchen with clear jars, bins and folded towels on open shelves" width="900" height="1080">
-      <div class="chip" style="left:4%;bottom:6%">Fridge searches <b>+375%</b></div>
-      <div class="chip" style="right:4%;top:5%">No drill needed ✓</div>
+      <img class="hero-slide active" src="assets/img/hero.webp" alt="A bright, organised tiny kitchen with clear jars and bins on open shelves" width="900" height="1080">
+      <img class="hero-slide" src="assets/img/small-fridge-organization-ideas.webp" alt="An organised small fridge with clear bins" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-closet-organization-ideas.webp" alt="A tidy small closet with folded clothes and hangers" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/tiny-kitchen-organization-renters.webp" alt="A tiny kitchen with renter-friendly storage" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-laundry-room-organization.webp" alt="A small, organised laundry nook" width="900" height="1080" loading="lazy">
+      <div class="hero-dots">
+      <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
+      <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>
+      <button class="hero-dot" type="button" data-slide="2" aria-label="Show photo 3"></button>
+      <button class="hero-dot" type="button" data-slide="3" aria-label="Show photo 4"></button>
+      <button class="hero-dot" type="button" data-slide="4" aria-label="Show photo 5"></button>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+(function () {{
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  const dots = [...document.querySelectorAll('.hero-dot')];
+  if (!slides.length) return;
+  let cur = 0, timer = null;
+  function show(n) {{
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+  }}
+  function auto() {{ timer = setInterval(() => show(cur + 1), 4000); }}
+  dots.forEach(d => d.addEventListener('click', () => {{ clearInterval(timer); show(+d.dataset.slide); auto(); }}));
+  auto();
+}})();
+</script>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
 
@@ -610,11 +636,11 @@ def build_shop_all():
 <section class="section" style="padding-top:20px"><div class="wrap">
   <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
   <div class="shop-layout">
+    <aside class="filter-panel"><h3 style="margin-top:0">Types</h3><div id="subPanel"></div></aside>
     <div>
       <p id="shopCount" class="shop-count"></p>
       <div class="shop-grid" style="margin-top:10px">{cards}</div>
     </div>
-    <aside class="filter-panel"><h3 style="margin-top:0">Types</h3><div id="subPanel"></div></aside>
   </div>
   <p style="margin-top:28px;color:var(--ink-2)">Photos are our own AI-generated images of each item type — you'll see the manufacturer's product photos on Amazon.</p>
 </div></section>
