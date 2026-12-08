@@ -38,7 +38,8 @@ CONFIG = dict(
     pinterest_verify="cd75d300c18ae5cb00976d172fecc410",  # Pinterest "claim website" meta tag value
     form_endpoint="",  # e.g. a Formspree URL; empty = show a "please email" message
     newsletter_endpoint="",  # your email-list provider's form action
-    analytics=False,  # set True only after you add the tool to the privacy policy
+    analytics=True,  # Google Analytics; named in the privacy policy
+    ga_id="G-N07WZRG5KQ",  # Google Analytics 4 measurement ID
 )
 AMAZON_LINE = "As an Amazon Associate I earn from qualifying purchases."
 # --------------------------------------------------------------------------
@@ -67,6 +68,11 @@ def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
     c = CONFIG
     img = f'{c["url"]}/{image}' if image else ""
     verify = f'<meta name="p:domain_verify" content="{e(c["pinterest_verify"])}">' if c["pinterest_verify"] else ""
+    ga = ""
+    if c["ga_id"]:
+        ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={c["ga_id"]}"></script>'
+              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}'
+              f'gtag("js",new Date());gtag("config","{c["ga_id"]}");</script>')
     return f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -83,6 +89,7 @@ def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
 {f'<meta property="og:image" content="{img}">' if img else ''}
 <meta name="twitter:card" content="summary_large_image">
 {verify}
+{ga}
 {extra}
 <meta name="theme-color" content="#fbf7f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0d16" media="(prefers-color-scheme: dark)">
@@ -521,7 +528,7 @@ def build_static_pages():
 <li><strong>Pinterest</strong>: if you use a "Save to Pinterest" link, Pinterest's privacy policy applies on their site.</li>
 <li><strong>Netlify</strong>: this site is hosted on Netlify, and the contact and newsletter forms are processed by Netlify Forms. Form submissions are stored there so I can read and reply to them.</li>
 <li><strong>Google Fonts</strong>: fonts are loaded from Google's servers, which receive your IP address to deliver them.</li>
-<li><strong>Analytics</strong>: {'this site uses an analytics tool to count visits; it is named here.' if c['analytics'] else "this site doesn't currently use analytics. If that changes, the tool will be named here before it's added."}</li>
+<li><strong>Analytics</strong>: {'this site uses Google Analytics to count visits and see which pages are popular. Google sets cookies and reports anonymous, aggregated statistics.' if c['analytics'] else "this site doesn't currently use analytics. If that changes, the tool will be named here before it's added."}</li>
 </ul>
 <h2>How I use information</h2>
 <p>To reply to messages, send the newsletter you asked for, keep the site secure, and understand which guides are useful. I don't sell your personal information.</p>
