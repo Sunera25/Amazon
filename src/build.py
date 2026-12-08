@@ -33,7 +33,7 @@ CONFIG = dict(
     author="Sunera Sandaruwan",
     author_bio="I'm Sunera, a writer based in Sri Lanka. I live in a small home, measure everything twice, and write the practical small-space organisation guides I couldn't find online.",
     country="Sri Lanka",
-    email="sandaruwankds.21@uom.lk",
+    email="sunerasandaruwan1@gmail.com",
     pinterest="https://www.pinterest.com/maisie_rowan/",  # Nookwise Pinterest profile; footer link appears when set
     pinterest_verify="cd75d300c18ae5cb00976d172fecc410",  # Pinterest "claim website" meta tag value
     form_endpoint="",  # e.g. a Formspree URL; empty = show a "please email" message
@@ -60,7 +60,7 @@ ICON = dict(
     leaf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></svg>',
 )
 
-NAV = [("index.html", "Home"), ("articles.html", "Articles"), ("shop-closet.html", "Shop"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("articles.html", "Articles"), ("shop.html", "Shop"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
 def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
@@ -191,19 +191,10 @@ def build_home():
         <a class="btn btn-ghost" href="about.html">How we choose</a>
       </div>
     </div>
-    <div class="shelf-scene reveal" style="--i:2" data-tilt aria-hidden="true">
-      <div class="board"></div><div class="board"></div><div class="board"></div>
-      <div class="item" style="left:14%;top:18%;width:22%;height:17%;background:var(--coral);animation-delay:.3s,0s"></div>
-      <div class="item" style="left:40%;top:22%;width:16%;height:13%;background:var(--sun);animation-delay:.45s,-2s"></div>
-      <div class="item" style="left:60%;top:14%;width:24%;height:21%;background:var(--violet);animation-delay:.6s,-4s"></div>
-      <div class="item" style="left:14%;top:44%;width:14%;height:17%;background:var(--mint);animation-delay:.75s,-1s"></div>
-      <div class="item" style="left:32%;top:48%;width:30%;height:13%;background:var(--ink);opacity:.85;animation-delay:.9s,-3s"></div>
-      <div class="item" style="left:66%;top:42%;width:18%;height:19%;background:var(--coral);opacity:.75;animation-delay:1.05s,-5s"></div>
-      <div class="item" style="left:14%;top:72%;width:34%;height:15%;background:var(--sun);animation-delay:1.2s,-2.5s"></div>
-      <div class="item" style="left:54%;top:68%;width:14%;height:19%;background:var(--violet);opacity:.7;animation-delay:1.35s,-1.5s"></div>
-      <div class="item" style="left:71%;top:74%;width:13%;height:13%;background:var(--mint);animation-delay:1.5s,-3.5s"></div>
-      <div class="chip" style="left:-4%;bottom:12%">Fridge searches <b>+375%</b></div>
-      <div class="chip" style="right:-3%;top:6%;animation-delay:-3s">No drill needed ✓</div>
+    <div class="hero-photo reveal" style="--i:2">
+      <img src="assets/img/hero.webp" alt="A bright, organised tiny kitchen with clear jars, bins and folded towels on open shelves" width="900" height="1080">
+      <div class="chip" style="left:4%;bottom:6%">Fridge searches <b>+375%</b></div>
+      <div class="chip" style="right:4%;top:5%">No drill needed ✓</div>
     </div>
   </div>
 </section>
@@ -351,7 +342,7 @@ def build_shop():
   <p style="color:var(--ink-2)">More categories: {others}.</p>
 </div></section>"""
         page(fname, f"Shop {label} · {CONFIG['name']}", desc,
-             body, active="shop-closet.html", image=f"assets/img/{a['slug']}.webp")
+             body, active="shop.html", image=f"assets/img/{a['slug']}.webp")
 
 
 def render_pick(p, img=""):
@@ -547,6 +538,9 @@ def build_assets():
             (pins / f"{a['slug']}-{v+1}.svg").write_text(
                 pin_svg(a["scene"], a["tag"] + " · small spaces", headline, CONFIG["domain"], v))
 
+    if "hero" in PHOTOS:
+        (img / "hero.webp").write_bytes(base64.b64decode(PHOTOS["hero"]))
+
 
 def render_pins_png():
     """Rasterise pins at 1000x1500 with headless Chrome so fonts render exactly."""
@@ -569,9 +563,95 @@ def render_pins_png():
     tmp.unlink(missing_ok=True)
 
 
+
+SUBCATS = {
+    "small-closet-organization-ideas": ["Hangers", "Closet rods", "Shelf dividers", "Storage bags", "Door organisers", "Drawer organisers"],
+    "small-fridge-organization-ideas": ["Storage bins", "Door bins", "Turntables", "Shelf liners", "Can dispensers", "Labels"],
+    "tiny-kitchen-organization-renters": ["Shelf risers", "Hanging baskets", "Pan and lid racks", "Wall rails", "Door organisers", "Under-sink organisers"],
+    "small-laundry-room-organization": ["Over-washer shelves", "Rolling carts", "Hampers", "Drying racks", "Machine-top mats", "Storage jars"],
+}
+SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
+             ("fridge", "Fridge", "small-fridge-organization-ideas"),
+             ("kitchen", "Kitchen", "tiny-kitchen-organization-renters"),
+             ("laundry", "Laundry", "small-laundry-room-organization")]
+
+
+def build_shop_all():
+    """One shop page: category dropdown + subcategory tick boxes (all ticked by default)."""
+    cards = ""
+    for cat, label, slug in SHOP_CATS:
+        a = next(x for x in ARTICLES if x["slug"] == slug)
+        for i, (k, p) in enumerate(a["picks"].items()):
+            if slug == "small-closet-organization-ideas":
+                key = SHOP_KEYS[i]
+                if key in SHOP_PHOTOS:
+                    media = f'<img src="assets/img/shop/{key}.webp" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600">'
+                else:
+                    media = f'<img src="assets/img/shop/{key}.svg" alt="Illustration: {e(p["name"])}" loading="lazy" width="800" height="600">'
+            else:
+                media = f'<img src="assets/img/picks/{slug}-{k}.webp" alt="Photo: {e(p["name"])}" loading="lazy" width="900" height="600">'
+            card_html = shop_card(p, media, i)
+            card_html = card_html.replace('<div class="shop-card reveal"',
+                                          f'<div class="shop-card reveal" data-cat="{cat}" data-sub="{e(SUBCATS[slug][i])}"', 1)
+            cards += card_html
+    options = '<option value="all">All categories</option>' + "".join(
+        f'<option value="{c}">{l}</option>' for c, l, _ in SHOP_CATS)
+    subs_json = json.dumps({c: SUBCATS[s] for c, _, s in SHOP_CATS})
+    body = f"""
+<section class="article-hero">{blobs()}
+  <div class="wrap">
+    <span class="kicker">Shop</span>
+    <h1 data-split>Shop <em>organisers</em></h1>
+    <p class="lede" style="color:var(--ink-2);max-width:56ch">Every product from our guides in one place. Choose a category from the dropdown, then tick the types you want on the right — everything is ticked by default. Prices aren't shown here because they change daily; each button shows the current price on Amazon.</p>
+    <label class="cat-label" for="catSelect">Category</label>
+    <select id="catSelect" class="cat-select">{options}</select>
+  </div>
+</section>
+<section class="section" style="padding-top:20px"><div class="wrap">
+  <div class="disclosure-box">{ICON['info']}<p>This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. {AMAZON_LINE} <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p></div>
+  <div class="shop-layout">
+    <div>
+      <p id="shopCount" class="shop-count"></p>
+      <div class="shop-grid" style="margin-top:10px">{cards}</div>
+    </div>
+    <aside class="filter-panel"><h3 style="margin-top:0">Types</h3><div id="subPanel"></div></aside>
+  </div>
+  <p style="margin-top:28px;color:var(--ink-2)">Photos are our own AI-generated images of each item type — you'll see the manufacturer's product photos on Amazon.</p>
+</div></section>
+<script>
+const SUBS = {subs_json};
+const CATNAMES = {{"closet": "Closet", "fridge": "Fridge", "kitchen": "Kitchen", "laundry": "Laundry"}};
+const sel = document.getElementById('catSelect');
+const panel = document.getElementById('subPanel');
+const cards = [...document.querySelectorAll('.shop-card')];
+const count = document.getElementById('shopCount');
+function renderPanel() {{
+  const cats = sel.value === 'all' ? Object.keys(SUBS) : [sel.value];
+  panel.innerHTML = cats.map(c => '<div class="sub-group"><h4>' + CATNAMES[c] + '</h4>' +
+    SUBS[c].map(s => '<label class="sub-check"><input type="checkbox" data-cat="' + c + '" value="' + s + '" checked> ' + s + '</label>').join('') + '</div>').join('');
+  panel.querySelectorAll('input').forEach(cb => cb.addEventListener('change', apply));
+}}
+function apply() {{
+  const checked = new Set([...panel.querySelectorAll('input:checked')].map(cb => cb.dataset.cat + '|' + cb.value));
+  let n = 0;
+  cards.forEach(card => {{
+    const show = (sel.value === 'all' || card.dataset.cat === sel.value) && checked.has(card.dataset.cat + '|' + card.dataset.sub);
+    card.style.display = show ? '' : 'none';
+    if (show) n++;
+  }});
+  count.textContent = 'Showing ' + n + (n === 1 ? ' product' : ' products');
+}}
+sel.addEventListener('change', () => {{ renderPanel(); apply(); }});
+renderPanel(); apply();
+</script>"""
+    page("shop.html", f"Shop organisers · {CONFIG['name']}",
+         "Shop all Nookwise organisers in one place: closet, fridge, kitchen and laundry storage picks with a category dropdown and type filters.",
+         body, active="shop.html", image="assets/img/hero.webp")
+
+
 def build_seo():
     c = CONFIG
-    urls = ["index.html", "articles.html", "shop-closet.html", "shop-fridge.html", "shop-kitchen.html", "shop-laundry.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
+    urls = ["index.html", "articles.html", "shop.html", "shop-closet.html", "shop-fridge.html", "shop-kitchen.html", "shop-laundry.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
     urls += [f"articles/{a['slug']}.html" for a in ARTICLES]
     sm = "".join(f"<url><loc>{c['url']}/{u}</loc></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
@@ -585,6 +665,7 @@ if __name__ == "__main__":
     build_home()
     build_articles_index()
     build_shop()
+    build_shop_all()
     for art in ARTICLES:
         build_article(art)
     build_static_pages()
