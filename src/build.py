@@ -652,7 +652,10 @@ const panel = document.getElementById('subPanel');
 const cards = [...document.querySelectorAll('.shop-card')];
 const count = document.getElementById('shopCount');
 function renderPanel() {{
-  const cats = sel.value === 'all' ? Object.keys(SUBS) : [sel.value];
+  const layout = document.querySelector('.shop-layout');
+  if (sel.value === 'all') {{ panel.innerHTML = ''; layout.classList.add('no-filter'); return; }}
+  layout.classList.remove('no-filter');
+  const cats = [sel.value];
   panel.innerHTML = cats.map(c => '<div class="sub-group"><h4>' + CATNAMES[c] + '</h4>' +
     SUBS[c].map(s => '<label class="sub-check"><input type="checkbox" data-cat="' + c + '" value="' + s + '" checked> ' + s + '</label>').join('') + '</div>').join('');
   panel.querySelectorAll('input').forEach(cb => cb.addEventListener('change', apply));
@@ -661,7 +664,7 @@ function apply() {{
   const checked = new Set([...panel.querySelectorAll('input:checked')].map(cb => cb.dataset.cat + '|' + cb.value));
   let n = 0;
   cards.forEach(card => {{
-    const show = (sel.value === 'all' || card.dataset.cat === sel.value) && checked.has(card.dataset.cat + '|' + card.dataset.sub);
+    const show = (sel.value === 'all' || card.dataset.cat === sel.value) && (sel.value === 'all' || checked.has(card.dataset.cat + '|' + card.dataset.sub));
     card.style.display = show ? '' : 'none';
     if (show) n++;
   }});
