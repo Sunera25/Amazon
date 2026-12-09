@@ -160,7 +160,67 @@ def closet(k="closet"):
 {shoes}"""
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet}
+def bathroom(k="bathroom"):
+    """Small bathroom: over-toilet cabinet, sink, mirror and towel."""
+    bottles = "".join(
+        f'<rect x="{600+i*72}" y="{330 - (i%2)*24}" width="46" height="{84 + (i%2)*24}" rx="12" fill="{c}"/>'
+        f'<rect x="{612+i*72}" y="{312 - (i%2)*24}" width="22" height="18" rx="5" fill="{INK}" opacity=".8"/>'
+        for i, c in enumerate([CORAL, MINT, SUN, VIOLET]))
+    towels = "".join(
+        f'<rect x="{880+i*86}" y="330" width="66" height="96" rx="12" fill="{c}" opacity=".9"/>'
+        for i, c in enumerate([SUN, CORAL, MINT]))
+    return _bg(k, "#cdeffd", "#d9f5e6") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="520" y="140" width="560" height="300" rx="28" fill="#fff"/>
+  <rect x="520" y="440" width="560" height="26" rx="10" fill="#dfe9f5"/>
+</g>
+<rect x="556" y="470" width="60" height="330" rx="14" fill="#c9d8ea"/>
+<rect x="984" y="470" width="60" height="330" rx="14" fill="#c9d8ea"/>
+<rect x="640" y="690" width="320" height="120" rx="26" fill="#fff"/>
+<rect x="690" y="716" width="220" height="60" rx="20" fill="#eef4ff"/>
+{bottles}{towels}
+<circle cx="1240" cy="300" r="120" fill="#fff"/>
+<circle cx="1240" cy="300" r="96" fill="#bfe6ff"/>
+<rect x="1180" y="470" width="120" height="16" rx="8" fill="#dfe9f5"/>
+<rect x="1204" y="500" width="30" height="90" rx="10" fill="{CORAL}"/>
+<rect x="1248" y="500" width="30" height="90" rx="10" fill="{MINT}"/>
+<rect x="300" y="560" width="130" height="240" rx="18" fill="{VIOLET}" opacity=".85"/>
+<rect x="300" y="600" width="130" height="14" fill="#fff" opacity=".7"/>
+<rect x="300" y="690" width="130" height="14" fill="#fff" opacity=".7"/>"""
+
+
+def entryway(k="entryway"):
+    """Narrow entryway: door, bench, shoe cabinet and wall hooks."""
+    shoes = "".join(
+        f'<path d="M{600+i*96} 806 q6 -26 34 -26 l44 0 q22 0 22 26 z" fill="{c}"/>'
+        for i, c in enumerate([CORAL, VIOLET, MINT, SUN]))
+    boxes = "".join(
+        f'<rect x="{1010}" y="{560-i*86}" width="220" height="76" rx="12" fill="#fff" opacity=".92"/>'
+        f'<rect x="{1030}" y="{584-i*86}" width="120" height="14" rx="7" fill="{c}"/>'
+        for i, c in enumerate([MINT, SUN, CORAL]))
+    hooks = "".join(
+        f'<circle cx="{640+i*70}" cy="330" r="12" fill="{INK}"/>'
+        f'<path d="M{640+i*70} 342 q0 44 -18 62" stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+        for i in range(4))
+    return _bg(k, "#ffe9c9", "#ffd2c2") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="240" y="120" width="300" height="700" rx="20" fill="#fff"/>
+  <rect x="272" y="152" width="236" height="300" rx="14" fill="#ffe1a8"/>
+  <circle cx="486" cy="500" r="14" fill="{INK}"/>
+</g>
+<rect x="600" y="300" width="330" height="18" rx="9" fill="#fff"/>
+{hooks}
+<rect x="616" y="420" width="90" height="130" rx="16" fill="{CORAL}" opacity=".9"/>
+<rect x="736" y="420" width="90" height="150" rx="16" fill="{VIOLET}" opacity=".9"/>
+<g filter="url(#soft-{k})">
+  <rect x="580" y="640" width="480" height="60" rx="16" fill="#fff"/>
+  <rect x="600" y="700" width="440" height="110" rx="14" fill="#f6ead9"/>
+</g>
+{shoes}{boxes}
+<rect x="1010" y="640" width="220" height="170" rx="14" fill="{SUN}" opacity=".55"/>"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway}
 
 
 def cover_svg(scene, title):

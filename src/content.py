@@ -300,4 +300,146 @@ ARTICLES = [
                           link="https://www.amazon.com/dp/B08KXKVT4K?tag=nookwise0a-20"),
         },
     ),
+# ------------------------------------------------------------------
+    dict(
+        slug="small-bathroom-organization-ideas",
+        scene="bathroom",
+        tag="Bathroom",
+        color="var(--violet)",
+        title="Small Bathroom Organization Ideas That Give You Counter Space Back",
+        short="Small Bathroom Organization Ideas",
+        description="Small bathroom organization ideas for rentals and tiny ensuites: over-toilet storage, no-drill shower shelves, slim cabinets and back-of-door storage.",
+        date="2026-12-09",
+        minutes=9,
+        pins=["Small Bathroom Organization Ideas for Rentals",
+              "No-Drill Shower Storage That Actually Holds",
+              "Tiny Bathroom, Clear Counter"],
+        intro="""<p>A small bathroom fails in a predictable way: everything ends up on the counter around the sink, because there's nowhere else for it to go. The room itself usually has plenty of storage — it's just vertical, hidden behind the door, or floating above the toilet where nobody thinks to look.</p>
+<p>This guide works through a small bathroom zone by zone: <strong>above the toilet, inside the shower, the gap beside the sink, the counter itself, and the back of the door</strong>. Almost everything is freestanding or adhesive, so renters keep their deposit.</p>""",
+        sections=[
+            ("above-toilet", "Use the wall above the toilet", """
+<p>The space above the toilet is the biggest wasted wall in most small bathrooms. A cabinet or rack that straddles the tank turns it into a linen cupboard: spare towels, toilet paper and cleaning supplies all live there instead of under the sink.</p>
+<div class="callout"><p><strong>Measure first.</strong> Check the height from the floor to where a cabinet top would sit, and leave enough room above the tank lid to lift it off for repairs.</p></div>""" + "{pick1}"),
+            ("shower", "Get bottles off the shower floor", """
+<p>Shampoo bottles on the shower floor or tub edge look messy and grow slime underneath. Two fixes, depending on your walls: a <strong>hanging caddy</strong> over the shower head needs no fitting at all, while <strong>adhesive shelves</strong> spread bottles along the wall and hold more.</p>""" + "{pick2}{pick3}"),
+            ("gap", "Fill the gap beside the sink or toilet", """
+<p>Most small bathrooms have a 15–25 cm slot between the toilet and the vanity, or between the vanity and the wall. A <strong>slim cabinet</strong> made for that gap swallows toilet paper, wipes and cleaning bottles that otherwise crowd the counter.</p>""" + "{pick4}"),
+            ("counter", "Corral the counter, don't expand it", """
+<p>You can't make the counter bigger, but you can stop small things spreading across it. One organiser for toothbrushes and toothpaste, one tray for daily skincare, and everything else leaves the counter entirely.</p>""" + "{pick5}"),
+            ("door", "The back of the door is a storage wall", """
+<p>A bathroom door is a full-height storage surface nobody uses. An over-the-door rack holds rolled towels where a linen cupboard would — and in a small bathroom, it often replaces one.</p>""" + "{pick6}"),
+            ("routine", "The weekly 5-minute bathroom reset", """
+<p>Small bathrooms drift back to chaos faster than any other room because they're used constantly. Once a week:</p>
+<ol>
+<li>Return everything on the counter to its zone.</li>
+<li>Move nearly-empty bottles to the front of the shower caddy so they get finished.</li>
+<li>Check the over-toilet cabinet and restock paper before it runs out.</li>
+<li>Wipe the counter while it's actually clear — the whole point of the system.</li>
+</ol>"""),
+        ],
+        picks={
+            "pick1": pick(1, "Yaheetech over-the-toilet storage cabinet with glass doors", "Best over-toilet storage",
+                          "A freestanding cabinet that straddles the toilet, with glass doors that hide clutter and an adjustable shelf for towels and paper.",
+                          "Bathrooms with no linen cupboard and a standard-height toilet.",
+                          "Very low ceilings or high tanks; check the 66-inch height and tank clearance.",
+                          link="https://www.amazon.com/dp/B081YJD7G3?tag=nookwise0a-20"),
+            "pick2": pick(2, "Zenna Home rustproof hanging shower caddy", "Best hanging caddy",
+                          "Aluminium, so it won't rust, and it hooks straight over the shower head with two shelves and hooks for razors and sponges.",
+                          "Showers with a standard fixed shower head and no spare wall.",
+                          "Handheld-only showers with nowhere to hang it.",
+                          link="https://www.amazon.com/dp/B00HWQ80JS?tag=nookwise0a-20"),
+            "pick3": pick(3, "EUDELE adhesive shower caddy, 5-pack", "Best no-drill shelves",
+                          "Five rustproof stainless pieces — two caddies, soap holders and a toothbrush holder — on adhesive rated to 40 lb, with no drilling.",
+                          "Smooth tile, glass or marble shower walls in rentals.",
+                          "Textured tile or painted walls, where adhesive pads won't grip.",
+                          link="https://www.amazon.com/dp/B0BLSCY6PR?tag=nookwise0a-20"),
+            "pick4": pick(4, "Hzuaneri slim bathroom storage cabinet", "Best for the toilet–sink gap",
+                          "About 8 inches wide with open shelves, a closed compartment and a toilet-paper holder, on wheels so it pulls out for cleaning.",
+                          "Gaps of roughly 20 cm beside the toilet or vanity.",
+                          "Bathrooms with no floor gap at all; measure before ordering.",
+                          link="https://www.amazon.com/dp/B0C27SCBNK?tag=nookwise0a-20"),
+            "pick5": pick(5, "OXO Good Grips stainless steel toothbrush organiser", "Best for the counter",
+                          "Holds four brushes and a toothpaste tube in one compact caddy, with vents top and bottom so brushes dry instead of sitting in water.",
+                          "Shared sinks and couples' bathrooms.",
+                          "Big families; buy two rather than one oversized caddy.",
+                          link="https://www.amazon.com/dp/B003M8GMUO?tag=nookwise0a-20"),
+            "pick6": pick(6, "Aetyord 6-tier over-the-door towel rack", "Best door storage",
+                          "Six tiers for rolled towels plus a top basket, hanging over the door with no drilling — close to a linen cupboard's worth of towels.",
+                          "Doors with a little clearance at the top.",
+                          "Doors that already bind or scrape the frame.",
+                          link="https://www.amazon.com/dp/B0DP694S2C?tag=nookwise0a-20"),
+        },
+    ),
+    # ------------------------------------------------------------------
+    dict(
+        slug="small-entryway-organization-ideas",
+        scene="entryway",
+        tag="Entryway",
+        color="var(--sun)",
+        title="Small Entryway Organization Ideas for Hallways With No Room to Spare",
+        short="Small Entryway Organization Ideas",
+        description="Small entryway organization for narrow hallways and studio doors: slim shoe cabinets, wall hooks, a key and mail station, shoe benches and umbrella storage.",
+        date="2026-12-09",
+        minutes=9,
+        pins=["Small Entryway Organization Ideas That Fit Anywhere",
+              "Narrow Hallway? Steal These Shoe Storage Ideas",
+              "The 5-Minute Entryway Reset"],
+        intro="""<p>The entryway is the smallest working space in most homes: shoes, coats, keys, mail and bags all land in the same square metre, usually in a pile by the door. In a narrow hallway or a studio where the door opens into the living room, there isn't even a square metre to spare.</p>
+<p>The system that works is a <strong>landing strip</strong>: one home for shoes, one for coats, one small station for keys and mail, all within arm's reach of the door. Everything below is slim, wall-mounted or both.</p>""",
+        sections=[
+            ("shoes-first", "Shoes first: hide them in a slim cabinet", """
+<p>Shoes are 80% of entryway mess. A <strong>flip-drawer shoe cabinet</strong> only about 25 cm deep hides a family's everyday pairs behind doors, so the hallway reads as furniture, not a shoe pile. Keep the top surface clear for keys — or better, give keys their own station below.</p>""" + "{pick1}"),
+            ("coats", "Coats go on the wall, not a stand", """
+<p>A freestanding coat stand eats floor space a narrow hallway doesn't have. A <strong>wall-mounted rack</strong> holds the same coats in zero floor space. Mount it at a height where coat hems clear the shoe cabinet.</p>
+<div class="callout"><p><strong>Renting?</strong> If you can't screw into the wall, an over-the-door hook rack on the nearest door does the same job with no holes at all.</p></div>""" + "{pick2}"),
+            ("drop-zone", "Build a drop zone for keys and mail", """
+<p>Keys and mail cause the daily scavenger hunt. One small wall station — <strong>hooks for keys, a slot for mail, a shelf for wallet and sunglasses</strong> — ends it. Everything you grab on the way out lives in one 40 cm stretch of wall.</p>""" + "{pick3}"),
+            ("bench", "A bench that earns its footprint", """
+<p>If there's width for one piece of furniture, make it a <strong>shoe bench</strong>: somewhere to sit while putting shoes on, with the shoes stored underneath or inside it. It replaces both a chair and a shoe rack.</p>""" + "{pick4}"),
+            ("overflow", "Overflow shoes: stack them where you can see them", """
+<p>Everyday pairs live by the door; the rest shouldn't. <strong>Clear stackable boxes</strong> turn off-season and occasional shoes into a tidy stack in a closet or under the bed, and because they're clear, you actually wear them again.</p>""" + "{pick5}"),
+            ("wet-gear", "Give wet gear a corner", """
+<p>Wet umbrellas propped against a wall wreck paint and floors. A <strong>slim umbrella stand with a drip tray</strong> takes one corner — about 20 cm square — and keeps the water contained.</p>""" + "{pick6}"),
+            ("reset", "The 5-minute entryway reset", """
+<p>Entryways drift daily, so the reset is short and frequent:</p>
+<ol>
+<li>Any pair of shoes past the household limit goes to the clear boxes.</li>
+<li>Mail gets sorted at the station, not carried further into the home.</li>
+<li>Coats not worn this week move to a bedroom closet.</li>
+<li>Keys back on their hooks — every night, no exceptions.</li>
+</ol>"""),
+        ],
+        picks={
+            "pick1": pick(1, "Nicetree slim shoe cabinet with 2 flip drawers", "Best shoe storage",
+                          "Only about 9.5 inches deep, with flip drawers that hide everyday pairs and a top surface that works as a console.",
+                          "Narrow hallways and studio entrances.",
+                          "Mostly tall boots; flip drawers are sized for shoes.",
+                          link="https://www.amazon.com/dp/B0DSBRW7WN?tag=nookwise0a-20"),
+            "pick2": pick(2, "Amazon Basics wall-mounted coat rack, 5 hooks", "Best wall hooks",
+                          "Five double hooks on a wood plank, each holding up to 5 lb — coats up top, bags below, in zero floor space.",
+                          "Entryways with a free stretch of wall by the door.",
+                          "Renters who can't use screws; choose an over-door rack instead.",
+                          link="https://www.amazon.com/dp/B07L2XBB4R?tag=nookwise0a-20"),
+            "pick3": pick(3, "Dahey key holder and mail organiser with shelf", "Best drop zone",
+                          "A mail slot, four double key hooks and a small top shelf for wallet and sunglasses — the whole grab-and-go station in one piece.",
+                          "Households that lose keys or drown in hallway mail.",
+                          "Hanging heavy coats; it's sized for keys and letters.",
+                          link="https://www.amazon.com/dp/B07SYNVVQN?tag=nookwise0a-20"),
+            "pick4": pick(4, "Haotian shoe storage bench with cushion", "Best seat + storage",
+                          "A cushioned seat over a flip-drawer shoe cabinet, made for narrow entryways where you sit to put shoes on.",
+                          "Entries around 80 cm wide or more.",
+                          "Very tight halls; measure the width before ordering.",
+                          link="https://www.amazon.com/dp/B09RF427J4?tag=nookwise0a-20"),
+            "pick5": pick(5, "Kuject clear stackable shoe boxes, 12-pack", "Best for overflow shoes",
+                          "Clear, foldable boxes that stack into a stable tower, so off-season pairs stay visible instead of forgotten in bags.",
+                          "Sneaker collections and seasonal shoes stored in a closet.",
+                          "The two pairs you wear every day; keep those by the door.",
+                          link="https://www.amazon.com/dp/B09VC2TWQ8?tag=nookwise0a-20"),
+            "pick6": pick(6, "SONGMICS umbrella stand with drip tray", "Best for wet gear",
+                          "A square steel stand that fits a corner, with a detachable drip tray and hooks for folding umbrellas and canes.",
+                          "Rainy climates and homes with a free entryway corner.",
+                          "Entries with no floor corner at all; wall-mount hooks instead.",
+                          link="https://www.amazon.com/dp/B0C85BSLJJ?tag=nookwise0a-20"),
+        },
+    ),
 ]

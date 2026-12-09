@@ -204,6 +204,8 @@ def build_home():
       <img class="hero-slide" src="assets/img/small-closet-organization-ideas.webp" alt="A tidy small closet with folded clothes and hangers" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/tiny-kitchen-organization-renters.webp" alt="A tiny kitchen with renter-friendly storage" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-laundry-room-organization.webp" alt="A small, organised laundry nook" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-bathroom-organization-ideas.webp" alt="A small, organised bathroom with over-toilet storage" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-entryway-organization-ideas.webp" alt="A tidy small entryway with a shoe cabinet and wall hooks" width="900" height="1080" loading="lazy">
       <div class="hero-dots">
       <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
       <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>
@@ -335,6 +337,10 @@ SHOP_PAGES = [
      "Shop the kitchen organizers from the Nookwise tiny kitchen guide: shelf risers, under-shelf baskets, a pan rack, a wall rail and an under-sink organizer."),
     ("shop-laundry.html", "small-laundry-room-organization", "Laundry", "laundry organizers",
      "Shop the laundry organizers from the Nookwise small laundry guide: an over-the-washer shelf, a slim rolling cart, a divided hamper, a drying rack and storage jars."),
+    ("shop-bathroom.html", "small-bathroom-organization-ideas", "Bathroom", "bathroom organizers",
+     "Shop the bathroom organizers from the Nookwise small bathroom guide: an over-toilet cabinet, shower caddies, no-drill shelves, a slim cabinet and a towel rack."),
+    ("shop-entryway.html", "small-entryway-organization-ideas", "Entryway", "entryway organizers",
+     "Shop the entryway organizers from the Nookwise small entryway guide: a slim shoe cabinet, wall hooks, a key and mail station, a shoe bench and an umbrella stand."),
 ]
 
 
@@ -602,11 +608,15 @@ SUBCATS = {
     "small-fridge-organization-ideas": ["Storage bins", "Door bins", "Turntables", "Shelf liners", "Can dispensers", "Labels"],
     "tiny-kitchen-organization-renters": ["Shelf risers", "Hanging baskets", "Pan and lid racks", "Wall rails", "Door organisers", "Under-sink organisers"],
     "small-laundry-room-organization": ["Over-washer shelves", "Rolling carts", "Hampers", "Drying racks", "Machine-top mats", "Storage jars"],
+    "small-bathroom-organization-ideas": ["Over-toilet storage", "Shower caddies", "Adhesive shelves", "Slim cabinets", "Counter organisers", "Towel racks"],
+    "small-entryway-organization-ideas": ["Shoe cabinets", "Coat racks", "Key & mail holders", "Shoe benches", "Shoe boxes", "Umbrella stands"],
 }
 SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("fridge", "Fridge", "small-fridge-organization-ideas"),
              ("kitchen", "Kitchen", "tiny-kitchen-organization-renters"),
-             ("laundry", "Laundry", "small-laundry-room-organization")]
+             ("laundry", "Laundry", "small-laundry-room-organization"),
+             ("bathroom", "Bathroom", "small-bathroom-organization-ideas"),
+             ("entryway", "Entryway", "small-entryway-organization-ideas")]
 
 
 def build_shop_all():
