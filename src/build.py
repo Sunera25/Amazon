@@ -206,6 +206,10 @@ def build_home():
       <img class="hero-slide" src="assets/img/small-laundry-room-organization.webp" alt="A small, organised laundry nook" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-bathroom-organization-ideas.webp" alt="A small, organised bathroom with over-toilet storage" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-entryway-organization-ideas.webp" alt="A tidy small entryway with a shoe cabinet and wall hooks" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-pantry-organization-ideas.webp" alt="A small pantry with clear containers and labelled baskets" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/under-bed-storage-ideas-small-bedrooms.webp" alt="Under-bed storage boxes sliding out from under a bed" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-home-office-desk-organization.webp" alt="A small tidy desk with a monitor riser and drawers" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-bedroom-organization-ideas.webp" alt="A small organised bedroom with a dresser and storage cubes" width="900" height="1080" loading="lazy">
       <div class="hero-dots">
       <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
       <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>
@@ -341,6 +345,14 @@ SHOP_PAGES = [
      "Shop the bathroom organizers from the Nookwise small bathroom guide: an over-toilet cabinet, shower caddies, no-drill shelves, a slim cabinet and a towel rack."),
     ("shop-entryway.html", "small-entryway-organization-ideas", "Entryway", "entryway organizers",
      "Shop the entryway organizers from the Nookwise small entryway guide: a slim shoe cabinet, wall hooks, a key and mail station, a shoe bench and an umbrella stand."),
+    ("shop-pantry.html", "small-pantry-organization-ideas", "Pantry", "pantry organizers",
+     "Shop the pantry organizers from the Nookwise small pantry guide: airtight containers, a tiered rack, a door organiser, a turntable, baskets and labels."),
+    ("shop-underbed.html", "under-bed-storage-ideas-small-bedrooms", "Under-bed", "under-bed storage",
+     "Shop the under-bed storage from the Nookwise under-bed guide: soft bags, vacuum bags, rolling frames, a shoe organiser, garment bags and a hard tote."),
+    ("shop-desk.html", "small-home-office-desk-organization", "Desk", "desk organizers",
+     "Shop the desk organizers from the Nookwise small desk guide: bamboo drawers, a monitor riser, wall files, drawer trays, paper trays and a cable box."),
+    ("shop-bedroom.html", "small-bedroom-organization-ideas", "Bedroom", "bedroom organizers",
+     "Shop the bedroom organizers from the Nookwise small bedroom guide: drawer dividers, a bedside caddy, a clip-on shelf, jewellery storage, cubes and a vanity spinner."),
 ]
 
 
@@ -610,13 +622,21 @@ SUBCATS = {
     "small-laundry-room-organization": ["Over-washer shelves", "Rolling carts", "Hampers", "Drying racks", "Machine-top mats", "Storage jars"],
     "small-bathroom-organization-ideas": ["Over-toilet storage", "Shower caddies", "Adhesive shelves", "Slim cabinets", "Counter organisers", "Towel racks"],
     "small-entryway-organization-ideas": ["Shoe cabinets", "Coat racks", "Key & mail holders", "Shoe benches", "Shoe boxes", "Umbrella stands"],
+    "small-pantry-organization-ideas": ["Airtight containers", "Tiered racks", "Door organisers", "Turntables", "Baskets", "Labels"],
+    "under-bed-storage-ideas-small-bedrooms": ["Storage bags", "Vacuum bags", "Rolling storage", "Garment bags", "Shoe organisers", "Storage totes"],
+    "small-home-office-desk-organization": ["Desktop drawers", "Cable boxes", "Monitor risers", "Wall files", "Drawer trays", "Paper trays"],
+    "small-bedroom-organization-ideas": ["Drawer dividers", "Bedside caddies", "Jewellery organisers", "Storage cubes", "Vanity organisers", "Clip-on shelves"],
 }
 SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("fridge", "Fridge", "small-fridge-organization-ideas"),
              ("kitchen", "Kitchen", "tiny-kitchen-organization-renters"),
              ("laundry", "Laundry", "small-laundry-room-organization"),
              ("bathroom", "Bathroom", "small-bathroom-organization-ideas"),
-             ("entryway", "Entryway", "small-entryway-organization-ideas")]
+             ("entryway", "Entryway", "small-entryway-organization-ideas"),
+             ("pantry", "Pantry", "small-pantry-organization-ideas"),
+             ("underbed", "Under-bed", "under-bed-storage-ideas-small-bedrooms"),
+             ("desk", "Desk", "small-home-office-desk-organization"),
+             ("bedroom", "Bedroom", "small-bedroom-organization-ideas")]
 
 
 def build_shop_all():

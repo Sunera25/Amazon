@@ -220,7 +220,94 @@ def entryway(k="entryway"):
 <rect x="1010" y="640" width="220" height="170" rx="14" fill="{SUN}" opacity=".55"/>"""
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway}
+def pantry(k="pantry"):
+    """Pantry shelves with jars, containers and baskets."""
+    jars = "".join(
+        f'<rect x="{520+i*88}" y="{300 - (i%3)*16}" width="64" height="{120 + (i%3)*16}" rx="12" fill="{c}"/>'
+        f'<rect x="{520+i*88}" y="{286 - (i%3)*16}" width="64" height="18" rx="6" fill="{INK}" opacity=".85"/>'
+        for i, c in enumerate([CORAL, MINT, SUN, VIOLET, CORAL, MINT]))
+    cans = "".join(
+        f'<rect x="{540+i*80}" y="520" width="58" height="86" rx="10" fill="{c}"/>'
+        f'<rect x="{540+i*80}" y="520" width="58" height="16" rx="6" fill="#fff" opacity=".7"/>'
+        for i, c in enumerate([SUN, VIOLET, CORAL, MINT, SUN, VIOLET]))
+    return _bg(k, "#ffe9c9", "#d7f2e2") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="480" y="180" width="640" height="560" rx="26" fill="#fff"/>
+</g>
+<rect x="500" y="420" width="600" height="22" rx="8" fill="#e8dcc8"/>
+<rect x="500" y="612" width="600" height="22" rx="8" fill="#e8dcc8"/>
+{jars}
+{cans}
+<rect x="1010" y="470" width="90" height="130" rx="14" fill="{SUN}"/>
+<rect x="1024" y="446" width="62" height="24" rx="8" fill="{INK}" opacity=".8"/>"""
+
+
+def underbed(k="underbed"):
+    """Bed frame with storage boxes sliding underneath."""
+    boxes = "".join(
+        f'<rect x="{500+i*190}" y="640" width="170" height="96" rx="14" fill="{c}"/>'
+        f'<rect x="{500+i*190}" y="640" width="170" height="26" rx="12" fill="#fff" opacity=".55"/>'
+        f'<rect x="{566+i*190}" y="700" width="38" height="12" rx="6" fill="{INK}" opacity=".7"/>'
+        for i, c in enumerate([CORAL, MINT, SUN]))
+    pillows = "".join(
+        f'<rect x="{560+i*220}" y="300" width="190" height="86" rx="30" fill="#fff"/>'
+        for i in range(2))
+    return _bg(k, "#dfe9ff", "#ffe3d3") + f"""
+<rect x="440" y="560" width="720" height="80" rx="18" fill="#c9a37e"/>
+<rect x="440" y="470" width="720" height="100" rx="20" fill="#fff"/>
+{pillows}
+<rect x="440" y="380" width="720" height="110" rx="22" fill="{VIOLET}" opacity=".85"/>
+<rect x="470" y="736" width="34" height="90" rx="10" fill="#8a6844"/>
+<rect x="1096" y="736" width="34" height="90" rx="10" fill="#8a6844"/>
+{boxes}"""
+
+
+def desk(k="desk"):
+    """Small desk with monitor, drawers and a plant."""
+    return _bg(k, "#e3f6ff", "#ffe9f2") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="560" y="240" width="480" height="300" rx="18" fill="{INK}"/>
+</g>
+<rect x="584" y="264" width="432" height="252" rx="10" fill="#bfe8ff"/>
+<rect x="700" y="330" width="200" height="26" rx="8" fill="#fff" opacity=".85"/>
+<rect x="700" y="372" width="150" height="26" rx="8" fill="#fff" opacity=".6"/>
+<rect x="700" y="414" width="180" height="26" rx="8" fill="#fff" opacity=".45"/>
+<rect x="776" y="540" width="48" height="60" fill="{INK}"/>
+<rect x="470" y="640" width="660" height="34" rx="10" fill="#c9a37e"/>
+<rect x="500" y="674" width="30" height="120" fill="#8a6844"/>
+<rect x="1070" y="674" width="30" height="120" fill="#8a6844"/>
+<rect x="520" y="560" width="150" height="80" rx="12" fill="{CORAL}"/>
+<rect x="536" y="584" width="118" height="12" rx="6" fill="#fff" opacity=".8"/>
+<rect x="536" y="606" width="118" height="12" rx="6" fill="#fff" opacity=".55"/>
+<rect x="950" y="548" width="90" height="92" rx="12" fill="{MINT}"/>
+<circle cx="995" cy="520" r="34" fill="{SUN}"/>
+<rect x="986" y="470" width="18" height="40" rx="8" fill="#3d9d74"/>"""
+
+
+def bedroom(k="bedroom"):
+    """Bedroom: dresser with drawers, bedside caddy and cubes."""
+    drawers = "".join(
+        f'<rect x="520" y="{250+i*110}" width="300" height="92" rx="14" fill="#fff"/>'
+        f'<circle cx="670" cy="{296+i*110}" r="10" fill="{INK}" opacity=".7"/>'
+        for i in range(3))
+    cubes = "".join(
+        f'<rect x="{900+(i%2)*104}" y="{250+(i//2)*104}" width="92" height="92" rx="12" fill="{c}"/>'
+        for i, c in enumerate([CORAL, SUN, MINT, VIOLET]))
+    return _bg(k, "#f3e8ff", "#ffe9d6") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="490" y="220" width="360" height="380" rx="22" fill="#e8b07e"/>
+</g>
+{drawers}
+{cubes}
+<rect x="490" y="640" width="620" height="26" rx="10" fill="#c9a37e"/>
+<rect x="540" y="700" width="120" height="70" rx="16" fill="{VIOLET}"/>
+<rect x="690" y="700" width="120" height="70" rx="16" fill="{CORAL}"/>
+<rect x="840" y="700" width="120" height="70" rx="16" fill="{MINT}"/>
+<circle cx="1050" cy="660" r="30" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom}
 
 
 def cover_svg(scene, title):
