@@ -210,6 +210,7 @@ def build_home():
       <img class="hero-slide" src="assets/img/under-bed-storage-ideas-small-bedrooms.webp" alt="Under-bed storage boxes sliding out from under a bed" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-home-office-desk-organization.webp" alt="A small tidy desk with a monitor riser and drawers" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-bedroom-organization-ideas.webp" alt="A small organised bedroom with a dresser and storage cubes" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/new-year-tidy-home-reset.webp" alt="A calm, tidy small home ready for the new year" width="900" height="1080" loading="lazy">
       <div class="hero-dots">
       <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
       <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>

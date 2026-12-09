@@ -454,3 +454,90 @@ ARTICLES.append({'slug': 'small-home-office-desk-organization', 'title': 'Small 
 
 
 ARTICLES.append({'slug': 'small-bedroom-organization-ideas', 'title': 'Small Bedroom Organization Ideas for Rooms That Are Mostly Bed', 'short': 'Small Bedroom Organization Ideas', 'description': 'Small bedroom organization ideas when there is no room for more furniture: divided drawers, a hanging bedside, jewellery on a hanger, shelf cubes and a spinning vanity.', 'tag': 'Bedroom', 'scene': 'bedroom', 'color': 'var(--violet)', 'date': '2026-12-09', 'minutes': 9, 'intro': '<p>In a small bedroom the bed takes the floor, the wardrobe takes the wall, and everything else negotiates for the leftovers. There is no room for more furniture — so the storage has to hide inside the furniture you already have.</p>\n<p>Drawers get divided, the bedside hangs instead of standing, and shelves turn into pull-out cubes. Six ideas that add storage without adding a single piece of furniture.</p>', 'sections': [('drawers', 'Divide every dresser drawer', '<p>An undivided dresser drawer is a laundry basket you close. Spring-loaded dividers turn it into rows — tees, socks, underwear — so clothes stay folded in files you can see from above, and one missing sock stops unravelling the whole drawer.</p>\n{pick1}'), ('bedside', 'No nightstand? Hang the bedside instead', '<p>When there is no floor for a nightstand, the bedside can hang: a caddy strapped to the bed rail holds phone, book, glasses and bottle. For a solid surface, a clip-on shelf clamps to the rail and takes the lamp and the water glass.</p>\n{pick2}\n{pick6}'), ('jewellery', 'Jewellery lives on a hanger, not in a pile', "<p>Necklaces tangle in drawers and earrings lose their partners. A hanging jewellery organiser takes one hanger's worth of wardrobe rail and gives every piece a clear pocket or loop of its own.</p>\n{pick3}"), ('cubes', 'Cubes turn any shelf into drawers', '<p>Open shelves and wardrobe shelves collect heaps. Fabric cubes turn them into pull-out drawers: one for gym kit, one for scarves, one for the chargers-and-cables diaspora. Pull, grab, slide back.</p>\n{pick4}'), ('vanity', 'A spinning vanity for the dresser top', '<p>The dresser top is prime real estate that bottles colonise. A compact rotating organiser corrals daily makeup and skincare into one footprint, and a spin replaces the morning rummage.</p>\n{pick5}\n<div class="callout"><p><strong>The one-in rule.</strong> A small bedroom stays tidy when the dresser top has a hard border: what does not fit in the organiser lives somewhere else.</p></div>'), ('reset', 'The 5-minute nightly reset', '<p>Clothes to the wardrobe or the wash basket, jewellery to its hanger, the bedside caddy loaded for the night. Five minutes, and the smallest room in the home wakes up as the calmest.</p>')], 'picks': {'pick1': {'n': 1, 'name': 'Utoplike bamboo drawer dividers, 4-pack', 'best': 'Best drawer dividers', 'why': 'Spring-loaded bamboo dividers that turn one deep dresser drawer into rows for tees, socks and underwear.', 'yes': 'Deep drawers where clothes slide into one pile.', 'no': 'Drawers outside the 15 to 17.7 inch fit range.', 'link': 'https://www.amazon.com/dp/B07PX4DDT8?tag=nookwise0a-20'}, 'pick2': {'n': 2, 'name': 'Lilithye bedside caddy organiser', 'best': 'Best bedside caddy', 'why': 'Straps to the bed rail and holds phone, book, glasses and water bottle where a nightstand will not fit.', 'yes': 'Bunk beds, box rooms and bed-against-the-wall setups.', 'no': 'Thick upholstered frames with no rail to strap to.', 'link': 'https://www.amazon.com/dp/B09DKPYXWH?tag=nookwise0a-20'}, 'pick3': {'n': 3, 'name': 'Umbra Little Black Dress hanging jewellery organiser', 'best': 'Best jewellery storage', 'why': 'A double-sided hanging organiser with clear pockets and loops that lives on the wardrobe rail like a garment.', 'yes': 'Necklace tangles and single earrings lost in a drawer.', 'no': 'Chunky statement pieces; the pockets are jewellery scale.', 'link': 'https://www.amazon.com/dp/B005OQFLM2?tag=nookwise0a-20'}, 'pick4': {'n': 4, 'name': 'Amazon Basics fabric storage cubes, 6-pack', 'best': 'Best shelf cubes', 'why': 'Sturdy fabric cubes that turn open shelves and wardrobe tops into tidy pull-out drawers.', 'yes': 'Open shelving and wardrobe shelves.', 'no': 'Cube units over 11 inches; check your shelf size.', 'link': 'https://www.amazon.com/dp/B09TTS4WKJ?tag=nookwise0a-20'}, 'pick5': {'n': 5, 'name': 'Masirs small rotating makeup organiser', 'best': 'Best vanity organiser', 'why': "A compact spinning caddy that keeps daily makeup and skincare within one hand's reach on the dresser top.", 'yes': 'Dresser-top clutter in small bedrooms.', 'no': 'Full skincare collections; it is daily-driver size.', 'link': 'https://www.amazon.com/dp/B0C91RMSLD?tag=nookwise0a-20'}, 'pick6': {'n': 6, 'name': 'BedShelfie bedside shelf, Cable Catch', 'best': 'Best clip-on shelf', 'why': 'A clamp-on tray that becomes a nightstand on any bed rail, with a cable catch for the charging lead.', 'yes': 'Top bunks and beds with zero floor space beside them.', 'no': 'Round rails; it clamps best on square rails.', 'link': 'https://www.amazon.com/dp/B09XLWZ1T1?tag=nookwise0a-20'}}, 'pins': ['Small Bedroom Organization Ideas That Add Storage', 'No Room for a Nightstand? Do This Instead', 'Dresser Drawers That Stay Tidy']})
+
+
+ARTICLES.append(
+dict(
+        slug="new-year-tidy-home-reset",
+        scene="home",
+        tag="Home",
+        color="var(--sun)",
+        title="The New Year Tidy Home Reset: One Room a Day for 7 Days",
+        short="New Year Tidy Home Reset: 7 Days, 7 Rooms",
+        description="A New Year tidy home reset for small homes: one room a day for 7 days, with a 30-minute routine per room, renter-friendly storage and a keep-it-tidy habit to finish.",
+        date="2026-12-09",
+        minutes=9,
+        pins=["New Year Tidy Home Reset: One Room a Day",
+              "7 Days to a Calmer Small Home",
+              "The January Reset for Small Spaces"],
+        intro="""<p>A whole-home reset sounds like a weekend lost to cleaning. Done one room a day, it is seven half-hours — and by the end of the week every room you live in has a system, not just a tidy surface.</p>
+<p>This plan is built for small homes and rentals: nothing needs drilling, nothing needs a big shop first, and each day ends with the room <em>usable</em>, not half-finished. Start it in early December and the January surge of fresh-start energy does the rest — or start it any week you need a reset.</p>
+<p>Each day follows the same rhythm: set a 30-minute timer, clear the surfaces first so you can see what you actually own, then put back only what earns its place.</p>""",
+        sections=[
+            ("prep", "Before day 1: the 15-minute setup", """
+<p>Do this once, before the week starts, and every day gets faster. You need three bags and a timer: one bag for donations, one box for things that belong in another room, and one bin bag for rubbish. Keep them by the front door all week so nothing you remove sneaks back onto a shelf.</p>
+<p>Take a quick photo of each room before you start. Small homes change slowly, and a before photo is the only honest way to see a week's progress Then pick your seven days and write them on the fridge: same time each day works best.</p>"""),
+            ("day1", "Day 1 — Entryway: the 5-minute exit", """
+<p>Everything you grab on the way out lives here, so it is the fastest win. Empty the entryway completely, then put back only what you use daily: keys, bag, coat, shoes.</p>
+<ul>
+<li>A <strong>small tray or bowl</strong> by the door for keys and change — nothing else lives in it.</li>
+<li>One hook per person, no more. Extra coats go to the closet.</li>
+<li>A <strong>slim shoe tray</strong> keeps the floor clear and the dirt in one place.</li>
+</ul>
+<p>Set a rule now: nothing is left by the door that does not belong to leaving the house. One pair of shoes per person out on the tray, the rest in the closet — and empty the key tray once a week, because receipts, coins and dead batteries collect there faster than anywhere else in the house.</p>""" + "{pick1}"),
+            ("day2", "Day 2 — Kitchen: counters back to zero", """
+<p>Clear every counter, wipe them down, and only put back what you used yesterday. Appliances you use weekly, not daily, move into a cabinet.</p>
+<p>Then fix the worst drawer: empty it, bin the broken and duplicate tools, and give the rest a <strong>drawer organiser</strong> so it stays sorted. A kitchen that starts the day at zero is a kitchen you can cook in without clearing up first.</p>
+<p>Finish with the two spots that undo a tidy kitchen fastest: the sink, which should be empty before bed, and the top of the fridge, which is storage, not a shelf for things with no home.</p>""" + "{pick2}"),
+            ("day3", "Day 3 — Fridge and pantry: the use-first sweep", """
+<p>Pull everything out of the fridge, bin what is spoiled, and move anything nearly finished into one <strong>"use first" bin</strong> on the top shelf — tonight's dinner starts there. Do the same in the pantry: group by use (breakfast, cooking, snacks) and put the oldest at the front.</p>
+<p>While everything is out, check dates properly: condiments and sauces are the usual suspects, and a half-used jar from last year is taking the space of something you will actually eat. Wipe the shelves before anything goes back, and leave one empty spot on each shelf — a full fridge looks organised for a day and then collapses, because there is nowhere to put the shopping. If your fridge guide is already set up, this is the 10-minute version of it — see our <a href="/articles/small-fridge-organization-ideas.html">fridge organisation guide</a> for the full zone system.</p>
+<p>Write the shopping list from the empty spaces, not from memory.</p>"""),
+            ("day4", "Day 4 — Closet: the backwards-hanger edit", """
+<p>Turn every hanger backwards. Over the next month, anything still backwards is a candidate to donate — but today, just do the easy half: pull out anything you know you will not wear again and bag it for donation now.</p>
+<p>Then make the closet work with what is left: matching slim hangers, a <strong>second hanging rod</strong> for shirts, and dividers on the top shelf. See our <a href="/articles/small-closet-organization-ideas.html">small closet guide</a> for the full setup.</p>
+<p>Do the floor last, because it is where the closet actually fails: shoes in pairs, nothing loose, and one bag or box for the accessories that migrate here from other rooms. From today, one in, one out — a new top means an old one leaves.</p>""" + "{pick3}"),
+            ("day5", "Day 5 — Bathroom and laundry: small spaces, big calm", """
+<p>Small wet rooms go messy fastest. Empty the cabinet under the sink, keep only what you use weekly, and contain the rest in one <strong>caddy or small basket</strong> per person.</p>
+<p>In the laundry corner, sort the system not the pile: one basket for lights, one for darks, and a <strong>slim rolling cart</strong> in the gap beside the machine for detergent and pegs. See our <a href="/articles/small-laundry-room-organization.html">small laundry room guide</a> for the vertical-storage version of this.</p>
+<p>Check dates while you are in there: medicines, sunscreen and half-used products expire quietly, and an expired bottle is just clutter with a label. One towel per person on the rail, the rest folded and stored.</p>""" + "{pick4}"),
+            ("day6", "Day 6 — Living room: one home for everything", """
+<p>The living room is where things with no home end up. Give the three usual suspects a fixed place: remotes and chargers in a <strong>small lidded basket</strong> on the shelf, books and magazines in one stack only, and a <strong>storage ottoman or lidded box</strong> for blankets and the things that migrate here from other rooms.</p>
+<p>Then set the 10-minute evening reset: every night, everything in this room goes back to its home. It is the habit that keeps days 1–5 from unravelling.</p>
+<p>Deal with cables while you are here, because they are half the visual mess: one charging spot, chargers coiled and clipped, and anything you have not plugged in for a month goes in a labelled box in a cupboard. Cap the book and magazine stack at what fits on one shelf — when it grows past that, the oldest leaves.</p>""" + "{pick5}"),
+            ("day7", "Day 7 — Desk and the keep-it-tidy habit", """
+<p>Last day, the smallest room: your desk or work corner. Clear it to zero, keep only what you used this week, and file the rest — papers in one tray, cables in one <strong>cable organiser</strong>, pens in one pot.</p>
+<p>Then write the week's one-line rule for each room on a card and stick it inside a cupboard door: entryway clear, counters at zero, use-first bin, hangers forward, one basket per person, 10-minute evening reset. A reset only lasts if the rule is shorter than the excuse.</p>
+<p>Sort the paper properly before you file it: action, file, recycle — and if a paper needs no action and you would never look for it again, it is recycling, not filing. Photograph the receipts and guarantees you need to keep, then let the paper go.</p>""" + "{pick6}"),
+            ("keep", "After the 7 days: the weekly 30 minutes", """
+<p>Keep the reset with one 30-minute session a week, same day each week: 10 minutes on the room that drifted most, 10 minutes on the fridge use-first bin, 10 minutes on laundry and surfaces. Small homes stay tidy by subtraction and by routine, not by buying more organisers.</p>
+<p>When a room slips — and one will, usually the entryway or the living room — do not redo the whole week. Run that room's day again, on its own, in 30 minutes, and it is back. That is the whole point of a one-room-a-day system: no room is ever more than one half-hour from tidy again.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "Slim shoe tray with a raised edge", "Best for the entryway",
+                          "Catches mud and water in one wipeable tray and marks the exact spot shoes belong.",
+                          "Hallways and entryways with hard floors.",
+                          "Deep-pile carpet by the door, where a tray wobbles.", link="https://www.amazon.com/dp/B0G3RQ4XKD?tag=nookwise0a-20"),
+            "pick2": pick(2, "Adjustable drawer organiser trays", "Best for the kitchen drawer",
+                          "Mix-and-match trays fit odd drawer sizes and stop utensils sliding into one pile.",
+                          "Cutlery, utensils and the junk drawer.",
+                          "Very shallow drawers under 5 cm deep; measure first.", link="https://www.amazon.com/dp/B08KXKVT4K?tag=nookwise0a-20"),
+            "pick3": pick(3, "Hanging closet rod extender", "Best space doubler",
+                          "Hooks over the existing rod to add a lower rail, with no tools — the fastest closet win in this reset.",
+                          "Shirts, skirts and folded trousers.",
+                          "Closets full of long dresses and coats.", link="https://www.amazon.com/dp/B004ZVN75U?tag=nookwise0a-20"),
+            "pick4": pick(4, "Slim rolling storage cart (3–4 tier)", "Best for the laundry gap",
+                          "Fits the narrow gap beside a washer and rolls out, keeping detergent and pegs off the floor.",
+                          "Any gap of about 15 cm or more.",
+                          "Very heavy bulk detergent jugs. Keep those on the floor.", link="https://www.amazon.com/dp/B0829P3CBR?tag=nookwise0a-20"),
+            "pick5": pick(5, "Lidded storage basket or ottoman", "Best for the living room",
+                          "One lidded box hides blankets, remotes and chargers and doubles as a side table or footrest.",
+                          "Small living rooms with no spare cupboard.",
+                          "Homes where it would block a walkway; measure the spot first.", link="https://www.amazon.com/dp/B00PC74FQG?tag=nookwise0a-20"),
+            "pick6": pick(6, "Cable organiser box and clips", "Best for the desk",
+                          "Hides a power strip and routes cables so the desk starts the day clear, not tangled.",
+                          "Work-from-home desks and TV corners.",
+                          "Desks with a single device and no cables to hide.", link="https://www.amazon.com/dp/B00B1EO1RM?tag=nookwise0a-20"),
+        },
+    )
+)

@@ -307,7 +307,20 @@ def bedroom(k="bedroom"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom}
+def home(k="home"):
+    return f"""<rect width="1600" height="1000" fill="{_bg(k, '#fff3d6', '#ffe3c2')}"/>
+<rect x="430" y="430" width="740" height="430" rx="18" fill="{CREAM}"/>
+<path d="M380 450 L800 190 L1220 450 Z" fill="{SUN}"/>
+<rect x="720" y="620" width="160" height="240" rx="12" fill="{CORAL}"/>
+<circle cx="845" cy="745" r="11" fill="{CREAM}"/>
+<rect x="500" y="520" width="130" height="130" rx="10" fill="{MINT}" opacity=".8"/>
+<rect x="970" y="520" width="130" height="130" rx="10" fill="{VIOLET}" opacity=".75"/>
+<rect x="560" y="300" width="480" height="34" rx="17" fill="{INK}" opacity=".14"/>
+<circle cx="1330" cy="220" r="62" fill="{SUN}"/>
+<rect x="180" y="830" width="1240" height="16" rx="8" fill="{INK}" opacity=".16"/>"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home}
 
 
 def cover_svg(scene, title):
