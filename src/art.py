@@ -320,7 +320,34 @@ def home(k="home"):
 <rect x="180" y="830" width="1240" height="16" rx="8" fill="{INK}" opacity=".16"/>"""
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home}
+def livingroom(k="livingroom"):
+    """Living room: sofa, storage ottoman, baskets and blanket ladder."""
+    rungs = "".join(
+        f'<rect x="1180" y="{300+i*120}" width="220" height="18" rx="9" fill="#c9a37e"/>'
+        f'<rect x="1210" y="{318+i*120}" width="160" height="86" rx="12" fill="{c}"/>'
+        for i, c in enumerate([CORAL, MINT, VIOLET]))
+    return _bg(k, "#e6f4ff", "#ffe9d6") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="300" y="430" width="640" height="300" rx="36" fill="#7c5cff" opacity=".85"/>
+</g>
+<rect x="270" y="380" width="110" height="350" rx="36" fill="#6a4ae0"/>
+<rect x="860" y="380" width="110" height="350" rx="36" fill="#6a4ae0"/>
+<rect x="380" y="470" width="230" height="170" rx="24" fill="#8f73ff"/>
+<rect x="630" y="470" width="230" height="170" rx="24" fill="#8f73ff"/>
+<rect x="440" y="500" width="110" height="110" rx="20" fill="{SUN}"/>
+<rect x="690" y="500" width="110" height="110" rx="20" fill="{CORAL}"/>
+<rect x="470" y="770" width="300" height="90" rx="20" fill="#e8b07e"/>
+<rect x="470" y="750" width="300" height="34" rx="16" fill="#c9a37e"/>
+<path d="M180 860 L210 700 L330 700 L360 860 Z" fill="#d9a05b"/>
+<rect x="205" y="660" width="130" height="60" rx="18" fill="{MINT}"/>
+<rect x="1160" y="240" width="22" height="620" rx="11" fill="#c9a37e" transform="rotate(4 1171 550)"/>
+<rect x="1400" y="240" width="22" height="620" rx="11" fill="#c9a37e" transform="rotate(4 1411 550)"/>
+{rungs}
+<circle cx="240" cy="240" r="54" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom}
 
 
 def cover_svg(scene, title):

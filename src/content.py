@@ -541,3 +541,82 @@ dict(
         },
     )
 )
+
+
+ARTICLES.append(
+    dict(
+        slug="small-living-room-organization-ideas",
+        scene="livingroom",
+        tag="Living Room",
+        color="var(--violet)",
+        title="Small Living Room Organization Ideas That Hide the Clutter in Plain Sight",
+        short="Small Living Room Organization Ideas",
+        description="Small living room organization ideas for renters: a storage ottoman, woven baskets, a sofa caddy, a blanket ladder and under-sofa storage, all with no drilling.",
+        date="2026-12-14",
+        minutes=8,
+        pins=["Small Living Room Organization Ideas That Actually Work",
+              "No Cupboards? Hide Living Room Clutter in Plain Sight",
+              "The 10-Minute Evening Reset for a Small Living Room"],
+        intro="""<p>The living room is where a small home keeps everything that has no home: remotes, chargers, blankets, board games, the book you are halfway through and three things that migrated from other rooms. In a rental there is rarely a spare cupboard to absorb it, so the answer is not more furniture — it is furniture and containers that hide storage in plain sight.</p>
+<p>Everything in this guide is freestanding and removable. Nothing needs drilling, and nothing will cost you your deposit when you move out.</p>""",
+        sections=[
+            ("homes", "Start by giving the usual suspects a home", """
+<p>Before buying anything, walk the room and list what is actually out of place. In most small living rooms it is the same five things: remotes and chargers, blankets and throws, books and magazines, games and hobby bits, and cables. Each one needs exactly one home, close to where it is used.</p>
+<ul>
+<li><strong>Remotes and chargers:</strong> one spot beside the sofa, not the coffee table.</li>
+<li><strong>Blankets:</strong> visible but contained — a ladder or basket, never a pile on the sofa arm.</li>
+<li><strong>Books and magazines:</strong> one stack or one basket, capped at what fits.</li>
+<li><strong>Games and hobby bits:</strong> hidden storage — inside an ottoman or under the sofa.</li>
+<li><strong>Cables:</strong> one charging spot for the whole room.</li>
+</ul>
+<div class="callout"><p><strong>The one-home rule.</strong> If an item has two possible homes, it will end up in neither. Pick one spot per category and defend it for a week; the room stays tidy almost by itself after that.</p></div>"""),
+            ("ottoman", "A storage ottoman replaces the coffee table", """
+<p>In a small living room, a coffee table is mostly a surface for clutter to land on. A storage ottoman does the same job — tray on top for drinks, feet up in the evening — and swallows blankets, games and spare cushions inside. A 30-inch bench size fits most two-seater sofas and doubles as extra seating when guests come.</p>""" + "{pick1}"),
+            ("baskets", "Woven baskets: storage that looks like decor", """
+<p>Baskets are the renter's cupboard. A set of three graduated seagrass baskets handles the overflow that makes a room look messy: the large one for throws, the medium for magazines and the book you are reading, the small for chargers, remotes and the bits that live on the side table. Because they look intentional, they can sit out in the open without reading as clutter.</p>""" + "{pick2}"),
+            ("caddy", "A sofa caddy ends the remote hunt", """
+<p>Remotes vanish because they have no home within arm's reach. A fabric caddy drapes over the sofa arm and gives remotes, phone, glasses and a magazine their own pockets, exactly where you sit. It also protects the armrest from wear — a small deposit-saver in a rental.</p>""" + "{pick3}"),
+            ("ladder", "A blanket ladder uses the wall, not the floor", """
+<p>Throws are the bulkiest soft clutter in the room. A leaning blanket ladder stores three or four of them vertically against a wall, taking almost no floor space and needing no fixings. It also turns your nicest blanket into part of the decor instead of a lump on the sofa.</p>""" + "{pick4}"),
+            ("sidetable", "A C-shaped side table instead of a second table", """
+<p>When floor space is tight, a C-shaped table slides its base under the sofa so the top hovers beside you — a home for a mug, a book and a phone that takes up no extra room. One with built-in charging also creates the room's single charging spot, which ends cables trailing across the floor.</p>""" + "{pick5}"),
+            ("undersofa", "Under the sofa is free storage", """
+<p>The gap under most sofas is 10–15 cm of dead space. A low rolling container turns it into a drawer for board games, spare cables, seasonal cushions and the things you only need monthly. Wheels matter: without them, under-sofa storage becomes a place things go to be forgotten. The same trick works under the bed — see our <a href="/articles/under-bed-storage-ideas-small-bedrooms.html">under-bed storage guide</a>.</p>""" + "{pick6}"),
+            ("reset", "The 10-minute evening reset", """
+<p>Storage only works if things go back. Set a timer for 10 minutes each evening: remotes in the caddy, throws on the ladder, books in the basket, games in the ottoman, mugs to the kitchen. It is the same habit that anchors day 6 of our <a href="/articles/new-year-tidy-home-reset.html">7-day tidy home reset</a>, and it is what keeps a small living room calm between proper cleans.</p>
+<p>If the reset regularly takes longer than 10 minutes, the room is holding more than it can store. That is a decluttering signal, not a storage problem — one bag out, and the system works again.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "Storage ottoman bench, 30-inch (SONGMICS MAZIE)", "Best coffee-table replacement",
+                          "A flipping lid hides blankets and games, the padded top works as a footrest or extra seat, and it folds flat when you move.",
+                          "Small living rooms with a two-seater sofa and no spare cupboard.",
+                          "Rooms where you need a hard table surface daily; use a tray on top or keep a small side table.",
+                          link="https://www.amazon.com/dp/B0CDW3RWW7?tag=nookwise0a-20"),
+            "pick2": pick(2, "Round seagrass storage baskets, set of 3 (GIB)", "Best-looking storage",
+                          "Three graduated woven baskets with handles contain throws, magazines and chargers while looking like decor, not storage.",
+                          "Rentals where storage has to sit out in the open.",
+                          "Damp corners; natural seagrass prefers dry rooms.",
+                          link="https://www.amazon.com/dp/B0D31739VD?tag=nookwise0a-20"),
+            "pick3": pick(3, "Sofa armrest organiser caddy, 6 pockets (Joywell)", "Best for remotes",
+                          "Drapes over the sofa arm with pockets for remotes, phone, tablet and magazines, exactly where you sit.",
+                          "Anyone who loses the remote weekly.",
+                          "Very narrow or rounded armrests; measure the arm width first.",
+                          link="https://www.amazon.com/dp/B07GDBWNXW?tag=nookwise0a-20"),
+            "pick4": pick(4, "Wooden blanket ladder, 57-inch (FUIN)", "Best vertical storage",
+                          "Leans against the wall and holds three or four throws vertically, using almost no floor space and no fixings.",
+                          "Small rooms with one bare stretch of wall.",
+                          "Homes with climbing toddlers or cats that treat it as a gym; secure it or skip it.",
+                          link="https://www.amazon.com/dp/B0CWRN2K4F?tag=nookwise0a-20"),
+            "pick5": pick(5, "C-shaped side table with charging station (VASAGLE)", "Best small-space table",
+                          "The base slides under the sofa so the top sits beside you, with USB ports and outlets for the room's one charging spot.",
+                          "Sofas with at least a few centimetres of clearance underneath.",
+                          "Low platform sofas with no gap underneath; measure before ordering.",
+                          link="https://www.amazon.com/dp/B0D52ZQ7R9?tag=nookwise0a-20"),
+            "pick6": pick(6, "Rolling under-sofa storage containers, 2-pack (Gawerk)", "Best hidden storage",
+                          "Low metal-mesh drawers on wheels turn the dead space under the sofa into storage for games, cables and seasonal items.",
+                          "Sofas with roughly 10 cm or more of clearance.",
+                          "Very low sofas; measure the gap and the container height first.",
+                          link="https://www.amazon.com/dp/B0CHRM5MW7?tag=nookwise0a-20"),
+        },
+    )
+)
