@@ -347,7 +347,30 @@ def livingroom(k="livingroom"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom}
+def undersink(k="undersink"):
+    """Under-sink cabinet: pipes, sliding drawers and bottles."""
+    bottles = "".join(
+        f'<rect x="{x}" y="{y}" width="54" height="130" rx="14" fill="{c}"/>'
+        f'<rect x="{x+14}" y="{y-26}" width="26" height="30" rx="6" fill="{INK}" opacity=".65"/>'
+        for x, y, c in [(520, 640, CORAL), (600, 640, MINT), (680, 640, SUN),
+                        (960, 470, VIOLET), (1040, 470, CORAL)])
+    return _bg(k, "#e2f7ef", "#e6f4ff") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="430" y="200" width="740" height="640" rx="24" fill="#ffffff"/>
+</g>
+<rect x="430" y="200" width="740" height="70" rx="24" fill="#c9d6e3"/>
+<path d="M800 270 L800 470 Q800 540 870 540 L940 540" stroke="#9fb3c8" stroke-width="34" fill="none" stroke-linecap="round"/>
+<rect x="480" y="600" width="330" height="180" rx="18" fill="{MINT}" opacity=".35"/>
+<rect x="480" y="600" width="330" height="26" rx="13" fill="{MINT}"/>
+<rect x="920" y="440" width="220" height="160" rx="18" fill="{VIOLET}" opacity=".3"/>
+<rect x="920" y="440" width="220" height="24" rx="12" fill="{VIOLET}"/>
+{bottles}
+<rect x="430" y="840" width="740" height="22" rx="11" fill="#c9a37e"/>
+<circle cx="250" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink}
 
 
 def cover_svg(scene, title):

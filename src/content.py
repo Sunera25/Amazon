@@ -620,3 +620,79 @@ ARTICLES.append(
         },
     )
 )
+
+
+ARTICLES.append(
+    dict(
+        slug="under-sink-organization-ideas",
+        scene="undersink",
+        tag="Kitchen",
+        color="var(--mint)",
+        title="Under-Sink Organization Ideas That Fit Around the Pipes",
+        short="Under-Sink Organization Ideas",
+        description="Under-sink organization ideas for kitchen and bathroom cabinets: sliding drawers, expandable shelves that fit around pipes, clear stackable drawers and door baskets, all renter-friendly.",
+        date="2026-12-15",
+        minutes=8,
+        pins=["Under-Sink Organization That Fits Around the Pipes",
+              "Stop Kneeling and Digging: Sliding Under-Sink Drawers",
+              "The Under-Sink Checklist: Every Bottle With a Home"],
+        intro="""<p>The cabinet under the sink is the most wasted space in a small home. Pipes cut through the middle, the back is dark, and everything you own ends up in one layer on the floor — so half the cabinet's height is empty air while bottles topple over each other.</p>
+<p>The fix is not a bigger cabinet. It is storage shaped around the pipes: sliding drawers that bring the back to you, shelves that expand around the plumbing, and the inside of the door, which most people never use. Everything here is freestanding or adhesive, so renters can take it all when they move.</p>""",
+        sections=[
+            ("measure", "Measure the pipes before you buy anything", """
+<p>Under-sink cabinets fail on measurements, not products. Before ordering, write down four numbers: cabinet width, depth, the height from floor to the bottom of the sink bowl, and where the pipes sit (centre, left or right) with the clearance on each side.</p>
+<ul>
+<li><strong>Tall bottles</strong> (spray cleaners, bleach) need about 28 cm of clear height.</li>
+<li><strong>Sliding drawers</strong> need depth: most need 35–40 cm front to back.</li>
+<li><strong>Door baskets</strong> need the door to close — check nothing inside sticks out into the basket's space.</li>
+</ul>
+<div class="callout"><p><strong>Empty it first.</strong> Pull everything out, check dates, and bin the duplicates. Most under-sink cabinets hold three half-used bottles of the same cleaner. One of each, plus one backup, is enough.</p></div>"""),
+            ("sliding", "Sliding drawers bring the back to you", """
+<p>The single biggest upgrade is a two-tier organiser whose baskets slide out. Instead of kneeling and reaching past the pipes, you pull the drawer toward you and everything is visible at once. Plastic versions never rust in a damp cabinet, which makes them a safe pick for bathrooms.</p>""" + "{pick1}"),
+            ("expandable", "Expandable shelves fit around the plumbing", """
+<p>When the pipes sit in the middle, a fixed shelf wastes both sides. An expandable two-tier shelf stretches to your cabinet's width and its panels lift out where the pipes pass through, so you gain a full second level instead of two awkward corners.</p>""" + "{pick2}"),
+            ("clear", "Clear stackable drawers for the small stuff", """
+<p>Sponges, dishwasher pods, cotton pads, spare toothbrushes — the small items are what make the cabinet look chaotic. Clear stackable drawers group them where you can see them, and stacking uses the vertical space beside the pipes that nothing else fits.</p>""" + "{pick3}"),
+            ("door", "The inside of the door is free storage", """
+<p>A basket that hooks over the cabinet door holds dish soap, brushes and sponges at the front, exactly where you reach for them, and uses space that is otherwise empty. No screws, no adhesive — it lifts off when you move out.</p>""" + "{pick4}"),
+            ("spray", "Hang spray bottles instead of standing them", """
+<p>Spray bottles are tall, tippy and always in the way. Adhesive hangers grip them by the trigger neck and mount on the cabinet wall or door, freeing the floor for everything else. Damage-free strips mean renters can remove them cleanly.</p>""" + "{pick5}"),
+            ("turntable", "A turntable for the deep corner", """
+<p>If one side of the cabinet is deep and dark, a lazy Susan turntable turns it into reachable storage: spin, and the bottle at the back comes to the front. A multi-pack lets you do the kitchen, bathroom and pantry in one go — see also our <a href="/articles/small-pantry-organization-ideas.html">small pantry guide</a>.</p>""" + "{pick6}"),
+            ("keep", "Keep it that way: the one-in, one-out rule", """
+<p>Under-sink cabinets refill themselves with duplicates. The rule that holds the system: a new bottle only goes in when the old one is finished or binned, and backups live in one labelled spot, not scattered. Once a month, pull the drawers out, wipe the cabinet floor, and check for leaks while you are there — catching a slow drip early is worth more than any organiser. For the rest of the kitchen, see our <a href="/articles/tiny-kitchen-organization-renters.html">tiny kitchen guide</a>.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "2-tier under-sink organiser with sliding drawers (madesmart)", "Best overall",
+                          "Two pull-out baskets with adjustable dividers bring everything at the back within reach, and the plastic frame never rusts in a damp cabinet.",
+                          "Kitchen and bathroom cabinets with standard depth.",
+                          "Very shallow cabinets; measure depth before ordering.",
+                          link="https://www.amazon.com/dp/B06Y2FS8FK?tag=nookwise0a-20"),
+            "pick2": pick(2, "Expandable 2-tier under-sink shelf (Simple Houseware)", "Best around pipes",
+                          "Expands from 15 to 25 inches wide with panels that configure around the plumbing, adding a full second level.",
+                          "Wide cabinets with centre pipes.",
+                          "Narrow single-door cabinets under about 38 cm wide.",
+                          link="https://www.amazon.com/dp/B081K723P2?tag=nookwise0a-20"),
+            "pick3": pick(3, "Stackable clear storage drawers, 8-pack (Vtopmart)", "Best for small items",
+                          "Clear drawers stack beside the pipes and keep sponges, pods and toiletries visible instead of buried.",
+                          "Bathroom cabinets and the gaps beside plumbing.",
+                          "Tall bottles; these are for small items only.",
+                          link="https://www.amazon.com/dp/B0F42LWN56?tag=nookwise0a-20"),
+            "pick4": pick(4, "Over-cabinet-door basket (Spectrum Crystal)", "Best use of the door",
+                          "Hooks over the cabinet door with padded brackets — no tools, no adhesive — and holds soap, brushes and sponges up front.",
+                          "Renters who cannot drill or stick anything permanent.",
+                          "Doors thicker than standard or cabinets packed to the front edge.",
+                          link="https://www.amazon.com/dp/B00307UU14?tag=nookwise0a-20"),
+            "pick5": pick(5, "Spray bottle hangers, damage-free (Command)", "Best for spray bottles",
+                          "Adhesive hangers grip spray bottles by the neck on the cabinet wall or door, freeing the cabinet floor.",
+                          "Rentals — the strips remove cleanly.",
+                          "Very heavy full-size bottles over about 950 ml.",
+                          link="https://www.amazon.com/dp/B06ZYH43CS?tag=nookwise0a-20"),
+            "pick6": pick(6, "Lazy Susan turntables, 10-inch, 4-pack (LANDNEOO)", "Best for deep corners",
+                          "Non-skid turntables spin back-corner bottles to the front; the 4-pack covers kitchen, bathroom and pantry.",
+                          "Deep cabinets where things get lost at the back.",
+                          "Cabinets narrower than about 26 cm.",
+                          link="https://www.amazon.com/dp/B0B3WSZ3QP?tag=nookwise0a-20"),
+        },
+    )
+)
