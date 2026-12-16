@@ -77,6 +77,7 @@ def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta name="impact-site-verification" content="0d66f6e2-52ba-4f72-ae7b-780ae755e717">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
