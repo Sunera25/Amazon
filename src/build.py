@@ -582,10 +582,14 @@ def build_assets():
     pins = OUT / "pins"
     img.mkdir(parents=True, exist_ok=True)
     pins.mkdir(parents=True, exist_ok=True)
+    # Favicon = Pinterest profile mark (Modern 1 gradient house, chosen 2026-12-17)
     (img / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop stop-color="#ff6b4a"/><stop offset=".55" stop-color="#7c5cff"/><stop offset="1" stop-color="#19c79a"/></linearGradient></defs>'
-        '<rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M16 30l16-14 16 14v18H16z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>')
+        '<stop stop-color="#ff6b4a"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>'
+        '<rect width="64" height="64" rx="14" fill="url(#g)"/>'
+        '<path d="M16 48V30l16-14 16 14v18" fill="none" stroke="#fbf7f1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M27 48V38a5 5 0 0 1 10 0v10" fill="none" stroke="#fbf7f1" stroke-width="3.2" stroke-linecap="round"/>'
+        '<circle cx="43.5" cy="22.5" r="2.6" fill="#ffc23d"/></svg>')
     picks_dir = img / "picks"
     picks_dir.mkdir(exist_ok=True)
     for slug, pp in PICK_PHOTOS.items():
