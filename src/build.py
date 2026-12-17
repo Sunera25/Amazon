@@ -40,6 +40,7 @@ CONFIG = dict(
     newsletter_endpoint="",  # your email-list provider's form action
     analytics=True,  # Google Analytics; named in the privacy policy
     ga_id="G-N07WZRG5KQ",  # Google Analytics 4 measurement ID
+    indexnow_key="f0b8869427034b3faa0d29fd6b0473c2",  # IndexNow (Bing/Yandex instant indexing); key file written by build_seo
 )
 AMAZON_LINE = "As an Amazon Associate I earn from qualifying purchases."
 # --------------------------------------------------------------------------
@@ -91,6 +92,7 @@ def head(title, desc, rel, canonical, og_type="website", image=None, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 {verify}
 {ga}
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"{c['url']}/#org","name":"{e(c['name'])}","url":"{c['url']}/","description":"Renter-friendly small-space organisation guides for tiny kitchens, fridges, closets and laundry nooks.","founder":{{"@type":"Person","name":"{e(c['author'])}"}},"sameAs":["{c['pinterest']}"]}},{{"@type":"WebSite","@id":"{c['url']}/#website","url":"{c['url']}/","name":"{e(c['name'])}","publisher":{{"@id":"{c['url']}/#org"}}}}]}}</script>
 {extra}
 <meta name="theme-color" content="#fbf7f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0d16" media="(prefers-color-scheme: dark)">
@@ -729,11 +731,19 @@ renderPanel(); apply();
 
 def build_seo():
     c = CONFIG
-    urls = ["index.html", "articles.html", "shop.html", "shop-closet.html", "shop-fridge.html", "shop-kitchen.html", "shop-laundry.html", "about.html", "contact.html", "affiliate-disclosure.html", "privacy-policy.html"]
-    urls += [f"articles/{a['slug']}.html" for a in ARTICLES]
-    sm = "".join(f"<url><loc>{c['url']}/{u}</loc></url>" for u in urls)
+    latest = max(a["date"] for a in ARTICLES)
+    entries = [(u, latest) for u in
+               ["index.html", "articles.html", "shop.html", "about.html",
+                "contact.html", "affiliate-disclosure.html",
+                "privacy-policy.html"]]
+    entries += [(fname, latest) for fname, *_ in SHOP_PAGES]
+    entries += [(f"articles/{a['slug']}.html", a["date"]) for a in ARTICLES]
+    sm = "".join(f"<url><loc>{c['url']}/{u}</loc><lastmod>{d}</lastmod></url>"
+                 for u, d in entries)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {c['url']}/sitemap.xml\n")
+    if c.get("indexnow_key"):
+        (OUT / f"{c['indexnow_key']}.txt").write_text(c["indexnow_key"])
 
 
 if __name__ == "__main__":
