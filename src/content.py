@@ -696,3 +696,81 @@ ARTICLES.append(
         },
     )
 )
+
+
+ARTICLES.append(
+    dict(
+        slug="cozy-coloring-corner-small-home",
+        scene="coloring",
+        tag="Cozy Corner",
+        color="var(--coral)",
+        title="A Cozy Colouring Corner in a Small Home: Books and a Setup That Tucks Away",
+        short="A Cozy Colouring Corner in a Small Home",
+        description="How to set up a screen-free colouring corner in a small home: four cozy colouring books for adults, a folding lap desk and a marker rack that tuck away when you are done.",
+        date="2026-12-19",
+        minutes=7,
+        pins=["A Cozy Colouring Corner in a Small Home",
+              "Screen-Free Evenings: Colouring Books for Small Spaces",
+              "The Colouring Setup That Tucks Away in a Tiny Flat"],
+        intro="""<p>You do not need a craft room to colour. You need one comfortable seat, a flat surface that appears when you want it and disappears when you do not, and your pencils kept where you can see every colour at once. In a small home, that corner becomes the easiest screen-free reset there is: twenty minutes, a warm drink, and a page that slowly fills with colour.</p>
+<p><strong>Full disclosure before we start:</strong> the four colouring books in this guide are my own. I publish them under the pen name Maisie Rowan (the "cozy corners coloring books" series), so I earn a royalty when a copy sells. The links here are also affiliate links, and as an Amazon Associate I earn from qualifying purchases. I have written the honest notes below the same way I would for any other pick, including who each book is <em>not</em> for.</p>""",
+        sections=[
+            ("corner", "Claim a corner, not a room", """
+<p>Pick the seat you already relax in — the end of the sofa, an armchair by a window, even the bed with pillows stacked behind you. Colouring works in small homes precisely because the whole setup is portable: a book, a lap desk and a pencil rack take up less space than a shoebox when they are put away.</p>
+<ul>
+<li><strong>Light:</strong> sit where daylight falls over your shoulder, or keep one warm lamp within reach. Colour choices look wrong under harsh ceiling light.</li>
+<li><strong>Surface:</strong> a lap desk or folding tray beats balancing the book on your knees — your lines stay steadier and your neck lasts longer.</li>
+<li><strong>Storage:</strong> everything lives in one basket or on one small shelf beside the seat, so starting takes ten seconds, not a hunt through drawers. Our <a href="/articles/small-living-room-organization-ideas.html">small living room guide</a> has basket and ottoman ideas that suit this perfectly.</li>
+</ul>
+<div class="callout"><p><strong>Bold and easy beats intricate.</strong> All four books below use bold outlines and uncluttered scenes. In a short evening session you can finish a page, which is the satisfying part — highly detailed books tend to sit half-done for months.</p></div>"""),
+            ("bakery", "For bakery lovers: warm shelves and the shop cat", """
+<p>The bakery book is 40 pages of relaxing bakery interiors — bread shelves, cake displays, cosy counters — with a shop cat appearing through the scenes. Food scenes are forgiving to colour: warm browns, creams and reds look good even when you are tired and not thinking hard about palettes.</p>""" + "{pick1}"),
+            ("bookshop", "For readers: bookshops, reading nooks and cafe corners", """
+<p>The bookshop book leans into reading nooks, warm bookshop cafes and quiet corners between shelves. It suits anyone whose ideal evening already involves a book — colouring a reading nook while sitting in your own is a particular kind of calm. The cafe book is its sibling: 40 pages of cafe windows, counters and cosy tables, made for slow mornings as much as evenings.</p>""" + "{pick2}" + """
+<p>Between the two, choose by mood: bookshop for lamplight and quiet, cafe for daylight and a coffee beside you. Plenty of people keep one by the sofa and one by the bed.</p>""" + "{pick3}"),
+            ("christmas", "For the holidays: a seasonal book that earns its shelf space", """
+<p>The Christmas book is the seasonal one — bold and easy holiday scenes with cosy homes, sweet treats, cute animals and calm winter moments. It is at its best from late November through December, and it makes an easy gift alongside a set of pencils because the recipient does not need to be "artistic" to enjoy it.</p>
+<p>Honest note: outside the holiday season it will sit on the shelf, so if you only buy one book from this list, start with the bakery, bookshop or cafe title and add this one when the decorations come out.</p>""" + "{pick4}"),
+            ("desk", "A folding lap desk that disappears afterwards", """
+<p>The accessory that makes or breaks a colouring corner is the surface. A folding lap desk with a tilting top and legs that fold flat gives you a steady, angled page on the sofa or in bed, then slides behind the sofa or under the bed when you are done. The tilt matters more than it sounds: a slight angle is kinder on your wrist and neck over a full page.</p>""" + "{pick5}"),
+            ("rack", "See every colour at once: a marker and pencil rack", """
+<p>Colouring stalls when your pencils live in a tin and you dig for the right green. A desktop rack with individual slots keeps markers and coloured pencils sorted by colour family, visible at a glance, and off the small surface you are working on. It sits beside your seat during a session and goes back on the shelf after.</p>
+<p>One tip: store alcohol markers horizontally in the rack so the ink stays evenly distributed between both tips, and keep pencils point-up so you can read the colour names on the barrels.</p>""" + "{pick6}"),
+            ("routine", "The 20-minute evening reset", """
+<p>The corner only works if it is easy to start and easy to put away. A simple routine: book and rack out, phone in another room, one page or twenty minutes, whichever comes first. Then everything goes back into its basket or shelf spot — the same habit behind day 6 of our <a href="/articles/new-year-tidy-home-reset.html">7-day tidy home reset</a>, applied to one small corner.</p>
+<p>Finished pages make good low-cost decor, too: a small frame by the door, rotated monthly, turns the corner into a tiny gallery and reminds you the habit is working.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "The Cozy Bakery Coloring Book (Maisie Rowan)", "Best for bakery lovers",
+                          "40 bold and easy pages of bakery interiors, fresh breads, sweet cakes and cozy moments with the shop cat. Warm, forgiving colour palettes that suit tired evenings.",
+                          "Anyone who finds food scenes relaxing and wants pages they can finish in one sitting.",
+                          "People who prefer intricate, highly detailed line art; these scenes are deliberately bold and simple.",
+                          link="https://www.amazon.com/dp/B0HP7Q1MHY?tag=nookwise0a-20"),
+            "pick2": pick(2, "The Cozy Bookshop Coloring Book (Maisie Rowan)", "Best for readers",
+                          "40 bold and easy pages of reading nooks, warm bookshop cafes, quiet corners and bookish scenes, made for lamplight colouring.",
+                          "Book lovers who want a calm, screen-free evening ritual.",
+                          "Anyone after landscapes or animals; this one stays indoors among the shelves.",
+                          link="https://www.amazon.com/dp/B0HP64BPGQ?tag=nookwise0a-20"),
+            "pick3": pick(3, "The Cozy Cafe Coloring Book (Maisie Rowan)", "Best for slow mornings",
+                          "40 bold and easy pages of cafe windows, counters and cosy tables. Pairs naturally with a coffee and daylight.",
+                          "Morning colourers and cafe-scene fans.",
+                          "People who want a different theme on every page; this book stays happily in the cafe.",
+                          link="https://www.amazon.com/dp/B0HRJ395DW?tag=nookwise0a-20"),
+            "pick4": pick(4, "The Cozy Christmas Coloring Book (Maisie Rowan)", "Best for the holidays",
+                          "Bold and easy holiday scenes: cozy homes, sweet treats, cute animals and calm winter moments for relaxation and Christmas joy.",
+                          "December evenings and easy, thoughtful gifts with a set of pencils.",
+                          "Year-round colouring; it is a seasonal book and will rest on the shelf after the holidays.",
+                          link="https://www.amazon.com/dp/B0HQR5XZRM?tag=nookwise0a-20"),
+            "pick5": pick(5, "Folding lap desk with tilting top (HUANUO)", "Best small-space surface",
+                          "Legs fold flat for storage behind the sofa, the top tilts for a comfortable colouring angle, and it works on a sofa, bed or floor cushion.",
+                          "Small homes with no spare desk; colouring from the sofa or bed.",
+                          "Anyone wanting a permanent desk; this is a session surface, not furniture.",
+                          link="https://www.amazon.com/dp/B0B3MY89VZ?tag=nookwise0a-20"),
+            "pick6": pick(6, "Art marker storage rack, 120 slots (SANFURNEY)", "Best for seeing every colour",
+                          "Individual slots keep up to 120 markers, brushes and coloured pencils sorted and visible, so you grab the right colour without digging.",
+                          "Colourers whose pencils currently live in a tin or drawer.",
+                          "Very small pencil sets; a simple cup is enough under about 24 colours.",
+                          link="https://www.amazon.com/dp/B0BBTZMJLG?tag=nookwise0a-20"),
+        },
+    )
+)

@@ -370,7 +370,36 @@ def undersink(k="undersink"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink}
+def coloring(k="coloring"):
+    """Cozy colouring corner: armchair, open book, pencils and lamp."""
+    pencils = "".join(
+        f'<rect x="{x}" y="{y}" width="20" height="150" rx="9" fill="{c}" transform="rotate({r} {x+10} {y+150})"/>'
+        for x, y, c, r in [(1180, 560, CORAL, -10), (1220, 545, SUN, -4),
+                           (1260, 545, MINT, 3), (1300, 560, VIOLET, 10)])
+    return _bg(k, "#ffe9d6", "#f3e8ff") + f"""
+<g filter="url(#soft-{k})">
+  <rect x="330" y="400" width="560" height="380" rx="48" fill="{CORAL}" opacity=".88"/>
+</g>
+<rect x="290" y="350" width="120" height="430" rx="48" fill="#e8563a"/>
+<rect x="810" y="350" width="120" height="430" rx="48" fill="#e8563a"/>
+<rect x="410" y="470" width="400" height="200" rx="32" fill="#ff8a6b"/>
+<rect x="520" y="500" width="180" height="120" rx="24" fill="{SUN}"/>
+<path d="M470 700 L610 660 L750 700 L750 800 L610 760 L470 800 Z" fill="#ffffff"/>
+<path d="M610 660 L610 760" stroke="#d8cfc4" stroke-width="8"/>
+<circle cx="540" cy="720" r="34" fill="none" stroke="{INK}" stroke-width="7" opacity=".55"/>
+<path d="M650 740 q40 -50 80 0" stroke="{MINT}" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="1120" y="700" width="260" height="26" rx="13" fill="#c9a37e"/>
+<rect x="1150" y="726" width="24" height="150" fill="#b08a5f"/>
+<rect x="1326" y="726" width="24" height="150" fill="#b08a5f"/>
+{pencils}
+<path d="M1160 700 L1340 700 L1320 800 L1180 800 Z" fill="{VIOLET}"/>
+<rect x="210" y="330" width="20" height="540" rx="10" fill="#b08a5f"/>
+<path d="M150 330 L290 330 L255 210 L185 210 Z" fill="{SUN}"/>
+<circle cx="220" cy="300" r="34" fill="#ffe9a8"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring}
 
 
 def cover_svg(scene, title):
