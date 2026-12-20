@@ -774,3 +774,156 @@ ARTICLES.append(
         },
     )
 )
+
+
+ARTICLES.append(
+    dict(
+        slug="studio-apartment-organization-ideas",
+        scene="studio",
+        tag="Studio Apartment",
+        color="var(--violet)",
+        title="Studio Apartment Organization Ideas That Make One Room Work Like Three",
+        short="Studio Apartment Organization Ideas",
+        description="Studio apartment organization ideas for renters: zone one room into sleep, living and work areas with a shelving divider, storage ottoman, over-door organiser, rolling cart and under-bed boxes.",
+        date="2026-12-20",
+        minutes=8,
+        pins=["Studio Apartment Organization That Works Like Three Rooms",
+              "One Room, Three Zones: Studio Storage Without Walls",
+              "Small Studio, Sorted: The Renter-Friendly Storage Checklist"],
+        intro="""<p>A studio apartment asks one room to be a bedroom, a living room and often an office — and it fails when those jobs blur into each other. The bed becomes the sofa, the sofa becomes the laundry pile, and there is nowhere that feels finished. The fix is not more furniture. It is <strong>zones</strong>: clear areas for sleeping, living and working, divided by storage instead of walls.</p>
+<p>Everything in this guide is renter-friendly and removable. Nothing needs drilling into structural walls, and every piece earns its floor space by doing two jobs.</p>""",
+        sections=[
+            ("zones", "Zone the room before you buy anything", """
+<p>Stand at the door and decide where each job lives. A layout that works in most studios: bed in the quietest corner away from the door, living area near the window and light, and a small work or dressing spot in between. Keep a clear walking path from door to kitchen to bathroom — if you have to step around furniture, the layout is wrong, not the room.</p>
+<ul>
+<li><strong>Sleep zone:</strong> bed, bedside surface, nothing work-related in sight if you can help it.</li>
+<li><strong>Living zone:</strong> sofa or armchair, a surface for drinks, storage for blankets and remotes.</li>
+<li><strong>Flex zone:</strong> desk, dressing area or dining spot that can change job during the day.</li>
+</ul>
+<div class="callout"><p><strong>Measure first.</strong> Note the width of the gap where a divider would stand and the clearance under your bed. Most studio storage regret is a piece that is a few centimetres too wide for the only spot it could go.</p></div>"""),
+            ("divide", "Divide without walls: a shelving room divider", """
+<p>The single hardest-working piece in a studio is an open bookcase used as a divider. It splits the bed from the living area so you are not staring at your pillow from the sofa, while the open shelves keep light flowing and store books, baskets and folded clothes on both sides. Style the living side, keep the bed side calm, and the room instantly reads as two spaces.</p>
+<p>Anchor tall shelving to the wall with the anti-tip kit if your lease allows a small screw; if not, choose a wide, low unit that is stable on its own. Our <a href="/articles/small-living-room-organization-ideas.html">small living room guide</a> has more hide-the-clutter ideas for the sofa side.</p>""" + "{pick1}"),
+            ("furniture", "Furniture that stores: the lift-top ottoman", """
+<p>In one room, every piece of furniture should hide something. A lift-top storage ottoman works as a coffee table, extra seating for a guest, a footrest, and a home for blankets, board games or the spare bedding that otherwise lives on a chair. The lid keeps the living zone looking finished even when the storage inside is not.</p>""" + "{pick2}"),
+            ("vertical", "Go vertical: doors and walls are free storage", """
+<p>Studios run out of floor long before they run out of wall. The back of the bathroom or closet door is prime real estate: an over-door organiser with clear pockets holds toiletries, accessories, cables and the small things that otherwise cover every surface. Clear windows matter — if you cannot see it, you will buy a duplicate.</p>""" + "{pick3}" + """
+<p>For the flex zone, a pegboard above a small desk keeps keys, headphones, notebooks and a plant off the work surface and lets you rearrange hooks as your routine changes. Check your lease before drilling; many pegboards can hang from adhesive strips or lean on the desk against the wall.</p>""" + "{pick6}"),
+            ("cart", "A rolling cart that changes jobs", """
+<p>A slim three-tier rolling cart is the studio's spare room on wheels. Park it beside the sofa as a side table, roll it to the desk for work supplies, or use it as a bedside table at night. Lockable wheels stop it drifting, and because it moves, it never permanently eats floor space in any one zone.</p>""" + "{pick4}"),
+            ("closet", "Closet overflow lives under the bed", """
+<p>Studio closets are usually one rail and a shelf — nowhere near a whole wardrobe. The space under the bed is your seasonal closet: clear latching boxes on wheels slide out like drawers and hold out-of-season clothes, spare linen and shoes. Label the end of each box so you pull the right one first time. More detail in our <a href="/articles/under-bed-storage-ideas-small-bedrooms.html">under-bed storage guide</a>, and the <a href="/articles/small-closet-organization-ideas.html">small closet guide</a> covers doubling the rail itself.</p>""" + "{pick5}"),
+            ("entryway", "A drop zone by the door, and the 10-minute reset", """
+<p>Without a hallway, coats, bags and keys land wherever you stop walking. Claim one small drop zone by the door — a hook row, a basket for shoes, one tray for keys and post — and the rest of the room stays calmer. Then protect the zones with a short nightly reset: bed made, sofa clear, desk closed down. It is day 1 thinking from our <a href="/articles/new-year-tidy-home-reset.html">7-day tidy home reset</a>, shrunk to one room: ten minutes, same order, every night.</p>
+<p>A studio feels bigger when each zone has a job and a boundary. Divide with storage, store inside furniture, use doors and walls, and let wheels and under-bed boxes absorb the overflow.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "5-tier open bookcase room divider (VASAGLE)", "Best zone divider",
+                          "A tall open bookcase that splits sleep and living zones while storing books, baskets and folded clothes on both sides, without blocking light.",
+                          "Studios where the bed and sofa share one open space.",
+                          "Very narrow rooms where a divider would block the only walking path; measure first.",
+                          link="https://www.amazon.com/dp/B07Y8GLHSS?tag=nookwise0a-20"),
+            "pick2": pick(2, "Lift-top storage ottoman coffee table (SIMPLIHOME Owen)", "Best two-job furniture",
+                          "Upholstered square ottoman with a hydraulic lift top: coffee table, extra seat and hidden storage for blankets and spare bedding in one footprint.",
+                          "Living zones with no room for a separate coffee table and storage chest.",
+                          "Anyone needing a hard, stable desk surface; the padded top is for trays, not laptops all day.",
+                          link="https://www.amazon.com/dp/B0849FMKZJ?tag=nookwise0a-20"),
+            "pick3": pick(3, "Over-door organiser with clear pockets (STORAGE MANIAC)", "Best use of a door",
+                          "Six large clear-window pockets plus side mesh pockets hang over a door with no tools, keeping toiletries, accessories and cables visible.",
+                          "Renters; bathroom, closet or bedroom doors with a standard gap at the top.",
+                          "Doors that already close tightly with no clearance, or very heavy items in every pocket.",
+                          link="https://www.amazon.com/dp/B0D4DZKWXB?tag=nookwise0a-20"),
+            "pick4": pick(4, "3-tier metal rolling utility cart (OLIXIS)", "Best flexible storage",
+                          "Slim metal cart with lockable caster wheels that works as a side table, desk caddy or bedside table and parks in a corner when not needed.",
+                          "Flex zones that change job between work, living and sleep.",
+                          "Thick high-pile carpet where small casters struggle to roll.",
+                          link="https://www.amazon.com/dp/B0DQTN1LBY?tag=nookwise0a-20"),
+            "pick5": pick(5, "Under-bed storage containers with wheels, 2-pack (HOMZ)", "Best closet overflow",
+                          "Clear 60-quart containers with latching lids and smooth wheels that slide out from under the bed like drawers for seasonal clothes and linen.",
+                          "Beds with roughly 15 cm or more of clearance underneath.",
+                          "Low platform beds; measure your under-bed height before ordering.",
+                          link="https://www.amazon.com/dp/B06ZZY2M92?tag=nookwise0a-20"),
+            "pick6": pick(6, "Wooden pegboard wall organiser kit (IliBx)", "Best vertical storage",
+                          "Wood-look pegboard panels with shelves and hooks that keep keys, headphones and notebooks off a small desk and rearrange as your routine changes.",
+                          "Work corners and entryway drop zones in small studios.",
+                          "Rentals where drilling is banned and adhesive mounting is not suitable for the weight.",
+                          link="https://www.amazon.com/dp/B0G1Y3ZPLB?tag=nookwise0a-20"),
+        },
+    )
+)
+
+
+ARTICLES.append(
+    dict(
+        slug="cleaning-supplies-storage-ideas",
+        scene="cleaning",
+        tag="Cleaning",
+        color="var(--mint)",
+        title="Cleaning Supplies Storage Ideas for Small Homes With No Utility Closet",
+        short="Cleaning Supplies Storage Ideas",
+        description="Cleaning supplies storage ideas for small homes with no utility closet: an over-door organiser, broom grippers, under-sink sliding storage, a rolling cart, a vacuum stand and a grab-and-go caddy.",
+        date="2026-12-20",
+        minutes=8,
+        pins=["Cleaning Supplies Storage for Homes With No Utility Closet",
+              "No Utility Closet? Store Cleaning Supplies Behind a Door",
+              "The January Cleaning Reset: Every Supply With a Home"],
+        intro="""<p>January is when cleaning supplies multiply: new cloths, a fresh mop head, three half-used sprays from the holiday shop. In a small home with no utility closet, they end up under the sink in a pile, behind the bathroom door, and wherever the vacuum last stopped. The result is buying duplicates and putting off cleaning because gathering everything takes longer than the job.</p>
+<p>This guide gives every supply a home using doors, walls and one rolling cart — all renter-friendly, nothing that needs a cupboard you do not have.</p>""",
+        sections=[
+            ("audit", "Audit first: one of everything, in one place", """
+<p>Gather every cleaning product and tool from under sinks, bathroom shelves and corners into one spot. Most small homes own two or three of the same spray and none of the one they need. Keep one open bottle per job, put backups in a single labelled box, and let go of anything dried out or duplicated beyond use.</p>
+<ul>
+<li><strong>Daily:</strong> dish soap, surface spray, cloths, bin liners.</li>
+<li><strong>Weekly:</strong> bathroom cleaner, floor cleaner, mop, vacuum attachments.</li>
+<li><strong>Rarely:</strong> oven cleaner, descaler, spare heads and refills — these can live furthest away.</li>
+</ul>
+<div class="callout"><p><strong>Store by frequency, not by type.</strong> Daily items at arm's reach, weekly items one step away, rare items in the hardest spot. That one rule ends most under-sink digging.</p></div>"""),
+            ("door", "The back of a door is your utility closet", """
+<p>An adjustable over-door organiser with wire baskets turns the inside of a closet, bathroom or kitchen door into the utility cupboard you do not have. Baskets hold spray bottles upright and visible, cloths fold into the top tier, and everything is at eye level instead of on your knees. Choose adjustable tiers so tall bottles fit without wasting the shelf above.</p>""" + "{pick1}"),
+            ("wall", "Brooms and mops belong on the wall, not the floor", """
+<p>Long-handled tools leaning in a corner fall over, block cupboards and make a small room look untidy. Adhesive broom grippers hold a broom and mop upright on the wall inside a closet, behind a door or in a laundry corner — and because they are damage-free strips, renters can remove them cleanly. Hang tools head-up so mop heads dry instead of sitting damp on the floor.</p>
+<p>If you have a laundry nook, our <a href="/articles/small-laundry-room-organization.html">small laundry room guide</a> shows where a tool rail fits beside the machines.</p>""" + "{pick2}"),
+            ("undersink", "Under the sink: a sliding zone, not a pile", """
+<p>The cabinet under the kitchen sink is still the right home for daily sprays and dishwasher supplies — it just needs structure. A two-tier organiser with a sliding bottom drawer brings bottles at the back out to you and works around the pipes instead of fighting them. Keep only kitchen items here; bathroom cleaners live in the bathroom so you are not carrying bottles room to room. Our <a href="/articles/under-sink-organization-ideas.html">under-sink guide</a> covers measuring around plumbing in detail.</p>""" + "{pick3}"),
+            ("cart", "One rolling cart for the weekly clean", """
+<p>A three-tier rolling cart turns cleaning into a single trip: sprays and cloths on top, bathroom supplies in the middle, bin liners and spare heads below. Roll it room to room on cleaning day, then park it in a corner, beside the washing machine or inside a closet. It is also the refill station — when a bottle on the cart runs low, the backup box tells you before you run out.</p>""" + "{pick4}"),
+            ("vacuum", "Give the vacuum a parking spot", """
+<p>A cordless vacuum leaning against a wall slowly colonises a corner with its charger and attachments. A freestanding floor stand holds the vacuum and its heads upright in one small footprint, with no wall drilling — ideal for rentals where the wall mount that came in the box is not allowed. Park it near a socket so charging is part of putting it away.</p>""" + "{pick5}"),
+            ("caddy", "A grab-and-go caddy for quick jobs", """
+<p>For the five-minute bathroom wipe-down or a spill, a handled cleaning caddy with pockets beats three trips to the cupboard. Keep it stocked with the daily kit — surface spray, bathroom spray, cloths, a brush — and store it on the cart or under the bathroom sink. Our <a href="/articles/small-bathroom-organization-ideas.html">small bathroom guide</a> has storage ideas for the room it will visit most.</p>""" + "{pick6}" + """
+<p>Put together, the system is simple: door for bottles, wall for long tools, sliding drawer under the sink, cart for the weekly clean, stand for the vacuum, caddy for quick jobs. January's reset then takes minutes to maintain instead of an afternoon to rebuild.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "Over-door organiser, 6 adjustable tiers (Lavish Home)", "Best utility-closet substitute",
+                          "Adjustable wire baskets hang over a door and hold spray bottles upright and visible, turning dead door space into a full cleaning cupboard.",
+                          "Small homes with no utility closet; closet, bathroom or kitchen doors.",
+                          "Doors with no top clearance, or households storing very heavy bulk bottles.",
+                          link="https://www.amazon.com/dp/B01N5U0YE1?tag=nookwise0a-20"),
+            "pick2": pick(2, "Damage-free broom grippers, 2-pack (Command)", "Best renter-friendly tool storage",
+                          "Adhesive grippers hold a broom and mop upright on the wall with no screws, and the strips remove cleanly when you move out.",
+                          "Rentals; inside closets, behind doors and laundry corners.",
+                          "Very heavy tools over the stated weight limit, or textured walls where strips struggle.",
+                          link="https://www.amazon.com/dp/B01G1Y42H0?tag=nookwise0a-20"),
+            "pick3": pick(3, "2-tier under-sink organiser with sliding drawers (Sevenblue)", "Best under-sink zone",
+                          "Two tiers with a sliding bottom drawer bring back-of-cabinet bottles within reach and fit around standard kitchen plumbing.",
+                          "Kitchen cabinets where daily sprays and dishwasher supplies live.",
+                          "Very narrow cabinets; measure width and pipe position before ordering.",
+                          link="https://www.amazon.com/dp/B0CBDF4SMK?tag=nookwise0a-20"),
+            "pick4": pick(4, "3-tier metal rolling utility cart (Simple Houseware)", "Best weekly-clean station",
+                          "Heavy-duty metal cart with mesh baskets that carries the whole weekly clean room to room, then parks in a corner as a refill station.",
+                          "Homes where cleaning supplies are scattered across rooms.",
+                          "Homes with stairs between every room and nowhere to park the cart.",
+                          link="https://www.amazon.com/dp/B081KBXT5N?tag=nookwise0a-20"),
+            "pick5": pick(5, "Universal cordless vacuum floor stand (IZSOHHOME)", "Best vacuum parking spot",
+                          "Freestanding metal stand holds a cordless stick vacuum and its attachments upright in one footprint, with no wall drilling or installation.",
+                          "Renters who cannot use a wall mount; corners near a socket.",
+                          "Large upright or canister vacuums; this suits cordless stick models.",
+                          link="https://www.amazon.com/dp/B0D1XSZP2X?tag=nookwise0a-20"),
+            "pick6": pick(6, "Cleaning caddy organiser with handle (Storage Standard)", "Best grab-and-go kit",
+                          "Handled caddy bag with pockets and an adjustable strap that keeps daily sprays, brushes and cloths together for five-minute jobs.",
+                          "Quick bathroom wipe-downs and spill duty between weekly cleans.",
+                          "Bulk storage; this is a daily kit, not a home for backups.",
+                          link="https://www.amazon.com/dp/B0BJPF5SMH?tag=nookwise0a-20"),
+        },
+    )
+)

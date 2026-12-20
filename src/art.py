@@ -399,7 +399,39 @@ def coloring(k="coloring"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring}
+def studio(k="studio"):
+    """Studio apartment: shelving divider between bed and sofa zones."""
+    books="".join(f'<rect x="{x}" y="{y}" width="26" height="86" rx="6" fill="{c}"/>' for x,y,c in [(735,330,CORAL),(770,330,SUN),(805,330,MINT),(735,545,VIOLET),(770,545,CORAL),(1020,330,MINT),(1055,330,CORAL)])
+    return _bg(k,"#fff1e2","#e8f6ff")+f"""
+<g filter="url(#soft-{k})"><rect x="700" y="220" width="430" height="620" rx="22" fill="#ffffff"/></g>
+<rect x="725" y="245" width="380" height="570" rx="14" fill="#f3e7d8"/>
+<rect x="725" y="430" width="380" height="20" fill="#c9a37e"/><rect x="725" y="640" width="380" height="20" fill="#c9a37e"/>
+<rect x="905" y="245" width="20" height="570" fill="#c9a37e"/>{books}
+<circle cx="1000" cy="560" r="42" fill="{MINT}"/><rect x="972" y="590" width="56" height="50" rx="8" fill="{CORAL}"/>
+<rect x="180" y="600" width="430" height="190" rx="36" fill="{VIOLET}" opacity=".85"/>
+<rect x="215" y="545" width="360" height="110" rx="30" fill="#9a83ff"/><rect x="250" y="575" width="150" height="80" rx="24" fill="#ffffff"/>
+<rect x="1180" y="610" width="300" height="180" rx="36" fill="{CORAL}" opacity=".9"/>
+<rect x="1215" y="555" width="230" height="105" rx="30" fill="#ff8a6b"/><rect x="1260" y="585" width="130" height="75" rx="22" fill="{SUN}"/>
+<rect x="180" y="840" width="1300" height="22" rx="11" fill="#c9a37e"/><circle cx="260" cy="240" r="52" fill="{SUN}"/>
+"""
+
+
+def cleaning(k="cleaning"):
+    """Cleaning supplies corner: door organiser, broom rail and cart."""
+    bottles="".join(f'<rect x="{x}" y="{y}" width="52" height="120" rx="13" fill="{c}"/><rect x="{x+13}" y="{y-24}" width="26" height="28" rx="6" fill="{INK}" opacity=".65"/>' for x,y,c in [(520,330,CORAL),(600,330,MINT),(520,540,SUN),(600,540,VIOLET),(1010,650,MINT),(1090,650,CORAL)])
+    return _bg(k,"#e2f7ef","#fff4dc")+f"""
+<g filter="url(#soft-{k})"><rect x="440" y="170" width="330" height="680" rx="24" fill="#ffffff"/></g>
+<rect x="480" y="450" width="250" height="18" rx="9" fill="#9fb3c8"/><rect x="480" y="660" width="250" height="18" rx="9" fill="#9fb3c8"/>
+{bottles}
+<rect x="880" y="250" width="18" height="560" rx="9" fill="#b08a5f"/><path d="M840 810 L940 810 L915 700 L865 700 Z" fill="{SUN}"/>
+<rect x="960" y="610" width="300" height="24" rx="12" fill="{INK}" opacity=".75"/><rect x="960" y="770" width="300" height="24" rx="12" fill="{INK}" opacity=".75"/>
+<rect x="985" y="634" width="18" height="136" fill="#9fb3c8"/><rect x="1217" y="634" width="18" height="136" fill="#9fb3c8"/>
+<circle cx="1010" cy="825" r="24" fill="{INK}"/><circle cx="1210" cy="825" r="24" fill="{INK}"/>
+<rect x="180" y="850" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="280" cy="260" r="50" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning}
 
 
 def cover_svg(scene, title):

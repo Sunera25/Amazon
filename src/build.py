@@ -168,7 +168,7 @@ def fmt_date(d):
 
 
 def card(a, rel, i=0, featured=False):
-    return f"""<a class="card reveal{' featured' if featured else ''}" style="--i:{i};--c:{a['color']}" href="{rel}articles/{a['slug']}.html" data-tilt>
+    return f"""<a class="card reveal{' featured' if featured else ''}" style="--i:{i};--c:{a['color']}" href="{rel}articles/{a['slug']}.html" data-tilt data-title="{e(a['title'].lower())}" data-tag="{e(a['tag'].lower())}" data-desc="{e(a['description'].lower())}" data-date="{a['date']}">
   <div class="card-media"><img src="{rel}assets/img/{a['slug']}.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="card-body">
     <span class="tag">{a['tag']}</span>
@@ -216,6 +216,8 @@ def build_home():
       <img class="hero-slide" src="assets/img/new-year-tidy-home-reset.webp" alt="A calm, tidy small home ready for the new year" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-living-room-organization-ideas.webp" alt="A small organised living room with a storage ottoman and baskets" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/under-sink-organization-ideas.webp" alt="An organised under-sink cabinet with sliding drawers around the pipes" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/studio-apartment-organization-ideas.webp" alt="An organised studio apartment with a shelving divider between bed and sofa zones" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/cleaning-supplies-storage-ideas.webp" alt="Cleaning supplies neatly organised on a door rack, wall rail and rolling cart" width="900" height="1080" loading="lazy">
       <div class="hero-dots">
       <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
       <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>
@@ -315,7 +317,67 @@ def build_articles_index():
     <p class="lede" style="color:var(--ink-2);max-width:52ch">Start with the space that annoys you most. Each guide is a plan you can finish in an afternoon.</p>
   </div>
 </section>
-<section class="section" style="padding-top:20px"><div class="wrap"><div class="cards">{cards}</div></div></section>"""
+<section class="section" style="padding-top:20px"><div class="wrap">
+  <div class="articles-tools">
+    <div class="articles-search">
+      <label class="cat-label" for="articleSearch" style="margin-top:0">Search guides</label>
+      <input id="articleSearch" class="articles-search-input" type="search" placeholder="Search by room, topic or keyword…" autocomplete="off">
+    </div>
+    <div class="articles-sort">
+      <label class="cat-label" for="articleSort" style="margin-top:0">Sort by</label>
+      <select id="articleSort" class="cat-select" style="margin-top:8px">
+        <option value="newest" selected>Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </div>
+  </div>
+  <p id="articlesCount" class="shop-count" role="status" aria-live="polite"></p>
+  <div class="cards" id="articlesGrid">{cards}</div>
+  <p id="articlesEmpty" class="articles-empty" hidden>No guides match your search. Try a room name like “kitchen” or “closet”.</p>
+  <nav id="articlesPagination" class="articles-pagination" aria-label="Articles pages"></nav>
+</div></section>
+<script>
+(function () {{
+  const grid = document.getElementById('articlesGrid');
+  const search = document.getElementById('articleSearch');
+  const sort = document.getElementById('articleSort');
+  const count = document.getElementById('articlesCount');
+  const empty = document.getElementById('articlesEmpty');
+  const pager = document.getElementById('articlesPagination');
+  const cards = [...grid.querySelectorAll('.card')];
+  const PER_PAGE = 9;
+  let page = 1;
+  function visible() {{
+    const q = search.value.trim().toLowerCase();
+    let list = cards.filter(c => !q || (c.dataset.title + ' ' + c.dataset.tag + ' ' + c.dataset.desc).includes(q));
+    if (sort.value === 'newest') list.sort((a, b) => b.dataset.date.localeCompare(a.dataset.date) || a.dataset.title.localeCompare(b.dataset.title));
+    else if (sort.value === 'oldest') list.sort((a, b) => a.dataset.date.localeCompare(b.dataset.date) || a.dataset.title.localeCompare(b.dataset.title));
+    else list.sort((a, b) => a.dataset.title.localeCompare(b.dataset.title));
+    return list;
+  }}
+  function render() {{
+    const list = visible();
+    const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    if (page > pages) page = pages;
+    const start = (page - 1) * PER_PAGE;
+    const slice = list.slice(start, start + PER_PAGE);
+    cards.forEach(c => {{ c.style.display = 'none'; }});
+    slice.forEach(c => {{ c.style.display = ''; c.style.transitionDelay = '0s'; c.classList.add('in'); grid.appendChild(c); }});
+    count.textContent = list.length ? 'Showing ' + (start + 1) + '–' + (start + slice.length) + ' of ' + list.length + (list.length === 1 ? ' article' : ' articles') : 'Showing 0 of 0 articles';
+    empty.hidden = list.length !== 0;
+    if (pages <= 1) {{ pager.innerHTML = ''; return; }}
+    let html = '<button type="button" class="page-btn" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>← Prev</button>';
+    for (let i = 1; i <= pages; i++) html += '<button type="button" class="page-btn' + (i === page ? ' active' : '') + '" data-page="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+    html += '<button type="button" class="page-btn" data-page="' + (page + 1) + '"' + (page === pages ? ' disabled' : '') + '>Next →</button>';
+    pager.innerHTML = html;
+    pager.querySelectorAll('.page-btn').forEach(b => b.addEventListener('click', () => {{ page = +b.dataset.page; render(); grid.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }}));
+  }}
+  search.addEventListener('input', () => {{ page = 1; render(); }});
+  sort.addEventListener('change', () => {{ page = 1; render(); }});
+  render();
+}})();
+</script>"""
     page("articles.html", f"All guides · {CONFIG['name']}", "All small-space organisation guides.", body, active="articles.html")
 
 
@@ -363,6 +425,10 @@ SHOP_PAGES = [
      "Shop the living room organizers from the Nookwise small living room guide: a storage ottoman, woven baskets, a sofa caddy, a blanket ladder, a C-shaped side table and under-sofa storage."),
     ("shop-under-sink.html", "under-sink-organization-ideas", "Under-sink", "under-sink organizers",
      "Shop the under-sink organizers from the Nookwise under-sink guide: sliding drawers, an expandable shelf that fits around pipes, clear stackable drawers, a door basket, spray bottle hangers and turntables."),
+    ("shop-studio.html", "studio-apartment-organization-ideas", "Studio apartment", "studio apartment organizers",
+     "Shop the studio apartment organizers from the Nookwise studio guide: a shelving room divider, a lift-top storage ottoman, an over-door organiser, a rolling cart, under-bed boxes and a pegboard."),
+    ("shop-cleaning.html", "cleaning-supplies-storage-ideas", "Cleaning", "cleaning supplies organizers",
+     "Shop the cleaning supplies organizers from the Nookwise cleaning storage guide: an over-door organiser, broom grippers, an under-sink sliding organiser, a rolling cart, a vacuum stand and a cleaning caddy."),
 ]
 
 
@@ -642,6 +708,8 @@ SUBCATS = {
     "small-bedroom-organization-ideas": ["Drawer dividers", "Bedside caddies", "Jewellery organisers", "Storage cubes", "Vanity organisers", "Clip-on shelves"],
     "small-living-room-organization-ideas": ["Storage ottomans", "Storage baskets", "Sofa caddies", "Blanket ladders", "Side tables", "Under-sofa storage"],
     "under-sink-organization-ideas": ["Sliding drawers", "Expandable shelves", "Stackable drawers", "Door baskets", "Spray bottle holders", "Turntables"],
+    "studio-apartment-organization-ideas": ["Room dividers", "Storage ottomans", "Door organisers", "Rolling carts", "Under-bed storage", "Pegboards"],
+    "cleaning-supplies-storage-ideas": ["Door organisers", "Broom holders", "Under-sink organisers", "Rolling carts", "Vacuum stands", "Cleaning caddies"],
 }
 SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("fridge", "Fridge", "small-fridge-organization-ideas"),
@@ -654,7 +722,9 @@ SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("desk", "Desk", "small-home-office-desk-organization"),
              ("bedroom", "Bedroom", "small-bedroom-organization-ideas"),
              ("livingroom", "Living room", "small-living-room-organization-ideas"),
-             ("undersink", "Under-sink", "under-sink-organization-ideas")]
+             ("undersink", "Under-sink", "under-sink-organization-ideas"),
+             ("studio", "Studio apartment", "studio-apartment-organization-ideas"),
+             ("cleaning", "Cleaning", "cleaning-supplies-storage-ideas")]
 
 
 def build_shop_all():
