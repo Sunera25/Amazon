@@ -21,6 +21,8 @@ from art import cover_svg, pin_svg  # noqa: E402
 from shop_art import SHOP_ART  # noqa: E402
 from shop_photos import SHOP_PHOTOS  # noqa: E402
 from pick_photos import PICK_PHOTOS  # noqa: E402
+from pick_photos_extra import PICK_PHOTOS_EXTRA  # noqa: E402
+PICK_PHOTOS.update(PICK_PHOTOS_EXTRA)
 from content import ARTICLES  # noqa: E402
 from photos import PHOTOS  # noqa: E402
 
