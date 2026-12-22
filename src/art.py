@@ -449,7 +449,35 @@ def holiday(k="holiday"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning, "holiday": holiday}
+def linen(k="linen"):
+    """Linen closet: shelves of folded towels, baskets, rolled towels."""
+    towels="".join(f'<rect x="{x}" y="{y}" width="150" height="42" rx="20" fill="{c}"/>' for x,y,c in [(300,300,"#ffffff"),(300,350,MINT),(300,400,"#ffffff"),(300,520,SUN),(300,570,"#ffffff"),(300,620,CORAL)])
+    rolls="".join(f'<circle cx="{x}" cy="{y}" r="46" fill="#ffffff"/><circle cx="{x}" cy="{y}" r="20" fill="none" stroke="{c}" stroke-width="9"/>' for x,y,c in [(1080,340,MINT),(1180,340,CORAL),(1080,450,SUN),(1180,450,VIOLET)])
+    return _bg(k,"#e8f6ff","#e2f7ef")+f"""
+<g filter="url(#soft-{k})"><rect x="240" y="200" width="520" height="640" rx="24" fill="#ffffff"/></g>
+<rect x="270" y="470" width="460" height="18" fill="#c9a37e"/><rect x="270" y="700" width="460" height="18" fill="#c9a37e"/>
+{towels}
+<rect x="520" y="290" width="180" height="160" rx="18" fill="{VIOLET}" opacity=".85"/><rect x="520" y="510" width="180" height="160" rx="18" fill="{CORAL}" opacity=".85"/>
+{rolls}
+<rect x="980" y="560" width="300" height="180" rx="24" fill="{MINT}" opacity=".8"/>
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+def declutter(k="declutter"):
+    """Decluttering: three sorting bags and clear labelled bins."""
+    bags="".join(f'<path d="M{x} 560 L{x+170} 560 L{x+150} 830 L{x+20} 830 Z" fill="{c}"/><rect x="{x+15}" y="530" width="140" height="34" rx="16" fill="{INK}" opacity=".55"/>' for x,c in [(300,CORAL),(540,MINT),(780,VIOLET)])
+    return _bg(k,"#f3eaff","#fff4dc")+f"""
+{bags}
+<g filter="url(#soft-{k})"><rect x="1030" y="430" width="330" height="180" rx="20" fill="#ffffff" opacity=".92"/></g>
+<rect x="1030" y="430" width="330" height="34" rx="16" fill="{SUN}"/>
+<rect x="1060" y="640" width="270" height="190" rx="20" fill="#ffffff" opacity=".85"/>
+<rect x="1060" y="640" width="270" height="34" rx="16" fill="{MINT}"/>
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning, "holiday": holiday, "linen": linen, "declutter": declutter}
 
 
 def cover_svg(scene, title):

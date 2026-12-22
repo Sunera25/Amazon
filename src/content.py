@@ -996,3 +996,140 @@ ARTICLES.append(
         },
     )
 )
+
+
+ARTICLES.append(
+    dict(
+        slug="small-linen-closet-organization-ideas",
+        scene="linen",
+        tag="Linen Closet",
+        color="var(--mint)",
+        title="Small Linen Closet Organization Ideas That Stop the Towel Avalanche",
+        short="Small Linen Closet Organization Ideas",
+        description="Small linen closet organization ideas for rentals: stackable shelf baskets, sheet storage boxes, a rolled towel rack, door storage, vacuum bags for spare bedding and clear shelf dividers.",
+        date="2026-12-23",
+        minutes=8,
+        pins=["Small Linen Closet Storage That Stops the Towel Avalanche",
+              "Sheet Storage Boxes: Every Set in Its Own Folder",
+              "Roll Towels, Save a Whole Shelf in a Tiny Linen Closet"],
+        intro="""<p>Every small home has one: the linen closet where towels lean, sheet sets unravel, and pulling one pillowcase brings three things down with it. The problem is rarely the size of the closet. It is that soft, slippery things are stored in loose stacks with nothing holding their shape or their place.</p>
+<p>This guide fixes a small linen closet shelf by shelf — baskets that contain, folders that keep sheet sets together, and dividers that stop stacks toppling — all renter-friendly and removable.</p>""",
+        sections=[
+            ("baskets", "Contain the soft stuff in baskets first", """
+<p>Loose stacks of towels and blankets slump because fabric has no edges. Stackable fabric baskets with a steel frame give every category walls: bath towels in one, hand towels and washcloths in another, spare blankets in a third. You pull a basket out like a drawer instead of excavating a pile, and the shelf stays tidy because the basket holds the shape.</p>
+<p>Measure your shelf depth first and choose baskets that leave a finger's width at the front, so they slide without catching. If your linen lives inside a bedroom wardrobe instead, our <a href="/articles/small-closet-organization-ideas.html">small closet guide</a> covers claiming shelf space there.</p>""" + "{pick1}"),
+            ("sheets", "Sheet sets belong in folders, not piles", """
+<p>A folded sheet set never stays folded — the fitted sheet escapes, pillowcases migrate, and you end up re-washing a set to find its partners. Foldable sheet storage boxes solve it completely: one whole set (fitted sheet, flat sheet, pillowcases) folds into a labelled folder with a clear window, and the folders stand upright like books.</p>
+<div class="callout"><p><strong>Label by bed, not by colour.</strong> "Main bed", "Guest bed", "Kids" beats "blue set" at 11pm when you are changing sheets.</p></div>""" + "{pick2}"),
+            ("towels", "Roll towels to save a whole shelf", """
+<p>Folded bath towels are bulky; rolled towels stand upright, show every colour at once, and take roughly a third less shelf. A wall-mounted vertical towel rack inside the closet door or on the bathroom wall holds six large towels in the footprint of one folded stack — and guests can take one without disturbing the rest. Pair it with the storage in our <a href="/articles/small-bathroom-organization-ideas.html">small bathroom guide</a> if towels live in the bathroom instead.</p>""" + "{pick3}"),
+            ("door", "The inside of the door is a free shelf", """
+<p>A linen closet door is usually dead space. An over-door organiser with clear deep pockets turns it into storage for washcloths, guest hand towels, spare pillowcases and the first-aid bits that always end up with the linens. Clear pockets matter here: you see what is inside without opening anything, and nothing falls out when the door swings.</p>""" + "{pick4}"),
+            ("vacuum", "Vacuum-bag the bedding you rarely touch", """
+<p>Spare duvets, guest pillows and the heavy winter blanket are mostly air. Vacuum storage bags compress them flat enough to slide onto the top shelf or under the bed, freeing the easy-reach shelves for weekly linens. Keep one spare set uncompressed for unexpected guests, and let the rest shrink. Our <a href="/articles/small-bedroom-organization-ideas.html">small bedroom guide</a> has more ideas for the bedding that overflows the closet.</p>""" + "{pick5}"),
+            ("dividers", "Dividers stop the avalanche for good", """
+<p>Whatever stays in open stacks — everyday towels, throws, table linen — needs bookends. Clear acrylic shelf dividers clip onto the shelf and hold each stack upright and separate, so pulling one towel no longer topples the pile beside it. They are invisible, removable, and the single cheapest-looking upgrade that makes a linen closet look professionally organised.</p>
+<p>Finish with a two-set rule: two sheet sets per bed, two bath towels per person in rotation, one spare. Anything beyond that is laundry backlog disguised as storage — donate the extras and the closet suddenly fits.</p>""" + "{pick6}"),
+        ],
+        picks={
+            "pick1": pick(1, "Linen closet organiser storage bins with steel frame, 4-pack (AARAINBOW)", "Best containment for soft stacks",
+                          "Stackable foldable fabric baskets with a steel frame hold towels, sweaters and blankets in shape, sliding out like drawers instead of slumping piles.",
+                          "Small linen closets where loose towel and blanket stacks keep toppling.",
+                          "Very deep shelves where baskets would hide at the back; measure shelf depth first.",
+                          link="https://www.amazon.com/dp/B0C8JQHPZG?tag=nookwise0a-20"),
+            "pick2": pick(2, "Bed sheet organisers and storage, 4-pack XL (SpaceAid)", "Best sheet-set keeper",
+                          "Foldable sheet folders with a clear window keep each full bedding set together and labelled, standing upright like books on the shelf.",
+                          "Homes juggling multiple bed sizes where sheet sets constantly separate.",
+                          "Bulky duvets and comforters; these are sized for sheet sets, queen and king included.",
+                          link="https://www.amazon.com/dp/B0C9QBRQB4?tag=nookwise0a-20"),
+            "pick3": pick(3, "Wall-mounted vertical rolled towel rack with shelf, white (Liuoud)", "Best shelf saver",
+                          "Two-tier wall rack holds up to six large rolled bath towels vertically with a shelf on top, using wall space instead of a whole closet shelf.",
+                          "Tiny linen closets and bathrooms where folded towels eat the shelf.",
+                          "Rentals where wall mounting is banned; check whether adhesive mounting suits your wall.",
+                          link="https://www.amazon.com/dp/B0CT8R1PZ2?tag=nookwise0a-20"),
+            "pick4": pick(4, "Over-door organiser, 6 tiers with clear deep pockets (Univivi)", "Best use of the door",
+                          "Hanging organiser with twelve clear compartments and mesh side pockets stores washcloths, hand towels and spare pillowcases behind the closet door.",
+                          "Closets with a standard door and no spare shelf for small linens.",
+                          "Very narrow doors or doors that must close flush against shelves; check clearance.",
+                          link="https://www.amazon.com/dp/B0FN4F4M4H?tag=nookwise0a-20"),
+            "pick5": pick(5, "Jumbo vacuum storage bags, X-large 3-pack (SpaceAid)", "Best for spare bedding",
+                          "Sealer compression bags shrink spare comforters, blankets and pillows flat for the top shelf or under the bed.",
+                          "Guest bedding and seasonal blankets that are mostly air.",
+                          "Everyday linens you reach for weekly; compression is for long-term storage.",
+                          link="https://www.amazon.com/dp/B0BM92QM48?tag=nookwise0a-20"),
+            "pick6": pick(6, "Clear acrylic shelf dividers, 8-pack (JOY DECOR)", "Best avalanche stopper",
+                          "Adjustable clear dividers clip onto wooden shelves and hold towel and linen stacks upright and separated, with rounded corners and anti-slip mats.",
+                          "Open towel and blanket stacks that lean and topple when one item is pulled.",
+                          "Wire shelving; these are made for solid wood or board shelves.",
+                          link="https://www.amazon.com/dp/B0CHYSFQPY?tag=nookwise0a-20"),
+        },
+    )
+)
+
+
+ARTICLES.append(
+    dict(
+        slug="decluttering-small-home-checklist",
+        scene="declutter",
+        tag="Decluttering",
+        color="var(--violet)",
+        title="Decluttering a Small Home: The Room-by-Room Checklist That Actually Finishes",
+        short="Decluttering a Small Home Checklist",
+        description="A room-by-room decluttering checklist for small homes that actually finishes: sorting bags, clear bins, labels, under-bed storage, drawer trays and a cable box, timed for the January reset.",
+        date="2026-12-23",
+        minutes=9,
+        pins=["Decluttering a Small Home: The Room-by-Room Checklist",
+              "The January Declutter That Actually Finishes, Room by Room",
+              "Three Bags, One Weekend: Small Home Declutter System"],
+        intro="""<p>January decluttering usually dies the same way: one heroic Saturday, three half-sorted rooms, and donation bags still sitting by the door in February. In a small home the mess of decluttering is worse than the clutter, because there is nowhere to stage it.</p>
+<p>This checklist works room by room, smallest win first, with a hard rule that keeps it finishable: nothing moves to the next room until the bags from this one have left the home. Pair it with our <a href="/articles/new-year-tidy-home-reset.html">New Year tidy home reset</a> for the cleaning pass afterwards.</p>""",
+        sections=[
+            ("setup", "Set up three bags before you touch anything", """
+<p>Every declutter decision is one of three: keep, donate, recycle-or-bin. Three reusable colour-coded sorting bags standing open in the room make the decision physical — an item goes in a bag the second you decide, not into a "maybe" pile. Work one surface or one drawer at a time, set a timer for 25 minutes, and stop when it rings. Small finished zones beat one big abandoned one.</p>
+<p>Start at the entryway, the room that sets the tone: coats, shoes and mail first, using the landing-zone ideas in our <a href="/articles/small-entryway-organization-ideas.html">small entryway guide</a>.</p>""" + "{pick1}"),
+            ("living", "Living room: clear surfaces, then contain what stays", """
+<p>Living rooms collect paper, chargers, remotes and "temporary" piles. Clear every surface completely, then only put back what earns its place. What stays but is not used daily — board games, spare blankets, photo albums — goes into clear stackable bins with latching lids, one category per bin, so storage stays visible instead of becoming mystery boxes. More hiding spots are in our <a href="/articles/small-living-room-organization-ideas.html">small living room guide</a>.</p>""" + "{pick2}"),
+            ("label", "Label everything you keep, immediately", """
+<p>Unlabelled bins are where decluttering goes to die: six months later you re-buy what you already own because you cannot find it. A small handheld label maker turns "misc cables" into a findable home in seconds, and labelled storage is what stops the next declutter from being needed at all. Label the bin, the shelf edge, and the drawer — future you is the audience.</p>""" + "{pick3}"),
+            ("bedroom", "Bedroom: the under-bed is your storage unit", """
+<p>Bedrooms declutter fastest by category: clothes you have not worn in a year, then shoes, then the bedside drawer. Seasonal clothes and spare bedding that survive the sort belong under the bed in rolling containers with clear lids — visible, dust-free, and out of the wardrobe's way. If it does not fit under the bed or in the wardrobe, it does not fit in a small home; that is the capacity rule that keeps January's work done.</p>""" + "{pick4}"),
+            ("drawers", "Kitchen and bathroom drawers: trays end the junk drawer", """
+<p>Every small home has a junk drawer because small things have no assigned place. Clear drawer organiser trays in mixed sizes give batteries, tape, chargers and toiletries exact homes, and — this is the point — a visible limit: when the tray is full, something leaves before anything new enters. Empty the whole drawer, sort into the three bags, then tray what remains.</p>""" + "{pick5}"),
+            ("cables", "Finish with cables, the last visible clutter", """
+<p>Cable nests behind the TV and desk make a decluttered room still look messy. A woven cable management box hides the power strip and charger bricks in something that looks like decor, with slots for cables in and out. It is the final ten percent that makes the whole reset look finished.</p>
+<p>Close the loop the same day: donation bag to the charity shop or collection point, recycling out, bins labelled and shelved. Then adopt the one-in-one-out rule for January — every new thing that enters sends one thing out — and the checklist only needs a light refresh next year.</p>""" + "{pick6}"),
+        ],
+        picks={
+            "pick1": pick(1, "Reusable sorting bags, pack of 3 colour-coded (JIALAI HOME)", "Best three-bag system",
+                          "Waterproof reusable bags in three colours stand open for keep, donate and recycle sorting, so every decision lands in a bag immediately.",
+                          "Room-by-room decluttering where piles usually replace decisions.",
+                          "Heavy rubble or sharp items; these are for household sorting, not renovation waste.",
+                          link="https://www.amazon.com/dp/B09Y32MQRM?tag=nookwise0a-20"),
+            "pick2": pick(2, "ClearView latch storage bins, 27-quart, 6-pack (Sterilite)", "Best visible storage",
+                          "Stackable clear bins with latching lids and recessed tops keep kept items visible, dust-free and neatly stacked in closets.",
+                          "Board games, spare blankets and seasonal items that survive the sort.",
+                          "Very bulky items like duvets; vacuum bags suit those better.",
+                          link="https://www.amazon.com/dp/B004QJIAXU?tag=nookwise0a-20"),
+            "pick3": pick(3, "P-Touch PT-N25BT Bluetooth label maker (Brother)", "Best label-everything tool",
+                          "Portable handheld label maker connects by Bluetooth to print tidy labels for bins, shelves and drawers from your phone.",
+                          "Anyone whose storage fails because nothing is labelled.",
+                          "Large shipping labels; this prints narrow home-organisation tape.",
+                          link="https://www.amazon.com/dp/B0DFFHQPSC?tag=nookwise0a-20"),
+            "pick4": pick(4, "Under-bed storage with wheels, 2-pack rolling containers (NADAMOO)", "Best bedroom overflow",
+                          "Low-profile rolling containers with heavy-duty wheels glide out from under the bed for seasonal clothes, shoes and blankets.",
+                          "Bedrooms where the wardrobe is full but under-bed space is empty.",
+                          "Very low bed frames; measure clearance including the wheels first.",
+                          link="https://www.amazon.com/dp/B0C1FM1HK5?tag=nookwise0a-20"),
+            "pick5": pick(5, "Clear drawer organiser set, 30 pieces, 5 sizes (WOWBOX)", "Best junk-drawer fix",
+                          "Mixed-size clear trays give batteries, chargers, toiletries and utensils exact homes with a visible capacity limit in every drawer.",
+                          "Kitchen, bathroom and desk drawers full of loose small things.",
+                          "Deep drawers of bulky items; trays are for small-item order.",
+                          link="https://www.amazon.com/dp/B0BDRVF8CJ?tag=nookwise0a-20"),
+            "pick6": pick(6, "Rattan cable management box with 2 open slots (Cantalop)", "Best finishing touch",
+                          "Handmade rattan box hides power strips, routers and charger bricks behind the TV or desk, with slots for cables in and out.",
+                          "Living rooms and desks where cable nests undo the tidy look.",
+                          "Oversized power strips; measure yours against the box first.",
+                          link="https://www.amazon.com/dp/B0CMLQNX3V?tag=nookwise0a-20"),
+        },
+    )
+)
