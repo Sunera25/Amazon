@@ -220,6 +220,7 @@ def build_home():
       <img class="hero-slide" src="assets/img/under-sink-organization-ideas.webp" alt="An organised under-sink cabinet with sliding drawers around the pipes" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/studio-apartment-organization-ideas.webp" alt="An organised studio apartment with a shelving divider between bed and sofa zones" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/cleaning-supplies-storage-ideas.webp" alt="Cleaning supplies neatly organised on a door rack, wall rail and rolling cart" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/christmas-decoration-storage-ideas-small-homes.webp" alt="Christmas decorations packed into labelled clear bins with a wreath bag hanging on a closet door" width="900" height="1080" loading="lazy">
       <div class="hero-dots">
       <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
       <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>
@@ -431,6 +432,8 @@ SHOP_PAGES = [
      "Shop the studio apartment organizers from the Nookwise studio guide: a shelving room divider, a lift-top storage ottoman, an over-door organiser, a rolling cart, under-bed boxes and a pegboard."),
     ("shop-cleaning.html", "cleaning-supplies-storage-ideas", "Cleaning", "cleaning supplies organizers",
      "Shop the cleaning supplies organizers from the Nookwise cleaning storage guide: an over-door organiser, broom grippers, an under-sink sliding organiser, a rolling cart, a vacuum stand and a cleaning caddy."),
+    ("shop-holiday-storage.html", "christmas-decoration-storage-ideas-small-homes", "Holiday storage", "Christmas decoration storage",
+     "Shop the Christmas decoration storage from the Nookwise holiday storage guide: clear latching bins, a divided ornament box, light storage reels, a tree storage bag, a wreath bag and a gift wrap organiser."),
 ]
 
 
@@ -712,6 +715,7 @@ SUBCATS = {
     "under-sink-organization-ideas": ["Sliding drawers", "Expandable shelves", "Stackable drawers", "Door baskets", "Spray bottle holders", "Turntables"],
     "studio-apartment-organization-ideas": ["Room dividers", "Storage ottomans", "Door organisers", "Rolling carts", "Under-bed storage", "Pegboards"],
     "cleaning-supplies-storage-ideas": ["Door organisers", "Broom holders", "Under-sink organisers", "Rolling carts", "Vacuum stands", "Cleaning caddies"],
+    "christmas-decoration-storage-ideas-small-homes": ["Storage bins", "Ornament boxes", "Light storage", "Tree bags", "Wreath bags", "Gift wrap organisers"],
 }
 SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("fridge", "Fridge", "small-fridge-organization-ideas"),
@@ -726,7 +730,8 @@ SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("livingroom", "Living room", "small-living-room-organization-ideas"),
              ("undersink", "Under-sink", "under-sink-organization-ideas"),
              ("studio", "Studio apartment", "studio-apartment-organization-ideas"),
-             ("cleaning", "Cleaning", "cleaning-supplies-storage-ideas")]
+             ("cleaning", "Cleaning", "cleaning-supplies-storage-ideas"),
+             ("holiday", "Holiday storage", "christmas-decoration-storage-ideas-small-homes")]
 
 
 def build_shop_all():

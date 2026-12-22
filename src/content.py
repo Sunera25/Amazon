@@ -927,3 +927,72 @@ ARTICLES.append(
         },
     )
 )
+
+
+ARTICLES.append(
+    dict(
+        slug="christmas-decoration-storage-ideas-small-homes",
+        scene="holiday",
+        tag="Seasonal",
+        color="var(--coral)",
+        title="Christmas Decoration Storage Ideas for Small Homes With No Attic or Garage",
+        short="Christmas Decoration Storage Ideas",
+        description="Christmas decoration storage ideas for small homes and rentals: divided ornament boxes, light reels that stop tangles, a slim tree bag, wreath storage that hangs, and one labelled zone under the bed or on the closet top shelf.",
+        date="2026-12-22",
+        minutes=8,
+        pins=["Christmas Decoration Storage Without an Attic or Garage",
+              "Store Every Ornament in One Divided Box, No Breakage",
+              "Wrap Christmas Lights Once, Untangle Never"],
+        intro="""<p>In a small home, Christmas decorations earn the worst storage in the house — under the bed, the top of the closet, behind a door — because they are used for one month and stored for eleven. That is exactly why they need a system: sort first, one container per category, protect the fragile pieces, and label everything like you will forget what is inside. You will.</p>
+<p>This guide packs a whole Christmas into one labelled zone that fits a rental with no attic and no garage, so next December starts with decorating, not digging.</p>""",
+        sections=[
+            ("sort", "Sort before you pack: keep, donate, broken", """
+<p>Packing day is the one moment every decoration passes through your hands, so make the decisions then. Three piles: <strong>keep</strong>, <strong>donate</strong>, and <strong>broken</strong>. Dead light strands, cracked ornaments and the garland you never hang do not earn eleven months of shelf space in a small home.</p>
+<p>What survives the sort goes into clear stackable bins with latching lids — one bin per category (tree decor, table and mantel, outdoor and window), so you can see contents without opening anything and lids stay on when bins stack on a closet top shelf. Clear beats cardboard here: no damp, no crushed corners, no mystery boxes. Our <a href="/articles/small-closet-organization-ideas.html">small closet guide</a> shows how to claim that top shelf, and the <a href="/articles/under-bed-storage-ideas-small-bedrooms.html">under-bed storage guide</a> covers the other classic hiding spot.</p>""" + "{pick1}"),
+            ("ornaments", "Every ornament gets its own cell", """
+<p>Glass ornaments break from knocking together, not from being stored. A divided ornament box gives each bauble its own compartment across stacked trays, so nothing touches and nothing rolls. The 64-ornament size suits most small-home trees; count your collection before ordering, and tissue-wrap true heirlooms separately inside their cells.</p>
+<div class="callout"><p><strong>Pack by tree zone.</strong> Top-of-tree ornaments in the top tray, heavy ones in the bottom tray. Next year you unpack in the order you decorate.</p></div>""" + "{pick2}"),
+            ("lights", "Lights on reels, never in bundles", """
+<p>A bundled strand of lights is a January problem you hand to next December. Wind each strand separately onto a storage reel, test it before packing (a dead strand found now is a replacement bought calmly, not urgently), and label the reel with where it goes: tree, window, balcony. A zippered bag holding several reels keeps plugs, spare bulbs and fuses in one place instead of scattered through three bins.</p>""" + "{pick3}"),
+            ("tree", "The tree stores slim", """
+<p>An artificial tree in its original box is mostly air. A handled tree storage bag compresses the branches, stands upright in a closet corner or slides under the bed, and a label card slot ends the "which bag is the tree" question. Measure your tree's height first and choose the bag size for disassembled trees — sections come apart before they go in, and forcing a too-small bag is how branch hinges bend.</p>""" + "{pick4}"),
+            ("wreath", "Wreaths hang, they don't stack", """
+<p>A wreath stored flat under a bin comes out flat. A round wreath bag with a reinforced handle hangs on an over-door or closet hook, keeps the shape, and uses zero shelf space — the one storage spot small homes always have spare. Measure your wreath's diameter and pick the bag size above it; a slightly roomy bag protects bows and berries better than a tight one.</p>""" + "{pick5}"),
+            ("wrap", "Gift wrap gets one tall home", """
+<p>Wrap, ribbon, cards and tags scattered across drawers means buying a new roll every December because last year's is lost. One upright gift wrap organiser holds rolls vertically with pockets for ribbon, bows, tape and scissors, so January-sale finds pack away immediately instead of living behind the sofa until spring. It stands in a closet corner or slides under the bed beside the tree bag.</p>""" + "{pick6}" + """
+<p>Finish with the closing reset: label every bin on the lid and two sides with contents and room, keep a one-line list inside the last bin or on your phone, heaviest bin lowest, and the fragile ornament box where nothing stacks on top of it. Keep candles out of hot spots and everything out of damp cardboard. Then fold the whole season into the <a href="/articles/new-year-tidy-home-reset.html">New Year tidy home reset</a> — one labelled zone, eleven months of not thinking about it.</p>"""),
+        ],
+        picks={
+            "pick1": pick(1, "Clear stackable storage bins with latching lids, 32-quart, set of 6 (Amazon Basics)", "Best one-bin-per-category system",
+                          "Clear bins with secure latching lids stack on a closet top shelf and show contents at a glance, so each decoration category gets its own labelled home.",
+                          "Small homes storing decorations on closet shelves or under the bed; one bin per category.",
+                          "Very bulky items like large wreaths or the tree itself; those get their own bags below.",
+                          link="https://www.amazon.com/dp/B09V5KXQ1J?tag=nookwise0a-20"),
+            "pick2": pick(2, "Christmas ornament storage box with dividers, holds 64 ornaments (ZOBER)", "Best breakage protection",
+                          "Adjustable cardboard dividers create 64 individual compartments across four levels, with dual zippers and handles, so glass ornaments never knock together.",
+                          "A single small-home tree's worth of standard round ornaments.",
+                          "Oversized or unusually shaped ornaments that exceed the divider cells; wrap those separately.",
+                          link="https://www.amazon.com/dp/B08CL4G68R?tag=nookwise0a-20"),
+            "pick3": pick(3, "Christmas light storage bag with 5 metal reels (Hosuly)", "Best tangle prevention",
+                          "Five metal reels wind each light strand separately inside a tear-proof zippered bag with reinforced handles, ending the annual untangling session.",
+                          "Homes with several strands for tree, windows and balcony that need labelling by location.",
+                          "Very long outdoor light runs that exceed a reel; wind those on a larger cord reel instead.",
+                          link="https://www.amazon.com/dp/B0CB6CW9PW?tag=nookwise0a-20"),
+            "pick4": pick(4, "Large Christmas tree storage bag, fits up to 9 ft artificial trees (ZOBER)", "Best slim tree storage",
+                          "Waterproof bag with stitch-reinforced handles, dual zipper and a label card slot compresses a disassembled tree to stand in a closet corner or slide under the bed.",
+                          "Artificial trees up to 9 ft that come apart into sections; rentals with no attic or garage.",
+                          "Assembled trees or real trees; this is for disassembled artificial trees only — measure first.",
+                          link="https://www.amazon.com/dp/B08CNPN4N9?tag=nookwise0a-20"),
+            "pick5": pick(5, "Christmas wreath storage bag with reinforced handle, 30-inch (BALEINE)", "Best zero-shelf storage",
+                          "Round zippered bag with a reinforced handle hangs on a door or closet hook, keeping the wreath's shape without using any shelf space.",
+                          "Door wreaths up to 30 inches in homes short on shelf space.",
+                          "Wreaths larger than the bag diameter; measure before ordering and size up if unsure.",
+                          link="https://www.amazon.com/dp/B0FF8PH48R?tag=nookwise0a-20"),
+            "pick6": pick(6, "Gift wrap organiser with extra pockets, fits up to 27 rolls (Homior)", "Best one-home wrap storage",
+                          "Heavy-duty fabric organiser holds up to 27 wrapping paper rolls with extra pockets for ribbon, bows, tape and scissors, standing upright in a closet corner.",
+                          "Homes where wrap, ribbon and cards currently scatter across drawers.",
+                          "Extra-long commercial rolls that exceed the organiser length; check roll length first.",
+                          link="https://www.amazon.com/dp/B08YH1NDGG?tag=nookwise0a-20"),
+        },
+    )
+)

@@ -431,7 +431,25 @@ def cleaning(k="cleaning"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning}
+def holiday(k="holiday"):
+    """Christmas decoration storage: stacked bins, ornament box, wreath bag."""
+    baubles="".join(f'<circle cx="{x}" cy="{y}" r="34" fill="{c}"/>' for x,y,c in [(565,470,CORAL),(665,470,SUN),(765,470,MINT),(565,580,VIOLET),(665,580,CORAL),(765,580,SUN)])
+    return _bg(k,"#e8f6ee","#fff1e2")+f"""
+<g filter="url(#soft-{k})"><rect x="240" y="520" width="360" height="150" rx="20" fill="#ffffff" opacity=".92"/></g>
+<rect x="240" y="520" width="360" height="34" rx="16" fill="{MINT}"/>
+<rect x="270" y="700" width="300" height="150" rx="20" fill="#ffffff" opacity=".85"/>
+<rect x="270" y="700" width="300" height="34" rx="16" fill="{CORAL}"/>
+<g filter="url(#soft-{k})"><rect x="490" y="400" width="350" height="250" rx="22" fill="#ffffff"/></g>
+{baubles}
+<circle cx="1120" cy="430" r="150" fill="none" stroke="{MINT}" stroke-width="52"/>
+<circle cx="1120" cy="300" r="24" fill="{CORAL}"/><circle cx="1245" cy="500" r="24" fill="{SUN}"/><circle cx="1000" cy="520" r="24" fill="{CORAL}"/>
+<path d="M1120 280 q0 -70 60 -90" stroke="{INK}" stroke-width="14" fill="none" stroke-linecap="round" opacity=".6"/>
+<rect x="1030" y="640" width="180" height="220" rx="26" fill="{VIOLET}" opacity=".88"/>
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning, "holiday": holiday}
 
 
 def cover_svg(scene, title):
