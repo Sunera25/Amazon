@@ -223,6 +223,11 @@ def build_home():
       <img class="hero-slide" src="assets/img/christmas-decoration-storage-ideas-small-homes.webp" alt="Christmas decorations packed into labelled clear bins with a wreath bag hanging on a closet door" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/small-linen-closet-organization-ideas.webp" alt="A tidy small linen closet with folded towels, sheet storage boxes and rolled towels" width="900" height="1080" loading="lazy">
       <img class="hero-slide" src="assets/img/decluttering-small-home-checklist.webp" alt="A calm decluttered small living room with sorting bags and clear labelled storage bins" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/small-apartment-workout-storage-ideas.webp" alt="A tidy apartment workout corner with a rolled mat in a woven basket, a small gym rack and dumbbells" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/toy-storage-ideas-small-living-room.webp" alt="A tidy small living room with a neutral cube storage unit, woven toy basket and sofa" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/winter-clothes-storage-small-closet.webp" alt="A small closet with winter coats, sweater storage bins on a shelf and boots in a row" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/paper-mail-organization-small-home.webp" alt="A tidy entryway corner with a wall mail organiser, key hooks, stacked letter trays and a file box" width="900" height="1080" loading="lazy">
+      <img class="hero-slide" src="assets/img/spice-storage-ideas-small-kitchen.webp" alt="A small kitchen cabinet and drawer with neatly organised spice jars in rows" width="900" height="1080" loading="lazy">
       <div class="hero-dots">
       <button class="hero-dot active" type="button" data-slide="0" aria-label="Show photo 1"></button>
       <button class="hero-dot" type="button" data-slide="1" aria-label="Show photo 2"></button>
@@ -439,7 +444,16 @@ SHOP_PAGES = [
     ("shop-linen-closet.html", "small-linen-closet-organization-ideas", "Linen closet", "linen closet organizers",
      "Shop the linen closet organizers from the Nookwise linen closet guide: stackable shelf baskets, sheet storage boxes, a rolled towel rack, an over-door organiser, vacuum bags and acrylic shelf dividers."),
     ("shop-decluttering.html", "decluttering-small-home-checklist", "Decluttering", "decluttering organizers",
-     "Shop the decluttering organizers from the Nookwise decluttering checklist: colour-coded sorting bags, clear latch bins, a label maker, rolling under-bed storage, drawer trays and a rattan cable box."),
+     "Shop the decluttering organizers from the Nookwise decluttering checklist: colour-coded sorting bags, clear latch bins, a label maker, rolling under-bed storage, drawer trays and a rattan cable box."),    ("shop-workout-storage.html", "small-apartment-workout-storage-ideas", "Workout storage", "workout storage organizers",
+     "Shop the workout storage from the Nookwise home gym corner guide: a wall mat holder, a 3-tier gym rack with hooks, fabric resistance bands, a woven basket, adjustable dumbbells and a foldable mat."),
+    ("shop-toy-storage.html", "toy-storage-ideas-small-living-room", "Toy storage", "toy storage organizers",
+     "Shop the toy storage from the Nookwise small living room guide: a neutral cube unit with bins, a woven toy basket, clear stackable bins, a stuffed animal hammock, a rolling cart and a forward-facing book shelf."),
+    ("shop-winter-clothes.html", "winter-clothes-storage-small-closet", "Winter clothes", "winter clothes storage organizers",
+     "Shop the winter clothes storage from the Nookwise small closet guide: hanging vacuum bags, sweater bins with clear windows, a hanging boot rack, door pocket organiser, compression packing cubes and hanging shelves."),
+    ("shop-paper-mail.html", "paper-mail-organization-small-home", "Paper & mail", "paper and mail organizers",
+     "Shop the paper and mail organizers from the Nookwise guide: a wall mail organiser with key hooks, a vertical file sorter, an accordion file, a compact shredder, a document file box and stackable letter trays."),
+    ("shop-spice-storage.html", "spice-storage-ideas-small-kitchen", "Spice storage", "spice storage organizers",
+     "Shop the spice storage from the Nookwise small kitchen guide: an expandable tiered rack, an acrylic drawer insert, magnetic spice tins, uniform glass jars with labels, an over-door rack and a pull-out cabinet rack."),
 ]
 
 
@@ -724,6 +738,11 @@ SUBCATS = {
     "christmas-decoration-storage-ideas-small-homes": ["Storage bins", "Ornament boxes", "Light storage", "Tree bags", "Wreath bags", "Gift wrap organisers"],
     "small-linen-closet-organization-ideas": ["Shelf baskets", "Sheet storage boxes", "Towel racks", "Door organisers", "Vacuum bags", "Shelf dividers"],
     "decluttering-small-home-checklist": ["Sorting bags", "Storage bins", "Label makers", "Under-bed storage", "Drawer trays", "Cable boxes"],
+    "small-apartment-workout-storage-ideas": ["Mat holders", "Gym racks", "Resistance bands", "Storage baskets", "Adjustable dumbbells", "Foldable mats"],
+    "toy-storage-ideas-small-living-room": ["Cube storage", "Toy baskets", "Clear bins", "Stuffed animal hammocks", "Rolling carts", "Book shelves"],
+    "winter-clothes-storage-small-closet": ["Hanging vacuum bags", "Sweater bins", "Boot racks", "Door pocket organisers", "Compression cubes", "Hanging shelves"],
+    "paper-mail-organization-small-home": ["Mail organisers", "File sorters", "Accordion files", "Shredders", "File boxes", "Letter trays"],
+    "spice-storage-ideas-small-kitchen": ["Tiered spice racks", "Drawer inserts", "Magnetic tins", "Spice jars", "Door spice racks", "Pull-out racks"],
 }
 SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("fridge", "Fridge", "small-fridge-organization-ideas"),
@@ -741,7 +760,12 @@ SHOP_CATS = [("closet", "Closet", "small-closet-organization-ideas"),
              ("cleaning", "Cleaning", "cleaning-supplies-storage-ideas"),
              ("holiday", "Holiday storage", "christmas-decoration-storage-ideas-small-homes"),
              ("linen", "Linen closet", "small-linen-closet-organization-ideas"),
-             ("declutter", "Decluttering", "decluttering-small-home-checklist")]
+             ("declutter", "Decluttering", "decluttering-small-home-checklist"),
+             ("workout", "Workout storage", "small-apartment-workout-storage-ideas"),
+             ("toys", "Toy storage", "toy-storage-ideas-small-living-room"),
+             ("winter", "Winter clothes", "winter-clothes-storage-small-closet"),
+             ("paper", "Paper & mail", "paper-mail-organization-small-home"),
+             ("spices", "Spice storage", "spice-storage-ideas-small-kitchen")]
 
 
 def build_shop_all():

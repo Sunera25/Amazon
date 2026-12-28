@@ -477,7 +477,78 @@ def declutter(k="declutter"):
 """
 
 
-SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning, "holiday": holiday, "linen": linen, "declutter": declutter}
+
+def workout(k="workout"):
+    """Workout corner: mat basket, rack, dumbbells."""
+    bands="".join(f'<circle cx="{x}" cy="420" r="46" fill="none" stroke="{c}" stroke-width="20"/>' for x,c in [(1010,CORAL),(1120,MINT),(1230,SUN)])
+    return _bg(k,"#e2f7ef","#fff1e2")+f"""
+<rect x="300" y="300" width="300" height="26" rx="13" fill="{INK}" opacity=".7"/>
+<rect x="360" y="326" width="70" height="330" rx="35" fill="{VIOLET}"/>
+<rect x="470" y="326" width="70" height="330" rx="35" fill="{MINT}"/>
+<g filter="url(#soft-{k})"><path d="M760 560 L1060 560 L1010 850 L810 850 Z" fill="{SUN}"/></g>
+<rect x="745" y="530" width="330" height="42" rx="21" fill="{CORAL}"/>
+<rect x="850" y="330" width="64" height="230" rx="32" fill="{VIOLET}" transform="rotate(8 882 445)"/>
+{bands}
+<rect x="1180" y="720" width="220" height="60" rx="18" fill="{INK}"/><rect x="1240" y="660" width="100" height="60" rx="14" fill="{INK}" opacity=".8"/>
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+def toys(k="toys"):
+    """Toy storage: cube unit with bins, woven basket, book sling."""
+    cubes="".join(f'<rect x="{x}" y="{y}" width="180" height="180" rx="16" fill="{c}"/>' for x,y,c in [(330,300,CORAL),(530,300,"#ffffff"),(730,300,MINT),(330,500,"#ffffff"),(530,500,SUN),(730,500,VIOLET)])
+    return _bg(k,"#fff4dc","#e8f6ff")+f"""
+<g filter="url(#soft-{k})"><rect x="300" y="270" width="640" height="440" rx="24" fill="#ffffff"/></g>
+{cubes}
+<path d="M1020 600 L1300 600 L1260 850 L1060 850 Z" fill="{SUN}"/>
+<rect x="1005" y="570" width="310" height="42" rx="21" fill="{CORAL}"/>
+<circle cx="1100" cy="545" r="52" fill="{MINT}"/><circle cx="1210" cy="550" r="44" fill="{VIOLET}"/>
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+def winter(k="winter"):
+    """Winter closet: coats on rail, sweater bins, boots."""
+    coats="".join(f'<path d="M{x} 300 L{x+55} 250 L{x+110} 300 L{x+95} 640 L{x+15} 640 Z" fill="{c}"/>' for x,c in [(300,VIOLET),(450,CORAL),(600,MINT)])
+    boots="".join(f'<path d="M{x} 700 L{x+45} 700 L{x+45} 800 L{x+95} 800 L{x+95} 845 L{x} 845 Z" fill="{INK}" opacity=".8"/>' for x in [980,1110,1240])
+    return _bg(k,"#e8f6ff","#f3eaff")+f"""
+<rect x="260" y="230" width="560" height="18" rx="9" fill="{INK}" opacity=".7"/>
+{coats}
+<rect x="900" y="300" width="380" height="170" rx="20" fill="#ffffff"/><rect x="900" y="300" width="380" height="34" rx="16" fill="{MINT}"/>
+<rect x="900" y="490" width="380" height="170" rx="20" fill="#ffffff" opacity=".9"/><rect x="900" y="490" width="380" height="34" rx="16" fill="{CORAL}"/>
+{boots}
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+def paper(k="paper"):
+    """Paper station: wall mail organiser, trays, file box."""
+    letters="".join(f'<rect x="{x}" y="{y}" width="150" height="100" rx="10" fill="#ffffff" transform="rotate({r} {x+75} {y+50})"/>' for x,y,r in [(380,320,-6),(560,310,5),(470,430,0)])
+    return _bg(k,"#fff4dc","#e2f7ef")+f"""
+<g filter="url(#soft-{k})"><rect x="330" y="260" width="480" height="380" rx="24" fill="{SUN}"/></g>
+{letters}
+<circle cx="420" cy="700" r="26" fill="none" stroke="{INK}" stroke-width="12"/><circle cx="560" cy="700" r="26" fill="none" stroke="{INK}" stroke-width="12"/><circle cx="700" cy="700" r="26" fill="none" stroke="{INK}" stroke-width="12"/>
+<rect x="920" y="560" width="380" height="36" rx="14" fill="{CORAL}"/><rect x="920" y="650" width="380" height="36" rx="14" fill="{VIOLET}"/><rect x="920" y="740" width="380" height="36" rx="14" fill="{MINT}"/>
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+def spices(k="spices"):
+    """Spice cabinet: tiered jars in rows."""
+    jars=""
+    for row,(y,h) in enumerate([(330,150),(530,150),(730,120)]):
+        for i,c in enumerate([CORAL,MINT,SUN,VIOLET,CORAL,MINT]):
+            x=340+i*155
+            jars+=f'<rect x="{x}" y="{y}" width="110" height="{h}" rx="16" fill="{c}"/><rect x="{x}" y="{y-26}" width="110" height="30" rx="10" fill="{INK}" opacity=".8"/><rect x="{x+22}" y="{y+34}" width="66" height="52" rx="8" fill="#ffffff" opacity=".9"/>'
+    return _bg(k,"#fff1e2","#ffe1a8")+f"""
+<rect x="290" y="500" width="1020" height="20" rx="10" fill="#c9a37e"/>
+<rect x="290" y="700" width="1020" height="20" rx="10" fill="#c9a37e"/>
+{jars}
+<rect x="180" y="855" width="1240" height="22" rx="11" fill="#c9a37e"/><circle cx="300" cy="250" r="50" fill="{SUN}"/>
+"""
+
+
+SCENES = {"fridge": fridge, "laundry": laundry, "kitchen": kitchen, "closet": closet, "bathroom": bathroom, "entryway": entryway, "pantry": pantry, "underbed": underbed, "desk": desk, "bedroom": bedroom, "home": home, "livingroom": livingroom, "undersink": undersink, "coloring": coloring, "studio": studio, "cleaning": cleaning, "holiday": holiday, "linen": linen, "declutter": declutter, "workout": workout, "toys": toys, "winter": winter, "paper": paper, "spices": spices}
 
 
 def cover_svg(scene, title):
